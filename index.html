@@ -411,6 +411,21 @@ h2{font-size:24px;margin:0 0 12px;line-height:1.1}
 .msnd.show{animation:msnd 1.6s}@keyframes msnd{15%{opacity:1;transform:translate(-50%,0) scale(1)}75%{opacity:1;transform:translate(-50%,-10%) scale(1)}100%{opacity:0;transform:translate(-50%,-30%)}}
 .mnext{animation:hop 1.2s infinite}
 @media(prefers-reduced-motion:reduce){.mnext{animation:none}}
+.vscene{position:relative;width:min(100%,560px);aspect-ratio:4/3;margin:0 auto;border-radius:24px;overflow:hidden;box-shadow:0 6px 0 var(--edge);transition:background 1.2s}
+.vact{position:absolute;transform:translate(-50%,-50%);line-height:1;transition:opacity .4s;user-select:none}
+.vact.vhid{opacity:0;pointer-events:none}
+.vin{display:block;filter:drop-shadow(0 6px 5px rgba(0,0,0,.18))}
+.vact.vtap{cursor:pointer;z-index:4}.vact.vtap .vin{animation:vglow 1s ease-in-out infinite alternate}
+@keyframes vglow{to{filter:drop-shadow(0 0 16px #fff6a0) brightness(1.15);transform:scale(1.08)}}
+.vhand{position:absolute;z-index:5;font-size:54px;transform:translate(-20%,0);pointer-events:none;animation:vhand .8s ease-in-out infinite alternate}
+@keyframes vhand{to{transform:translate(-20%,-18px) scale(1.1)}}
+.vcap{position:absolute;left:8px;right:8px;bottom:8px;z-index:6;pointer-events:none;background:rgba(255,255,255,.88);color:#2b1d0e;border-radius:14px;padding:6px 10px;font-weight:800;font-size:16px;text-align:center;min-height:34px}
+.vbounce{animation:mjump .8s}.vjump{animation:mjump .8s}.vleap{animation:vleap 1s}.vroll{animation:vroll 1.1s linear}.vtwinkle{animation:vtw 1s ease-in-out 3}
+@keyframes vleap{40%{transform:translateY(-120%) rotate(-30deg)}80%{transform:translateY(0) rotate(10deg)}}
+@keyframes vroll{to{transform:rotate(720deg)}}
+@keyframes vtw{50%{transform:scale(1.4);filter:drop-shadow(0 0 12px #fff6a0)}}
+.veaten{transition:transform .8s,opacity .8s;transform:scale(0);opacity:0}
+.vsplash .vin{animation:vspl .9s forwards}@keyframes vspl{from{transform:scale(.3)}60%{transform:scale(1.2) translateY(-30%)}to{opacity:0}}
 .todp{background:light-dark(#fff3f6,#3a2440)}
 .ttsbar{display:grid;gap:6px;background:#fff1c2;color:#2b1d0e;border:3px solid #e5383b;border-radius:18px;padding:12px 14px;margin-bottom:12px;font-size:15px;line-height:1.4}
 .ttsbar .chip{justify-self:start;min-height:40px}
@@ -588,6 +603,7 @@ function sentence(it){
   }
 }
 const GAMES=[
+ {id:'tvideo',icon:'🎬',name:'Phim hoạt hình chạm',desc:'Xem phim ngắn, chạm khi thấy bàn tay 👆',tod:1,a:[3]},
  {id:'tmulti',icon:'👆',name:'Chạm đa giác quan',desc:'Chạm vào tranh: nhân vật chuyển động và kêu',tod:1,a:[3]},
  {id:'tdoman',icon:'⚡',name:'Tráo thẻ nhanh',desc:'Thẻ chữ và hình lướt nhanh, bé chỉ cần xem và nghe',tod:1,a:[3]},
  {id:'thatch',icon:'🥚',name:'Trứng nở bất ngờ',desc:'Chạm chạm chạm… trứng nở ra con gì?',tod:1,a:[3]},
@@ -811,7 +827,7 @@ function next(){
   $('#prog').style.width=(qi/q.length*100)+'%';
   if(qi>=q.length)return result();
   tries=0;busy=false;const it=q[qi];
-  ({tmulti,tdoman,twipe,thatch,texplore,tanimal:x=>tsound(x,false),tvehicle:x=>tsound(x,true),tcount,tgive,tabc,tshape,tbubble,l2flash:flash,l2point,l2talk:l1talk,l2order,l2sent:sent,l2trace:trace,l2draw,l1flash:flash,l1circle,l1pick,l1talk,l1sent:sent,l1trace:trace,shapes:shapeQ,wsen:()=>wsearch(false),wsvi:()=>wsearch(true),diff,jobs,odd,pat,sadd:x=>story(x,true),ssub:x=>story(x,false),pick,listen,spell,drag,egg,count,sent,flash,missing,phonics,wall,trace,mcount,madd,msub,mcomp,
+  ({tvideo,tmulti,tdoman,twipe,thatch,texplore,tanimal:x=>tsound(x,false),tvehicle:x=>tsound(x,true),tcount,tgive,tabc,tshape,tbubble,l2flash:flash,l2point,l2talk:l1talk,l2order,l2sent:sent,l2trace:trace,l2draw,l1flash:flash,l1circle,l1pick,l1talk,l1sent:sent,l1trace:trace,shapes:shapeQ,wsen:()=>wsearch(false),wsvi:()=>wsearch(true),diff,jobs,odd,pat,sadd:x=>story(x,true),ssub:x=>story(x,false),pick,listen,spell,drag,egg,count,sent,flash,missing,phonics,wall,trace,mcount,madd,msub,mcomp,
     balloon:x=>floaters(x,false),firefly:x=>floaters(x,true)})[game](it);
 }
 const phrase=(n,x)=>NUM[n]+' '+(n===1?x.en:plural(x.en));
@@ -1441,6 +1457,7 @@ const sayL=x=>speak([[`${x.L}. ${x.L} is for ${x.w}`,'en'],[`Chữ ${x.L}, ${x.v
 const dots=n=>`<span class="dots2">${'●'.repeat(n)}</span>`;
 const shapeBig=(t,c)=>`<svg viewBox="0 0 100 100" class="tshp">${t==='circle'?`<circle cx="50" cy="50" r="40" fill="${c}"/>`:t==='square'?`<rect x="12" y="12" width="76" height="76" rx="6" fill="${c}"/>`:t==='triangle'?`<polygon points="50,8 92,88 8,88" fill="${c}"/>`:t==='star'?`<polygon points="${starp(50,52,44)}" fill="${c}"/>`:`<path d="M50 88 C10 60 4 34 22 20 C36 10 48 20 50 30 C52 20 64 10 78 20 C96 34 90 60 50 88Z" fill="${c}"/>`}</svg>`;
 const TQ={
+  tvideo:()=>shuffle(Object.keys(STORIES)).slice(0,3),
   tmulti:()=>{const a=shuffle(MSUB.filter(m=>TANI.some(x=>x.en===m[0]))).slice(0,3),v=shuffle(MSUB.filter(m=>TVEH.some(x=>x.en===m[0]))).slice(0,3);return shuffle([...a,...v])},
   tdoman:()=>[0],
   thatch:()=>shuffle([...shuffle(TANI).slice(0,4).map(a=>({k:'a',x:a})),...shuffle(TVEH).slice(0,1).map(v=>({k:'v',x:v})),...shuffle(ABC).slice(0,1).map(l=>({k:'l',x:l}))]),
@@ -1476,6 +1493,82 @@ function thatch({k,x}){
         later(()=>{busy=true;qi++;next()},4200)},180);
     }
   };
+}
+const STORIES={
+  apple:{t:'Quả táo',bg:'linear-gradient(#bfe6ff 0 60%,#8fd16a 60%)',run:async A=>{
+    A.add('tree','🌳',50,46,190);A.add('apple','🍎',60,33,42);A.add('bunny','🐰',-15,80,80);
+    await A.say([['Look! A tree.','en'],['Nhìn kìa, một cái cây.','vi']]);
+    await A.tap('apple','Chạm vào quả táo!');A.move('apple',60,84,700);await A.wait(700);A.fx('apple','vbounce');vfx('bell');
+    await A.say([['Apple!','en'],['Quả táo rơi xuống rồi!','vi']]);
+    A.move('bunny',32,80,1600);await A.say([['Hello, rabbit!','en'],['Bạn thỏ đến rồi.','vi']]);
+    await A.tap('bunny','Chạm vào bạn thỏ!');A.fx('bunny','vjump');A.move('bunny',52,80,600);await A.wait(600);A.cls('apple','veaten');A.sparkle('apple');
+    await A.say([['Yum yum! The rabbit eats the apple.','en'],['Bạn thỏ ăn táo, ngon quá!','vi']]);}},
+  duck:{t:'Chú vịt',bg:'linear-gradient(#bfe6ff 0 44%,#8fd16a 44% 54%,#5ab4e0 54%)',run:async A=>{
+    A.add('sun','☀️',85,14,60);A.add('duck','🦆',115,70,96);A.add('fish','🐟',30,80,56,1);
+    await A.say([['This is a pond.','en'],['Đây là cái ao.','vi']]);
+    A.move('duck',55,70,2200);await A.say([['Here comes a duck!','en'],['Một chú vịt bơi đến.','vi']]);
+    await A.tap('duck','Chạm vào chú vịt!');A.fx('duck','vjump');A.splash('duck');
+    await A.say([['Quack quack! Duck!','en'],['Con vịt kêu cạp cạp.','vi']]);
+    A.show('fish');A.fx('fish','vleap');await A.say([['Look! A fish!','en'],['Có một con cá!','vi']]);
+    await A.tap('fish','Chạm vào con cá!');A.fx('fish','vleap');A.splash('fish');
+    await A.say([['Splash! Fish!','en'],['Con cá nhảy lên, tõm!','vi']]);}},
+  car:{t:'Chiếc ô tô',bg:'linear-gradient(#bfe6ff 0 50%,#8fd16a 50% 58%,#6b7280 58% 90%,#8fd16a 90%)',run:async A=>{
+    A.add('light','🔴',82,40,64);A.add('car','🚗',-20,74,104);
+    A.move('car',42,74,1800);await A.say([['Here comes a car!','en'],['Một chiếc ô tô đang đến.','vi']]);
+    await A.say([['Red light. Stop!','en'],['Đèn đỏ, dừng lại.','vi']]);
+    await A.tap('light','Chạm vào đèn giao thông!');A.emoji('light','🟢');A.fx('light','vbounce');vfx('bell');
+    await A.say([['Green light. Go!','en'],['Đèn xanh, đi thôi!','vi']]);
+    await A.tap('car','Chạm vào ô tô!');vfx('beep');A.fx('car','vjump');
+    await A.say([['Beep beep! Car!','en'],['Ô tô kêu bim bim.','vi']]);A.move('car',135,74,1600);await A.wait(1600);}},
+  balloon:{t:'Quả bóng bay',bg:'linear-gradient(#7fc8ff,#d9f1ff)',run:async A=>{
+    A.add('cloud','☁️',20,22,70);A.add('balloon','🎈',50,118,120);
+    A.move('balloon',50,46,2600);await A.say([['Look! A balloon!','en'],['Nhìn kìa, quả bóng bay!','vi']]);
+    await A.say([['Up, up, up!','en']]);
+    await A.tap('balloon','Chạm vào quả bóng!');popfx();A.sparkle('balloon',14);A.hide('balloon');A.add('boom','🎉',50,46,110);
+    await A.say([['Pop! Bye bye, balloon!','en'],['Bụp! Bóng vỡ rồi!','vi']]);}},
+  night:{t:'Mặt trời và mặt trăng',bg:'linear-gradient(#7fc8ff,#d9f1ff)',run:async A=>{
+    A.add('sun','☀️',50,34,120);A.add('moon','🌙',50,-45,100);['s1','s2','s3'].forEach((k,i)=>A.add(k,'⭐',[20,78,66][i],[22,18,60][i],42,1));
+    await A.say([['It is day time. The sun!','en'],['Ban ngày có ông mặt trời.','vi']]);
+    await A.tap('sun','Chạm vào ông mặt trời!');A.move('sun',50,160,1600);A.bg('linear-gradient(#0b1430,#2a3d73)');await A.wait(1200);
+    A.move('moon',50,36,1600);await A.say([['Night time. The moon!','en'],['Ban đêm có mặt trăng.','vi']]);
+    await A.tap('moon','Chạm vào mặt trăng!');['s1','s2','s3'].forEach(k=>{A.show(k);A.fx(k,'vtwinkle')});vfx('bell');
+    await A.say([['Twinkle, twinkle! Stars! Good night!','en'],['Các ngôi sao lấp lánh. Chúc bé ngủ ngon!','vi']]);}},
+  dog:{t:'Chú chó và quả bóng',bg:'linear-gradient(#bfe6ff 0 58%,#8fd16a 58%)',run:async A=>{
+    A.add('dog','🐶',26,70,100);A.add('ball','⚽',66,78,56);
+    await A.say([['A dog and a ball.','en'],['Một chú chó và quả bóng.','vi']]);
+    await A.tap('ball','Chạm vào quả bóng!');A.move('ball',90,78,1100);A.fx('ball','vroll');await A.say([['Ball!','en'],['Quả bóng lăn đi.','vi']]);
+    A.move('dog',72,70,1300);await A.say([['Run, run, run!','en'],['Chú chó chạy theo.','vi']]);
+    await A.tap('dog','Chạm vào chú chó!');A.fx('dog','vjump');A.sparkle('dog');
+    await A.say([['Woof woof! Good dog!','en'],['Con chó kêu gâu gâu.','vi']]);}}
+};
+function tvideo(key){
+  const ST=STORIES[key],k0=sess;
+  stage.innerHTML=`<p class="hint">🎬 ${ST.t}</p><div class="vscene" id="vsc" style="background:${ST.bg}"><div class="vcap" id="vcap"></div></div>
+  <div class="row" style="margin-top:12px"><button class="say" id="vre" style="margin:0" hidden>🔁 Xem lại</button></div>`;
+  const sc=$('#vsc'),cap=$('#vcap'),act={};
+  const alive=()=>k0===sess&&sc.isConnected;
+  const wait=ms=>new Promise(r=>setTimeout(()=>{if(alive())r()},ms));
+  const A={wait,
+    bg:b=>{sc.style.background=b},
+    add:(id,e,x,y,sz,hid)=>{const el=document.createElement('span');el.className='vact'+(hid?' vhid':'');el.style.left=x+'%';el.style.top=y+'%';el.innerHTML=`<span class="vin" style="font-size:${sz}px">${e}</span>`;sc.insertBefore(el,cap);act[id]=el;return el},
+    show:id=>act[id].classList.remove('vhid'),hide:id=>act[id].classList.add('vhid'),
+    emoji:(id,e)=>{act[id].firstChild.textContent=e},
+    move:(id,x,y,ms=1200)=>{const el=act[id];el.style.transition=`left ${ms}ms ease-in-out,top ${ms}ms ease-in-out`;el.style.left=x+'%';el.style.top=y+'%'},
+    fx:(id,c)=>{const v=act[id].firstChild;v.classList.remove(c);void v.offsetWidth;v.classList.add(c)},
+    cls:(id,c)=>act[id].firstChild.classList.add(c),
+    say:list=>{if(!alive())return new Promise(()=>{});cap.textContent=list.map(x=>x[0]).join(' · ');speak(list);return wait(list.reduce((t,[x])=>t+x.length*70+500,0))},
+    sparkle:(id,n=8)=>{const el=act[id];for(let k=0;k<n;k++){const p=document.createElement('i');p.className='spark';const a=k/n*Math.PI*2;p.style.left=el.style.left;p.style.top=el.style.top;p.style.setProperty('--dx',Math.cos(a)*70+'px');p.style.setProperty('--dy',Math.sin(a)*70+'px');p.style.background=pick1(['#ff5a5f','#ffb627','#4cc9f0','#7bd389','#ff8fab']);sc.append(p);setTimeout(()=>p.remove(),650)}},
+    splash:id=>{const el=act[id],s2=document.createElement('span');s2.className='vact vsplash';s2.style.left=el.style.left;s2.style.top=el.style.top;s2.innerHTML='<span class="vin" style="font-size:60px">💦</span>';sc.append(s2);setTimeout(()=>s2.remove(),900)},
+    tap:(id,hint)=>new Promise(res=>{if(!alive())return;const el=act[id];
+      const h=document.createElement('span');h.className='vhand';h.textContent='👆';h.style.left=el.style.left;h.style.top=`calc(${el.style.top} + ${el.firstChild.offsetHeight/2}px)`;sc.append(h);
+      cap.textContent=hint;speak([[hint,'vi'],['Touch!','en']]);el.classList.add('vtap');
+      el.onclick=()=>{el.onclick=null;el.classList.remove('vtap');h.remove();blip();hop();res()};
+    })};
+  intro('','Watch and touch!','Xem phim nhé. Khi thấy bàn tay chỉ vào, con hãy chạm vào đó');
+  (async()=>{await A.wait(lastIntro.length?1800:300);await ST.run(A);if(!alive())return;
+    cap.textContent='🎉 Hết phim!';score++;$('#score').textContent=score;sfx(true);hop();
+    const re=$('#vre');re.hidden=false;re.onclick=()=>{sess++;const s2=sess;tvideo(key)};
+    later(()=>{qi++;next()},3500)})();
 }
 const MSCN={
   yard:{bg:'linear-gradient(#bfe6ff 0 58%,#8fd16a 58%)',y:66,ex:[['☀️','sun','mặt trời',84,14],['🌳','tree','cái cây',13,46],['🌸','flower','bông hoa',88,84]]},
@@ -2128,7 +2221,7 @@ function result(){
   total+=score;try{localStorage.setItem('bvh_stars',total)}catch(e){}setTotal();
   const r=score/max;
   $('#rtitle').textContent=r>=.99?'Hoàn hảo! 🎉':r>=.6?'Giỏi lắm!':'Cố lên nào!';
-  $('#rtext').textContent=['diff','wsen','wsvi'].includes(game)?`Con tìm được ${score} / ${max} ⭐ (chỗ dùng gợi ý không tính sao)`:game==='jobs'?`Con nối đúng ngay ${score} / ${max} cặp ⭐`:game==='race'?`Con lái đúng ${score} / ${max} câu! Được ${score} ⭐`:game==='tmulti'?`Con đã chơi cùng ${max} bạn! 👏 Được ${score} ⭐`:game==='tdoman'?`Con đã xem xong ${dmN} thẻ! 👏 Được 1 ⭐`:game==='tbubble'?'Con làm vỡ 12 quả bóng rồi! 🎈 Được 1 ⭐':['tcount','tgive'].includes(game)?`Con đếm giỏi quá! Được ${score} ⭐`:game==='l2draw'?`Bức tranh của con đẹp quá! Được ${score} ⭐`:game==='l2order'?`Con xếp đúng ngay ${score} / ${max} đoạn hội thoại ⭐`:/flash$/.test(game)?`Con đã học ${max} từ! Được ${score} ⭐`:game==='trace'?`Con đã tô ${score} chữ cái! Được ${score} ⭐`:/^l\dtrace$/.test(game)?`Con đã tô ${score} từ! Được ${score} ⭐`:
+  $('#rtext').textContent=['diff','wsen','wsvi'].includes(game)?`Con tìm được ${score} / ${max} ⭐ (chỗ dùng gợi ý không tính sao)`:game==='jobs'?`Con nối đúng ngay ${score} / ${max} cặp ⭐`:game==='race'?`Con lái đúng ${score} / ${max} câu! Được ${score} ⭐`:game==='tvideo'?`Con đã xem ${max} phim! 🎬 Được ${score} ⭐`:game==='tmulti'?`Con đã chơi cùng ${max} bạn! 👏 Được ${score} ⭐`:game==='tdoman'?`Con đã xem xong ${dmN} thẻ! 👏 Được 1 ⭐`:game==='tbubble'?'Con làm vỡ 12 quả bóng rồi! 🎈 Được 1 ⭐':['tcount','tgive'].includes(game)?`Con đếm giỏi quá! Được ${score} ⭐`:game==='l2draw'?`Bức tranh của con đẹp quá! Được ${score} ⭐`:game==='l2order'?`Con xếp đúng ngay ${score} / ${max} đoạn hội thoại ⭐`:/flash$/.test(game)?`Con đã học ${max} từ! Được ${score} ⭐`:game==='trace'?`Con đã tô ${score} chữ cái! Được ${score} ⭐`:/^l\dtrace$/.test(game)?`Con đã tô ${score} từ! Được ${score} ⭐`:
     `Con được ${score} / ${max} ⭐`+(game==='memory'?'':` — đúng ngay lần đầu ${score} câu`);
   intro($('#rtitle').textContent.replace('🎉','')+' Con được '+score+' sao',r>=.6?'Well done!':'Good try!');sfx(true);show('result');
 }
