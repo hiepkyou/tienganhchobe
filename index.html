@@ -442,6 +442,7 @@ h2{font-size:24px;margin:0 0 12px;line-height:1.1}
 .bvis{display:grid;place-items:center;min-height:72px;width:100%}
 .bdig{font-size:52px;line-height:1;color:#e5383b}.bemo{font-size:13px;line-height:1.15;max-width:90px;word-break:break-all}
 .bsign{font-size:58px;line-height:1;color:#e5383b}
+.bem{font-size:56px;line-height:1}.bem.big{font-size:min(50vw,210px)}
 .bsv{width:68px;height:68px}
 .bzoom{position:fixed;inset:0;z-index:20;background:rgba(43,29,14,.45);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .2s}
 .bzoom.show{opacity:1;pointer-events:auto}
@@ -628,6 +629,8 @@ function sentence(it){
   }
 }
 const GAMES=[
+ {id:'tbfruit',icon:'🍎',name:'Bảng trái cây, rau củ',desc:'Chạm để xem to và nghe: Apple, Mango…',tod:1,a:[3]},
+ {id:'tbveh',icon:'🚌',name:'Bảng phương tiện giao thông',desc:'Chạm để xem to và nghe: xe đạp, tàu hỏa…',tod:1,a:[3]},
  {id:'tboard',icon:'🔢',name:'Bảng số và hình dạng',desc:'Chạm để xem to và nghe: số, dấu, nét, hình',tod:1,a:[3]},
  {id:'tscene',icon:'🔎',name:'Khám phá khung cảnh',desc:'Chạm vào đồ vật trong tranh để nghe tên',tod:1,a:[3]},
  {id:'tvideo',icon:'🎬',name:'Phim hoạt hình chạm',desc:'Xem phim ngắn, chạm khi thấy bàn tay 👆',tod:1,a:[3]},
@@ -649,6 +652,8 @@ const GAMES=[
  {id:'odd',icon:'🧐',name:'Tìm hình khác',desc:'Hình nào khác nhóm với các hình còn lại?',d3:'Tìm hình không giống các hình kia',a:[3,7,11]},
  {id:'wsen',icon:'🔠',name:'Tìm từ tiếng Anh',desc:'Khoanh từ trong bảng chữ (ngang, dọc)',a:[7,11]},
  {id:'wsvi',icon:'🔤',name:'Tìm từ tiếng Việt',desc:'Ví dụ: tìm chữ “mẹ” trong bảng',a:[7,11]},
+ {id:'gbfruit',icon:'🍎',name:'Bảng trái cây, rau củ',desc:'34 loại quả và rau củ: chạm để nghe',a:[7]},
+ {id:'gbveh',icon:'🚌',name:'Bảng phương tiện giao thông',desc:'34 phương tiện và các loại đường',a:[7]},
  {id:'flash',icon:'📚',name:'Xem thẻ',desc:'Học từ mới: nhìn, nghe, nhớ',a:[3,7]},
  {id:'egg',icon:'🥚',name:'Đập trứng',desc:'Đập vỡ quả trứng đúng',a:[3,7]},
  {id:'balloon',icon:'🎈',name:'Đập bóng bay',desc:'Chạm vào bóng bay đúng',a:[3,7]},
@@ -830,6 +835,7 @@ function start(g){
   if(g==='jobs'){const per=small()?3:4,p=shuffle(JOBS).slice(0,per*(small()?2:3));q=[];for(let i=0;i<p.length;i+=per)q.push(p.slice(i,i+per));max=p.length;return next()}
   if(g==='odd'){q=Array.from({length:N},genOdd);max=N;return next()}
   if(L1Q[g]||L2Q[g]){q=(L1Q[g]||L2Q[g])();max=q.length;return next()}
+  if(g==='gbfruit'||g==='gbveh'){q=[0];max=1;return next()}
   if(g==='mboard'){q=[0];max=1;return next()}
   if(TQ[g]){q=TQ[g]();max=q.length;return next()}
   if(g==='shapes'){q=Array.from({length:N},genShape);max=N;return next()}
@@ -856,7 +862,7 @@ function next(){
   $('#prog').style.width=(qi/q.length*100)+'%';
   if(qi>=q.length)return result();
   tries=0;busy=false;const it=q[qi];
-  ({tboard:board,mboard:board,tscene,tvideo,tmulti,tdoman,twipe,thatch,texplore,tanimal:x=>tsound(x,false),tvehicle:x=>tsound(x,true),tcount,tgive,tabc,tshape,tbubble,l2flash:flash,l2point,l2talk:l1talk,l2order,l2sent:sent,l2trace:trace,l2draw,l1flash:flash,l1circle,l1pick,l1talk,l1sent:sent,l1trace:trace,shapes:shapeQ,wsen:()=>wsearch(false),wsvi:()=>wsearch(true),diff,jobs,odd,pat,sadd:x=>story(x,true),ssub:x=>story(x,false),pick,listen,spell,drag,egg,count,sent,flash,missing,phonics,wall,trace,mcount,madd,msub,mcomp,
+  ({tboard:()=>board(),mboard:()=>board(),tbfruit:()=>board('fruit'),gbfruit:()=>board('fruit'),tbveh:()=>board('veh'),gbveh:()=>board('veh'),tscene,tvideo,tmulti,tdoman,twipe,thatch,texplore,tanimal:x=>tsound(x,false),tvehicle:x=>tsound(x,true),tcount,tgive,tabc,tshape,tbubble,l2flash:flash,l2point,l2talk:l1talk,l2order,l2sent:sent,l2trace:trace,l2draw,l1flash:flash,l1circle,l1pick,l1talk,l1sent:sent,l1trace:trace,shapes:shapeQ,wsen:()=>wsearch(false),wsvi:()=>wsearch(true),diff,jobs,odd,pat,sadd:x=>story(x,true),ssub:x=>story(x,false),pick,listen,spell,drag,egg,count,sent,flash,missing,phonics,wall,trace,mcount,madd,msub,mcomp,
     balloon:x=>floaters(x,false),firefly:x=>floaters(x,true)})[game](it);
 }
 const phrase=(n,x)=>NUM[n]+' '+(n===1?x.en:plural(x.en));
@@ -1486,7 +1492,7 @@ const sayL=x=>speak([[`${x.L}. ${x.L} is for ${x.w}`,'en'],[`Chữ ${x.L}, ${x.v
 const dots=n=>`<span class="dots2">${'●'.repeat(n)}</span>`;
 const shapeBig=(t,c)=>`<svg viewBox="0 0 100 100" class="tshp">${t==='circle'?`<circle cx="50" cy="50" r="40" fill="${c}"/>`:t==='square'?`<rect x="12" y="12" width="76" height="76" rx="6" fill="${c}"/>`:t==='triangle'?`<polygon points="50,8 92,88 8,88" fill="${c}"/>`:t==='star'?`<polygon points="${starp(50,52,44)}" fill="${c}"/>`:`<path d="M50 88 C10 60 4 34 22 20 C36 10 48 20 50 30 C52 20 64 10 78 20 C96 34 90 60 50 88Z" fill="${c}"/>`}</svg>`;
 const TQ={
-  tboard:()=>[0],mboard:()=>[0],
+  tboard:()=>[0],mboard:()=>[0],tbfruit:()=>[0],gbfruit:()=>[0],tbveh:()=>[0],gbveh:()=>[0],
   tscene:()=>shuffle(Object.keys(DSCN)).slice(0,3),
   tvideo:()=>shuffle(Object.keys(STORIES)).slice(0,3),
   tmulti:()=>{const a=shuffle(MSUB.filter(m=>TANI.some(x=>x.en===m[0]))).slice(0,3),v=shuffle(MSUB.filter(m=>TVEH.some(x=>x.en===m[0]))).slice(0,3);return shuffle([...a,...v])},
@@ -1540,7 +1546,64 @@ function bshape(t,c){
   return `<svg viewBox="0 0 100 100" class="bsv" style="fill:${c}">${P[t]}</svg>`;
 }
 const bline=(d,dash)=>`<svg viewBox="0 0 100 100" class="bsv"><path d="${d}" fill="none" stroke="#2b1d0e" stroke-width="5" stroke-linecap="round" ${dash?'stroke-dasharray="9 8"':''}/></svg>`;
-function board(){
+const SV=(b)=>`<svg viewBox="0 0 100 100" class="bsv">${b}</svg>`;
+const OL2='stroke="#3a2a1a" stroke-width="2"';
+let DRAW=null;const mkDRAW=()=>({
+  rambutan:SV(`${Array.from({length:22},(_,i)=>{const a=i/22*6.283;return `<line x1="${50+Math.cos(a)*26}" y1="${54+Math.sin(a)*26}" x2="${50+Math.cos(a)*38}" y2="${54+Math.sin(a)*38}" stroke="${i%2?'#3fa34d':'#d62828'}" stroke-width="3" stroke-linecap="round"/>`}).join('')}<circle cx="50" cy="54" r="28" fill="#d62828" ${OL2}/><circle cx="42" cy="46" r="6" fill="#ff8080"/>`),
+  jackfruit:SV(`<ellipse cx="50" cy="52" rx="30" ry="40" fill="#9bbf3b" ${OL2}/>${Array.from({length:30},(_,i)=>`<circle cx="${28+(i%5)*11+(i/5|0)%2*5}" cy="${22+(i/5|0)*11}" r="2.6" fill="#6f8f22"/>`).join('')}<rect x="47" y="6" width="6" height="10" fill="#6b4f2a"/>`),
+  longan:SV(`<path d="M50 8 Q52 20 50 30" stroke="#6b4f2a" stroke-width="3" fill="none"/>${[[36,44],[58,42],[47,58],[30,64],[64,62],[46,78],[66,80],[30,82]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="12" fill="#c9a96e" ${OL2}/><circle cx="${x-4}" cy="${y-4}" r="3" fill="#e7cf9e"/>`).join('')}`),
+  litchi:SV(`<circle cx="44" cy="56" r="30" fill="#c9184a" ${OL2}/>${Array.from({length:24},(_,i)=>`<circle cx="${24+(i%6)*8}" cy="${36+(i/6|0)*10}" r="1.8" fill="#7a0c2e"/>`).join('')}<circle cx="72" cy="38" r="14" fill="#fff8f0" ${OL2}/><path d="M44 26 Q46 14 56 10" stroke="#3fa34d" stroke-width="3" fill="none"/>`),
+  mangosteen:SV(`<circle cx="50" cy="58" r="32" fill="#5b1a5e" ${OL2}/><circle cx="40" cy="48" r="7" fill="#8e3a91"/>${[0,1,2,3].map(i=>`<ellipse cx="${50+[-10,10,-4,4][i]}" cy="${26+[0,0,-4,-4][i]}" rx="9" ry="5" fill="#3fa34d" transform="rotate(${[-30,30,-70,70][i]} ${50+[-10,10,-4,4][i]} ${26+[0,0,-4,-4][i]})"/>`).join('')}<rect x="48" y="12" width="4" height="10" fill="#3fa34d"/>`),
+  durian:SV(`<ellipse cx="50" cy="54" rx="32" ry="38" fill="#a7b33a" ${OL2}/>${Array.from({length:26},(_,i)=>`<polygon points="${28+(i%5)*11+(i/5|0)%2*5},${26+(i/5|0)*11-5} ${24+(i%5)*11+(i/5|0)%2*5},${26+(i/5|0)*11+3} ${32+(i%5)*11+(i/5|0)%2*5},${26+(i/5|0)*11+3}" fill="#7a8a1c"/>`).join('')}<rect x="47" y="8" width="6" height="10" fill="#6b4f2a"/>`),
+  tamarind:SV(`<path d="M14 70 Q30 30 50 44 Q70 58 86 24" stroke="#7b4a24" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M14 70 Q30 30 50 44 Q70 58 86 24" stroke="#a5683a" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="8 6"/>`),
+  papaya:SV(`<ellipse cx="50" cy="52" rx="40" ry="26" fill="#ff8c1a" ${OL2}/><ellipse cx="50" cy="52" rx="30" ry="17" fill="#ffb25c"/><ellipse cx="50" cy="52" rx="20" ry="8" fill="#2b1d0e"/>${Array.from({length:7},(_,i)=>`<circle cx="${36+i*4.5}" cy="${52+(i%2?3:-3)}" r="2" fill="#555"/>`).join('')}`),
+  dragon:SV(`<ellipse cx="50" cy="56" rx="30" ry="36" fill="#e91e63" ${OL2}/>${[[50,20],[30,36],[70,36],[26,60],[74,60],[38,84],[62,84],[50,48]].map(([x,y])=>`<path d="M${x} ${y} q6 -12 0 -16 q-6 4 0 16" fill="#7cb342" ${OL2}/>`).join('')}`),
+  gac:SV(`<circle cx="50" cy="54" r="34" fill="#e85d04" ${OL2}/>${Array.from({length:20},(_,i)=>`<circle cx="${28+(i%5)*11}" cy="${34+(i/5|0)*12}" r="3" fill="#c0392b"/>`).join('')}<path d="M50 20 Q52 10 60 8" stroke="#3fa34d" stroke-width="3" fill="none"/>`),
+  kohlrabi:SV(`<path d="M40 40 Q30 16 18 10 M50 38 V8 M60 40 Q70 16 82 10" stroke="#5a9e3a" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="50" cy="64" rx="32" ry="28" fill="#c5e1a5" ${OL2}/><path d="M30 62 Q50 72 70 62" stroke="#9ccc65" stroke-width="3" fill="none"/>`),
+  starfruit:SV(`<polygon points="${starp(50,52,44)}" fill="#c6d84a" ${OL2}/><polygon points="${starp(50,52,22)}" fill="#e6f08a"/>`),
+  grapefruit:SV(`<circle cx="44" cy="54" r="34" fill="#f2d35b" ${OL2}/><path d="M66 22 A30 30 0 0 1 92 58 L66 54 Z" fill="#ffb4a2" ${OL2}/><path d="M66 54 L80 30 M66 54 L90 44" stroke="#fff" stroke-width="2"/>`),
+  guava:SV(`<path d="M42 20 Q14 30 18 62 Q24 92 50 90 Q76 88 78 60 Q80 32 58 20 Z" fill="#8bc34a" ${OL2}/><circle cx="66" cy="66" r="18" fill="#ff8fa3" ${OL2}/><circle cx="66" cy="66" r="8" fill="#ffd1dc"/>`),
+  cyclo:SV(`<circle cx="24" cy="74" r="14" fill="none" stroke="#2b1d0e" stroke-width="4"/><circle cx="56" cy="74" r="14" fill="none" stroke="#2b1d0e" stroke-width="4"/><circle cx="84" cy="78" r="10" fill="none" stroke="#2b1d0e" stroke-width="4"/><rect x="16" y="40" width="44" height="22" rx="6" fill="#c0392b" ${OL2}/><path d="M18 40 Q38 16 60 40" fill="#e67e22" ${OL2}/><path d="M60 58 L84 78 M74 46 L84 78 M70 44 H80" stroke="#2b1d0e" stroke-width="4" stroke-linecap="round" fill="none"/>`),
+  roller:SV(`<rect x="10" y="56" width="44" height="30" rx="14" fill="#9e9e9e" ${OL2}/><rect x="40" y="34" width="44" height="28" rx="4" fill="#f9c80e" ${OL2}/><rect x="56" y="18" width="24" height="18" rx="3" fill="#bfe6ff" ${OL2}/><circle cx="72" cy="76" r="12" fill="#333"/><rect x="24" y="44" width="18" height="10" fill="#f9c80e" ${OL2}/>`),
+  basket:SV(`<rect x="0" y="62" width="100" height="38" fill="#4fa3d1"/><path d="M14 58 A36 30 0 0 0 86 58 Z" fill="#a66b2f" ${OL2}/>${[24,36,48,60,72].map(x=>`<path d="M${x} 58 Q${x+2} 76 ${x+4} 84" stroke="#7a4a1c" stroke-width="2" fill="none"/>`).join('')}<path d="M14 58 H86" stroke="#7a4a1c" stroke-width="4"/>`),
+  submarine:SV(`<rect x="0" y="0" width="100" height="100" fill="#4fa3d1"/><rect x="10" y="44" width="80" height="30" rx="15" fill="#1e3a8a" ${OL2}/><rect x="42" y="30" width="20" height="16" rx="4" fill="#1e3a8a" ${OL2}/><path d="M54 30 V16 H64" stroke="#2b1d0e" stroke-width="3" fill="none"/>${[28,46,64].map(x=>`<circle cx="${x}" cy="58" r="5" fill="#ffe14d" ${OL2}/>`).join('')}<path d="M90 52 L98 44 V74 L90 66" fill="#1e3a8a"/>`),
+  hotair:SV(`<path d="M50 6 C14 6 12 46 36 62 L64 62 C88 46 86 6 50 6 Z" fill="#ff5a5f" ${OL2}/><path d="M50 6 C38 16 38 50 44 62 L56 62 C62 50 62 16 50 6 Z" fill="#ffd447"/><path d="M38 62 L42 78 M62 62 L58 78" stroke="#6b4f2a" stroke-width="2"/><rect x="40" y="78" width="20" height="14" rx="2" fill="#a66b2f" ${OL2}/>`),
+  carriage:SV(`<text x="8" y="70" font-size="52">🐎</text><rect x="58" y="34" width="34" height="28" rx="5" fill="#8e5a2b" ${OL2}/><circle cx="68" cy="72" r="10" fill="none" stroke="#2b1d0e" stroke-width="4"/><circle cx="88" cy="72" r="10" fill="none" stroke="#2b1d0e" stroke-width="4"/><path d="M50 52 H58" stroke="#2b1d0e" stroke-width="3"/>`)
+});
+const FRUITBf=()=>[['fruit','apple','Apple','quả táo','🍎'],['fruit','grapefruit','Grapefruit','quả bưởi',DRAW.grapefruit],['fruit','guava','Guava','quả ổi',DRAW.guava],['fruit','mango','Mango','quả xoài','🥭'],['fruit','watermelon','Watermelon','quả dưa hấu','🍉'],
+  ['fruit','rambutan','Rambutan','quả chôm chôm',DRAW.rambutan],['fruit','coconut','Coconut','quả dừa','🥥'],['fruit','jackfruit','Jack fruit','quả mít',DRAW.jackfruit],['fruit','longan','Longan','quả nhãn',DRAW.longan],['fruit','peach','Peach','quả đào','🍑'],
+  ['fruit','litchi','Litchi','quả vải',DRAW.litchi],['fruit','mangosteen','Mangosteen','quả măng cụt',DRAW.mangosteen],['fruit','durian','Durian fruit','quả sầu riêng',DRAW.durian],['fruit','tamarind','Tamarind','quả me',DRAW.tamarind],
+  ['fruit','papaya','Papaya','quả đu đủ',DRAW.papaya],['fruit','strawberry','Strawberry','quả dâu tây','🍓'],['fruit','orange','Orange','quả cam','🍊'],['fruit','lemon','Lemon','quả chanh','🍋'],['fruit','grape','Grape','quả nho','🍇'],
+  ['fruit','dragon','Dragon fruit','quả thanh long',DRAW.dragon],['fruit','gac','Gac fruit','quả gấc',DRAW.gac],['fruit','starfruit','Star fruit','quả khế',DRAW.starfruit],['fruit','pear','Pear','quả lê','🍐'],['fruit','banana','Banana','quả chuối','🍌'],
+  ['veg','pumpkin','Pumpkin','quả bí ngô','🎃'],['veg','cucumber','Cucumber','quả dưa chuột','🥒'],['veg','carrot','Carrot','củ cà rốt','🥕'],['veg','tomato','Tomato','quả cà chua','🍅'],['veg','garlic','Garlic','củ tỏi','🧄'],
+  ['veg','potato','Potato','củ khoai tây','🥔'],['veg','sweetpotato','Sweet potato','củ khoai lang','🍠'],['veg','mushroom','Mushroom','cây nấm','🍄'],['veg','kohlrabi','Kohlrabi','củ su hào',DRAW.kohlrabi],['veg','eggplant','Eggplant','quả cà tím','🍆']];
+const VEHBf=()=>[['road','Xe đạp','bicycle','🚲','bell'],['road','Xe máy','motorbike','🏍️','engine'],['road','Ô tô','car','🚗','beep'],['road','Xe cứu hỏa','fire truck','🚒','siren'],['road','Xe cứu thương','ambulance','🚑','siren'],['road','Xe cảnh sát','police car','🚓','siren'],
+  ['road','Xe buýt','bus','🚌','beep'],['road','Xe tải','truck','🚚','horn'],['road','Xe taxi','taxi','🚕','beep'],['road','Xe khách','coach','🚍','horn'],['road','Xe đua','racing car','🏎️','engine'],['road','Xe lu','road roller',DRAW.roller,'engine'],
+  ['road','Xe cần cẩu','crane truck','🏗️','horn'],['road','Xe đạp điện','electric bike','🛵','bell'],['road','Xe xích lô','cyclo',DRAW.cyclo,'bell'],['road','Xe ngựa','horse carriage',DRAW.carriage,'bell'],['road','Ván trượt','skateboard','🛹',''],['road','Giày patin','roller skates','🛼',''],
+  ['rail','Tàu hỏa','train','🚂','whistle'],['rail','Tàu điện','tram','🚋','bell'],
+  ['water','Thuyền buồm','sailboat','⛵','horn'],['water','Ca nô','speedboat','🚤','engine'],['water','Tàu thủy','ship','🚢','horn'],['water','Phà','ferry','⛴️','horn'],['water','Thuyền nan','canoe','🛶',''],['water','Thuyền thúng','basket boat',DRAW.basket,''],['water','Tàu ngầm','submarine',DRAW.submarine,''],
+  ['air','Máy bay','airplane','✈️','jet'],['air','Máy bay trực thăng','helicopter','🚁','engine'],['air','Khinh khí cầu','hot air balloon',DRAW.hotair,''],
+  ['way','Đường bộ','road','🛣️',''],['way','Đường sắt','railway','🛤️',''],['way','Đường hàng không','airway','🛫',''],['way','Đường thủy','waterway','🌊','']];
+function board2(kind){
+  const isF=kind==='fruit';DRAW=DRAW||mkDRAW();const FRUITB=FRUITBf(),VEHB=VEHBf();
+  const cards=isF?FRUITB.map(([sec,k,en,vi,v])=>({sec,en,vi,vis:v.startsWith('<svg')?v:`<span class="bem">${v}</span>`,big:v.startsWith('<svg')?v:`<span class="bem big">${v}</span>`,say:[[en,'en'],[vi,'vi']]}))
+    :VEHB.map(([sec,vi,en,v,fx])=>({sec,en,vi,fx,vis:v.startsWith('<svg')?v:`<span class="bem">${v}</span>`,big:v.startsWith('<svg')?v:`<span class="bem big">${v}</span>`,say:[[vi,'vi'],[en,'en']]}));
+  const secs=isF?[['fruit','🍎 Trái cây (Fruits)'],['veg','🥕 Rau củ (Vegetables)']]:[['road','🚗 Trên đường bộ'],['rail','🚂 Trên đường sắt'],['water','⛵ Trên mặt nước'],['air','✈️ Trên bầu trời'],['way','🛣️ Các loại đường']];
+  const bc={fruit:'#7bd389',veg:'#ffb627',road:'#4cc9f0',rail:'#b388ff',water:'#2457d6',air:'#ff8fab',way:'#9e9e9e'};
+  stage.innerHTML=`<p class="hint">${isF?'Fruits and vegetables — Trái cây và rau củ':'Bé tìm hiểu phương tiện giao thông'}: chạm vào ô để xem to và nghe nhé!</p>
+  ${secs.map(([k,t])=>`<h3 class="bsec">${t}</h3><div class="bgrid">${cards.map((c,i)=>c.sec===k?`<button class="bcard" style="border-color:${bc[k]}" data-i="${i}" aria-label="${c.vi}"><span class="bvis">${c.vis}</span><small>${isF?c.en:c.vi}</small></button>`:'').join('')}</div>`).join('')}
+  <div class="bzoom" id="bz"><div class="bzin"><div class="bzv"></div><b class="bzt"></b><small class="bze"></small></div></div>`;
+  intro('','Touch and listen!','Chạm vào từng ô để xem to và nghe đọc nhé');
+  const bz=$('#bz');let zt=0;
+  stage.querySelectorAll('.bcard').forEach(b=>b.onclick=()=>{const c=cards[+b.dataset.i];
+    bz.querySelector('.bzv').innerHTML=c.big;bz.querySelector('.bzt').textContent=isF?c.en:c.vi;bz.querySelector('.bze').textContent=isF?c.vi:c.en;
+    bz.classList.remove('show');void bz.offsetWidth;bz.classList.add('show');clearTimeout(zt);zt=setTimeout(()=>bz.classList.remove('show'),3200);
+    if(c.fx)vfx(c.fx);speak(c.say);blip();b.classList.add('seen')});
+  bz.onclick=()=>bz.classList.remove('show');
+  $('#prog').style.width='100%';
+}
+function board(kind){
+  if(kind==='fruit'||kind==='veh')return board2(kind);
   const cards=[];
   for(let n=0;n<=10;n++){const [e,s1,pl,vi]=BNUM[n];cards.push({sec:'Số',vis:`<b class="bdig">${n}</b><span class="bemo">${e.repeat(n)}</span>`,big:`<b class="bdig big">${n}</b><span class="bemo big">${e.repeat(n)}</span>`,
     vi:`số ${VIN[n]}`,say:[[n?`Số ${VIN[n]}. ${VIN[n]} ${vi}`:'Số không','vi'],[n?`${N10[n]}. ${N10[n]} ${n===1?s1:pl}`:'zero','en']],en:N10[n]})}
