@@ -1,0 +1,21 @@
+# tienganhchobe
+
+**Bé Vui Học Tiếng Anh** – trang game học tiếng Anh và toán cho bé, chạy trực tiếp trên trình duyệt (điện thoại, máy tính bảng, máy tính). Chỉ có một file `index.html`, không cần cài đặt.
+
+## Cách mở
+
+- Mở file `index.html` bằng trình duyệt, hoặc
+- Bật **GitHub Pages** (Settings → Pages → Branch `main`, thư mục `/ (root)`) rồi mở link `https://hiepkyou.github.io/tienganhchobe/`.
+
+Bật âm lượng để nghe phát âm. Giọng đọc lấy từ chính máy của bạn (xem mục **🔊 Giọng đọc** trong game để chọn giọng hay hơn).
+
+## Nội dung
+
+Chọn tuổi khi mở game: **bé đến 3 tuổi**, **đến 7 tuổi**, **đến 11 tuổi**.
+
+- **🧸 Góc bé dưới 3 tuổi:** Trứng nở bất ngờ, Sách biết nói, Con vật kêu gì, Xe cộ kêu gì, Đếm 1-2-3, Cho mẹ 2 quả, Chữ cái ABC, Hình tròn đâu, Bắt bong bóng.
+- **📘 Bài học theo sách:** Bài 1 *Hello!*, Bài 2 *How are you?*
+- **Trò chơi tiếng Anh:** Đua xe, Tìm điểm khác nhau, Nối nghề nghiệp, Tìm hình khác, Tìm từ trong bảng chữ (Anh/Việt), Xem thẻ, Đập trứng, Đập bóng bay, Bắt đom đóm, Nghe và chọn, Lật thẻ, Kéo thả, Ghép chữ, Điền chữ thiếu, Chữ cái đầu, Đếm và chọn, Xếp câu, Xây tường, Tô chữ.
+- **🧮 Học toán:** Bài toán cộng/trừ có lời, Tìm quy luật, Đếm hình, Đếm số với bàn tay, So sánh, Phép cộng, Phép trừ (trong phạm vi 10 hoặc 11–19).
+
+Sao và tiến độ bài học được lưu trên chính trình duyệt của máy.
