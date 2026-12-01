@@ -358,7 +358,14 @@ h2{font-size:24px;margin:0 0 12px;line-height:1.1}
 .lbl{position:absolute;left:12px;top:6px;font-weight:800;font-size:15px}
 .bub2{position:absolute;left:0;top:0;width:96px;height:96px;border-radius:50%;padding:0;display:grid;place-items:center;font-size:48px;
   background:radial-gradient(circle at 30% 28%,rgba(255,255,255,.95) 0 10%,rgba(255,255,255,.25) 24%,rgba(120,200,255,.25) 60%,rgba(120,200,255,.5));box-shadow:inset 0 0 0 2px rgba(255,255,255,.8);transition:opacity .3s,scale .3s}
+.bub2{width:112px;height:112px;font-size:58px}
 .bub2 .bn{font-weight:800;color:var(--blue)}.bub2.pop{opacity:0;scale:1.7}
+.bub2.bal{background:none;box-shadow:none;border-radius:0;height:150px;align-items:start}
+.bub2.bal .bb{position:absolute;left:0;right:0;top:0;height:124px;border-radius:50% 50% 47% 47%/55% 55% 45% 45%;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.8) 0 8%,transparent 9%),radial-gradient(circle at 50% 40%,transparent 50%,rgba(0,0,0,.14)),var(--c)}
+.bub2.bal .str{position:absolute;left:50%;top:122px;width:2px;height:28px;background:rgba(0,0,0,.35)}
+.bub2.bal .in{position:relative;margin-top:30px;line-height:1}.bub2.bal .bn{color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.spark{position:absolute;width:12px;height:12px;border-radius:50%;pointer-events:none;animation:spark .6s ease-out forwards}
+@keyframes spark{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
 .hwrap{display:grid;justify-items:center;margin-top:4px}
 .hegg{width:min(68vw,290px);animation:wob 2.2s ease-in-out infinite;touch-action:manipulation}
 .hegg.knock{animation:knock .25s}
@@ -556,7 +563,7 @@ const GAMES=[
  {id:'tgive',icon:'🧺',name:'Cho mẹ 2 quả',desc:'Lấy đúng số quả mẹ cần',tod:1,a:[3]},
  {id:'tabc',icon:'🔤',name:'Chữ cái A B C',desc:'A là apple, B là ball…',tod:1,a:[3]},
  {id:'tshape',icon:'🟡',name:'Hình tròn đâu?',desc:'Tìm hình tròn, vuông, tam giác…',tod:1,a:[3]},
- {id:'tbubble',icon:'🫧',name:'Bắt bong bóng',desc:'Chạm bong bóng, nghe tên đồ vật',tod:1,a:[3]},
+ {id:'tbubble',icon:'🎈',name:'Chạm bóng bay',desc:'Chạm bong bóng / bóng bay cho vỡ, nghe tên hình',tod:1,a:[3]},
  {id:'race',icon:'🏎️',name:'Đua xe',desc:'Dùng phím ← → lái xe vào đáp án đúng',a:[7,11]},
  {id:'diff',icon:'🔍',name:'Tìm điểm khác nhau',desc:'Chạm vào chỗ khác nhau giữa 2 bức tranh',a:[3,7,11]},
  {id:'jobs',icon:'👩‍🚒',name:'Nối nghề nghiệp',desc:'Nối nghề với xe hoặc đồ dùng của nghề',a:[3,7,11]},
@@ -1474,19 +1481,33 @@ function tshape([t,vi]){
     else{tries++;b.classList.remove('no');void b.offsetWidth;b.classList.add('no');speak([[o[0],'en'],[o[1],'vi']])}
   });
 }
+let bubKind='bubble';
+function popfx(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime,n=ac.sampleRate*.12,buf=ac.createBuffer(1,n,ac.sampleRate),d=buf.getChannelData(0);
+  for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,4);const src=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();src.buffer=buf;f.type='bandpass';f.frequency.value=bubKind==='balloon'?900:2200;g.gain.value=bubKind==='balloon'?1.2:.7;
+  src.connect(f).connect(g).connect(ac.destination);src.start(t)}catch(e){}}
 function tbubble(){
-  const GOAL=15;let pops=0;max=1;
+  const GOAL=12;let pops=0;max=1;
   const pool=[...TANI.map(a=>({e:a.e,f:()=>sayAni(a)})),...TVEH.map(v=>({e:v.e,f:()=>sayVeh(v)})),...[1,2,3,4,5].map(n=>({e:String(n),num:1,f:()=>speak([[N10[n],'en'],[VIN[n],'vi']])})),...ABC.slice(0,8).map(x=>({e:x.L,num:1,f:()=>sayL(x)}))];
-  stage.innerHTML=`<p class="hint">Chạm vào bong bóng nhé! <span class="vi" id="bc">0 / ${GOAL}</span></p><div class="sky" id="sky"></div>`;
-  intro('','Pop the bubbles!','Chạm vào bong bóng để nghe nhé');
+  const BC=['#ff5a5f','#ffb627','#4cc9f0','#7bd389','#ff8fab','#b388ff'];
+  stage.innerHTML=`<div class="chips" style="justify-content:center;margin-bottom:8px"><button class="chip bk" data-k="bubble">🫧 Bong bóng xà phòng</button><button class="chip bk" data-k="balloon">🎈 Bóng bay</button></div>
+  <p class="hint">Chạm vào ${bubKind==='balloon'?'bóng bay':'bong bóng'} cho vỡ nhé! <span class="vi" id="bc">0 / ${GOAL}</span></p><div class="sky" id="sky"></div>`;
+  stage.querySelectorAll('.bk').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.k===bubKind);b.onclick=()=>{if(bubKind===b.dataset.k)return;bubKind=b.dataset.k;blip();tbubble()}});
+  intro('',bubKind==='balloon'?'Pop the balloons!':'Pop the bubbles!','Chạm vào bóng cho vỡ để nghe tên hình bên trong nhé');
   const sky=$('#sky'),B=[];let last=performance.now(),spawnT=0;
-  const spawn=()=>{const it=pick1(pool),el=document.createElement('button');el.className='bub2';el.innerHTML=`<span class="${it.num?'bn':''}">${it.e}</span>`;sky.append(el);
-    const w=96,W=sky.clientWidth;const b={el,it,x:Math.random()*Math.max(1,W-w),y:sky.clientHeight+10,v:38+Math.random()*25,t:Math.random()*6};B.push(b);
-    el.onclick=()=>{if(b.gone)return;b.gone=true;el.classList.add('pop');it.f();blip();pops++;$('#bc').textContent=`${Math.min(pops,GOAL)} / ${GOAL}`;setTimeout(()=>el.remove(),350);
-      if(pops===GOAL){score=1;$('#score').textContent=1;later(()=>{speak([['Giỏi quá!','vi'],['Great job!','en']]);sfx(true);hop()},1800);later(result,3600)}}};
+  const spawn=()=>{const it=pick1(pool),el=document.createElement('button'),bal=bubKind==='balloon';
+    el.className='bub2'+(bal?' bal':'');el.style.setProperty('--c',pick1(BC));
+    el.innerHTML=(bal?'<span class="bb"></span><span class="str"></span>':'')+`<span class="in${it.num?' bn':''}">${it.e}</span>`;sky.append(el);
+    const W=sky.clientWidth,w=el.offsetWidth||110,lanes=Math.max(1,Math.floor(W/w)),lane=B.filter(b=>!b.gone).length%lanes;
+    const low=B.filter(z=>!z.gone&&z.y>sky.clientHeight-260);let bx=0,bd=-1;for(let k=0;k<10;k++){const cx=Math.random()*Math.max(1,W-w),d=low.length?Math.min(...low.map(z=>Math.abs(z.x-cx))):999;if(d>bd){bd=d;bx=cx}}
+    const b={el,it,x:bx,y:sky.clientHeight+10,v:22+Math.random()*16,t:Math.random()*6,amp:12+Math.random()*14};B.push(b);
+    el.onclick=e=>{if(b.gone)return;b.gone=true;el.classList.add('pop');popfx();burst(e,b);it.f();pops++;$('#bc').textContent=`${Math.min(pops,GOAL)} / ${GOAL}`;setTimeout(()=>el.remove(),350);
+      if(pops===GOAL){score=1;$('#score').textContent=1;later(()=>{speak([['Giỏi quá! Con làm vỡ hết rồi','vi'],['Great job!','en']]);sfx(true);hop()},2000);later(result,4000)}}};
+  const burst=(e,b)=>{const r=sky.getBoundingClientRect(),cx=b.x+(b.el.offsetWidth/2),cy=b.y+(b.el.offsetWidth/2);
+    for(let k=0;k<8;k++){const p=document.createElement('i');p.className='spark';const a=k/8*Math.PI*2;p.style.left=cx+'px';p.style.top=cy+'px';p.style.setProperty('--dx',Math.cos(a)*60+'px');p.style.setProperty('--dy',Math.sin(a)*60+'px');p.style.background=pick1(BC);sky.append(p);setTimeout(()=>p.remove(),600)}};
   const step=t=>{if(!sky.isConnected)return;const dt=Math.min(.05,(t-last)/1000);last=t;spawnT-=dt;
-    if(spawnT<=0&&B.filter(b=>!b.gone).length<5&&pops<GOAL){spawn();spawnT=1.1}
-    for(const b of B){if(b.gone)continue;b.t+=dt;b.y-=b.v*dt;if(b.y<-110){b.gone=true;b.el.remove();continue}b.el.style.transform=`translate(${b.x+Math.sin(b.t*1.5)*10}px,${b.y}px)`}
+    if(spawnT<=0&&B.filter(b=>!b.gone).length<4&&pops<GOAL){spawn();spawnT=1.6}
+    for(const b of B){if(b.gone)continue;b.t+=dt;b.y-=b.v*dt;if(b.y<-160){b.gone=true;b.el.remove();continue}
+      b.el.style.transform=`translate(${b.x+Math.sin(b.t*1.2)*b.amp}px,${b.y}px) rotate(${Math.sin(b.t*1.4)*5}deg)`}
     rafId=requestAnimationFrame(step)};
   cancelAnimationFrame(rafId);rafId=requestAnimationFrame(step);
 }
@@ -1929,7 +1950,7 @@ function result(){
   total+=score;try{localStorage.setItem('bvh_stars',total)}catch(e){}setTotal();
   const r=score/max;
   $('#rtitle').textContent=r>=.99?'Hoàn hảo! 🎉':r>=.6?'Giỏi lắm!':'Cố lên nào!';
-  $('#rtext').textContent=['diff','wsen','wsvi'].includes(game)?`Con tìm được ${score} / ${max} ⭐ (chỗ dùng gợi ý không tính sao)`:game==='jobs'?`Con nối đúng ngay ${score} / ${max} cặp ⭐`:game==='race'?`Con lái đúng ${score} / ${max} câu! Được ${score} ⭐`:game==='tbubble'?'Con bắt được 15 bong bóng! 🫧 Được 1 ⭐':['tcount','tgive'].includes(game)?`Con đếm giỏi quá! Được ${score} ⭐`:game==='l2draw'?`Bức tranh của con đẹp quá! Được ${score} ⭐`:game==='l2order'?`Con xếp đúng ngay ${score} / ${max} đoạn hội thoại ⭐`:/flash$/.test(game)?`Con đã học ${max} từ! Được ${score} ⭐`:game==='trace'?`Con đã tô ${score} chữ cái! Được ${score} ⭐`:/^l\dtrace$/.test(game)?`Con đã tô ${score} từ! Được ${score} ⭐`:
+  $('#rtext').textContent=['diff','wsen','wsvi'].includes(game)?`Con tìm được ${score} / ${max} ⭐ (chỗ dùng gợi ý không tính sao)`:game==='jobs'?`Con nối đúng ngay ${score} / ${max} cặp ⭐`:game==='race'?`Con lái đúng ${score} / ${max} câu! Được ${score} ⭐`:game==='tbubble'?'Con làm vỡ 12 quả bóng rồi! 🎈 Được 1 ⭐':['tcount','tgive'].includes(game)?`Con đếm giỏi quá! Được ${score} ⭐`:game==='l2draw'?`Bức tranh của con đẹp quá! Được ${score} ⭐`:game==='l2order'?`Con xếp đúng ngay ${score} / ${max} đoạn hội thoại ⭐`:/flash$/.test(game)?`Con đã học ${max} từ! Được ${score} ⭐`:game==='trace'?`Con đã tô ${score} chữ cái! Được ${score} ⭐`:/^l\dtrace$/.test(game)?`Con đã tô ${score} từ! Được ${score} ⭐`:
     `Con được ${score} / ${max} ⭐`+(game==='memory'?'':` — đúng ngay lần đầu ${score} câu`);
   intro($('#rtitle').textContent.replace('🎉','')+' Con được '+score+' sao',r>=.6?'Well done!':'Good try!');sfx(true);show('result');
 }
