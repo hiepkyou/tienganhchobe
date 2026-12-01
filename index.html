@@ -388,6 +388,13 @@ h2{font-size:24px;margin:0 0 12px;line-height:1.1}
 .ffly{position:absolute;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;padding:0;z-index:3;
   background:radial-gradient(circle,#fffbd6 0 22%,#eef77e 40%,rgba(238,247,126,.35) 60%,rgba(238,247,126,0) 72%);animation:ffl 1.6s ease-in-out infinite alternate}
 @keyframes ffl{to{transform:translate(8px,-10px) scale(1.15);filter:drop-shadow(0 0 10px #f4ff8a)}}
+.dstage{width:min(100%,520px);aspect-ratio:4/3;margin:14px auto 0;display:grid;place-items:center}
+.dgo{font-size:24px;padding:16px 30px}
+.dcard{width:100%;height:100%;background:#fff;border-radius:24px;box-shadow:0 8px 0 var(--edge);display:grid;place-items:center;animation:dflip .18s ease-out}
+@keyframes dflip{from{opacity:.2;transform:scale(.96)}}
+.dword{font-size:clamp(54px,15vw,96px);font-weight:800;color:#e5383b;text-transform:lowercase;line-height:1;text-align:center;padding:0 10px}
+.dmpic{font-size:clamp(120px,34vw,200px);line-height:1}
+.dcard.dmp{font-size:120px}.dsvg{width:88%;height:88%}
 .todp{background:light-dark(#fff3f6,#3a2440)}
 .ttsbar{display:grid;gap:6px;background:#fff1c2;color:#2b1d0e;border:3px solid #e5383b;border-radius:18px;padding:12px 14px;margin-bottom:12px;font-size:15px;line-height:1.4}
 .ttsbar .chip{justify-self:start;min-height:40px}
@@ -565,6 +572,7 @@ function sentence(it){
   }
 }
 const GAMES=[
+ {id:'tdoman',icon:'⚡',name:'Tráo thẻ nhanh',desc:'Thẻ chữ và hình lướt nhanh, bé chỉ cần xem và nghe',tod:1,a:[3]},
  {id:'thatch',icon:'🥚',name:'Trứng nở bất ngờ',desc:'Chạm chạm chạm… trứng nở ra con gì?',tod:1,a:[3]},
  {id:'twipe',icon:'🪟',name:'Lau kính, bắt đom đóm',desc:'Lau sương hoặc bắt đom đóm để thấy hình ẩn',tod:1,a:[3]},
  {id:'texplore',icon:'📖',name:'Sách biết nói',desc:'Chạm để nghe: con vật, xe cộ, số, chữ',tod:1,a:[3]},
@@ -786,7 +794,7 @@ function next(){
   $('#prog').style.width=(qi/q.length*100)+'%';
   if(qi>=q.length)return result();
   tries=0;busy=false;const it=q[qi];
-  ({twipe,thatch,texplore,tanimal:x=>tsound(x,false),tvehicle:x=>tsound(x,true),tcount,tgive,tabc,tshape,tbubble,l2flash:flash,l2point,l2talk:l1talk,l2order,l2sent:sent,l2trace:trace,l2draw,l1flash:flash,l1circle,l1pick,l1talk,l1sent:sent,l1trace:trace,shapes:shapeQ,wsen:()=>wsearch(false),wsvi:()=>wsearch(true),diff,jobs,odd,pat,sadd:x=>story(x,true),ssub:x=>story(x,false),pick,listen,spell,drag,egg,count,sent,flash,missing,phonics,wall,trace,mcount,madd,msub,mcomp,
+  ({tdoman,twipe,thatch,texplore,tanimal:x=>tsound(x,false),tvehicle:x=>tsound(x,true),tcount,tgive,tabc,tshape,tbubble,l2flash:flash,l2point,l2talk:l1talk,l2order,l2sent:sent,l2trace:trace,l2draw,l1flash:flash,l1circle,l1pick,l1talk,l1sent:sent,l1trace:trace,shapes:shapeQ,wsen:()=>wsearch(false),wsvi:()=>wsearch(true),diff,jobs,odd,pat,sadd:x=>story(x,true),ssub:x=>story(x,false),pick,listen,spell,drag,egg,count,sent,flash,missing,phonics,wall,trace,mcount,madd,msub,mcomp,
     balloon:x=>floaters(x,false),firefly:x=>floaters(x,true)})[game](it);
 }
 const phrase=(n,x)=>NUM[n]+' '+(n===1?x.en:plural(x.en));
@@ -1416,6 +1424,7 @@ const sayL=x=>speak([[`${x.L}. ${x.L} is for ${x.w}`,'en'],[`Chữ ${x.L}, ${x.v
 const dots=n=>`<span class="dots2">${'●'.repeat(n)}</span>`;
 const shapeBig=(t,c)=>`<svg viewBox="0 0 100 100" class="tshp">${t==='circle'?`<circle cx="50" cy="50" r="40" fill="${c}"/>`:t==='square'?`<rect x="12" y="12" width="76" height="76" rx="6" fill="${c}"/>`:t==='triangle'?`<polygon points="50,8 92,88 8,88" fill="${c}"/>`:t==='star'?`<polygon points="${starp(50,52,44)}" fill="${c}"/>`:`<path d="M50 88 C10 60 4 34 22 20 C36 10 48 20 50 30 C52 20 64 10 78 20 C96 34 90 60 50 88Z" fill="${c}"/>`}</svg>`;
 const TQ={
+  tdoman:()=>[0],
   thatch:()=>shuffle([...shuffle(TANI).slice(0,4).map(a=>({k:'a',x:a})),...shuffle(TVEH).slice(0,1).map(v=>({k:'v',x:v})),...shuffle(ABC).slice(0,1).map(l=>({k:'l',x:l}))]),
   twipe:()=>shuffle([...shuffle(TANI).slice(0,3).map(a=>({k:'a',x:a})),...shuffle(TVEH).slice(0,1).map(v=>({k:'v',x:v})),...shuffle(ABC).slice(0,1).map(l=>({k:'l',x:l}))]),
   texplore:()=>[0],
@@ -1448,6 +1457,40 @@ function thatch({k,x}){
       setTimeout(()=>{egg.classList.add('broke');sfx(true);hop();play();toast('Ồ! 🎉');score++;$('#score').textContent=score;busy=false;
         later(()=>{busy=true;qi++;next()},4200)},180);
     }
+  };
+}
+let dmSet='ani',dmSpeed=1100,dmN=8;
+const DMSETS=[['ani','🐮 Con vật'],['veh','🚗 Xe cộ'],['food','🍎 Đồ ăn'],['col','🎨 Màu sắc'],['body','👂 Cơ thể'],['dot','🔴 Chấm số']];
+function dmItems(){
+  if(dmSet==='ani')return shuffle(TANI).slice(0,dmN).map(a=>({w:a.en,p:a.e}));
+  if(dmSet==='veh')return shuffle(TVEH).slice(0,dmN).map(a=>({w:a.en,p:a.e}));
+  if(dmSet==='food')return shuffle(T.food.items).slice(0,dmN).map(a=>({w:a.en,p:a.p}));
+  if(dmSet==='col')return shuffle(T.colors.items).slice(0,dmN).map(a=>({w:a.en,p:a.p}));
+  if(dmSet==='body')return shuffle(T.body.items).slice(0,dmN).map(a=>({w:a.en,p:a.p}));
+  return shuffle([1,2,3,4,5,6,7,8,9,10]).slice(0,dmN).map(n=>({w:N10[n],dots:n}));
+}
+const dotCard=n=>{const pts=[];let k=0;while(pts.length<n&&k++<500){const x=12+Math.random()*76,y=12+Math.random()*76;if(pts.every(([a,b])=>Math.hypot(a-x,b-y)>17))pts.push([x,y])}
+  return `<svg viewBox="0 0 100 100" class="dsvg">${pts.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7" fill="#e5383b"/>`).join('')}</svg>`};
+function tdoman(){
+  stage.innerHTML=`<p class="hint">Bố mẹ chọn bộ thẻ, rồi cho bé ngồi xem và nghe nhé</p>
+  <div class="chips" style="justify-content:center">${DMSETS.map(([k,n])=>`<button class="chip dms" data-k="${k}" aria-pressed="${k===dmSet}">${n}</button>`).join('')}</div>
+  <div class="chips" style="justify-content:center;margin-top:10px"><button class="chip dsp" data-v="1100" aria-pressed="${dmSpeed===1100}">⚡ Nhanh</button><button class="chip dsp" data-v="1700" aria-pressed="${dmSpeed===1700}">🐢 Chậm hơn</button></div>
+  <div class="dstage" id="ds"><button class="btn dgo" id="dgo">▶ Bắt đầu xem</button></div>
+  <p class="vi" style="margin-top:10px">Theo phương pháp Glenn Doman: mỗi lượt chỉ khoảng 20 giây, ngày xem vài lượt. Dừng khi bé còn đang thích thú.</p>`;
+  intro('','Look and listen!','Bố mẹ chọn bộ thẻ rồi bấm bắt đầu nhé');
+  stage.querySelectorAll('.dms').forEach(b=>b.onclick=()=>{dmSet=b.dataset.k;blip();tdoman()});
+  stage.querySelectorAll('.dsp').forEach(b=>b.onclick=()=>{dmSpeed=+b.dataset.v;blip();tdoman()});
+  $('#dgo').onclick=()=>{
+    const items=dmItems(),ds=$('#ds'),k0=sess;let i=0;
+    stage.querySelectorAll('.dms,.dsp').forEach(b=>b.disabled=true);
+    const show=(html,cls)=>{ds.innerHTML=`<div class="dcard ${cls}">${html}</div>`};
+    const stepW=()=>{if(k0!==sess||!ds.isConnected)return;
+      if(i>=items.length){show('👏','dmp');speak([['Giỏi quá!','vi'],['Well done!','en']]);sfx(true);hop();score=1;max=1;$('#score').textContent=1;$('#prog').style.width='100%';later(result,1800);return}
+      const it=items[i];$('#prog').style.width=(i/items.length*100)+'%';
+      show(`<span class="dword">${it.w}</span>`,'word');speak([[it.w,'en']]);
+      setTimeout(()=>{if(k0!==sess||!ds.isConnected)return;
+        show(it.dots?dotCard(it.dots):`<span class="dmpic">${it.p}</span>`,'dmp');i++;setTimeout(stepW,dmSpeed)},dmSpeed)};
+    stepW();
   };
 }
 let wipeKind='glass';
@@ -2033,7 +2076,7 @@ function result(){
   total+=score;try{localStorage.setItem('bvh_stars',total)}catch(e){}setTotal();
   const r=score/max;
   $('#rtitle').textContent=r>=.99?'Hoàn hảo! 🎉':r>=.6?'Giỏi lắm!':'Cố lên nào!';
-  $('#rtext').textContent=['diff','wsen','wsvi'].includes(game)?`Con tìm được ${score} / ${max} ⭐ (chỗ dùng gợi ý không tính sao)`:game==='jobs'?`Con nối đúng ngay ${score} / ${max} cặp ⭐`:game==='race'?`Con lái đúng ${score} / ${max} câu! Được ${score} ⭐`:game==='tbubble'?'Con làm vỡ 12 quả bóng rồi! 🎈 Được 1 ⭐':['tcount','tgive'].includes(game)?`Con đếm giỏi quá! Được ${score} ⭐`:game==='l2draw'?`Bức tranh của con đẹp quá! Được ${score} ⭐`:game==='l2order'?`Con xếp đúng ngay ${score} / ${max} đoạn hội thoại ⭐`:/flash$/.test(game)?`Con đã học ${max} từ! Được ${score} ⭐`:game==='trace'?`Con đã tô ${score} chữ cái! Được ${score} ⭐`:/^l\dtrace$/.test(game)?`Con đã tô ${score} từ! Được ${score} ⭐`:
+  $('#rtext').textContent=['diff','wsen','wsvi'].includes(game)?`Con tìm được ${score} / ${max} ⭐ (chỗ dùng gợi ý không tính sao)`:game==='jobs'?`Con nối đúng ngay ${score} / ${max} cặp ⭐`:game==='race'?`Con lái đúng ${score} / ${max} câu! Được ${score} ⭐`:game==='tdoman'?`Con đã xem xong ${dmN} thẻ! 👏 Được 1 ⭐`:game==='tbubble'?'Con làm vỡ 12 quả bóng rồi! 🎈 Được 1 ⭐':['tcount','tgive'].includes(game)?`Con đếm giỏi quá! Được ${score} ⭐`:game==='l2draw'?`Bức tranh của con đẹp quá! Được ${score} ⭐`:game==='l2order'?`Con xếp đúng ngay ${score} / ${max} đoạn hội thoại ⭐`:/flash$/.test(game)?`Con đã học ${max} từ! Được ${score} ⭐`:game==='trace'?`Con đã tô ${score} chữ cái! Được ${score} ⭐`:/^l\dtrace$/.test(game)?`Con đã tô ${score} từ! Được ${score} ⭐`:
     `Con được ${score} / ${max} ⭐`+(game==='memory'?'':` — đúng ngay lần đầu ${score} câu`);
   intro($('#rtitle').textContent.replace('🎉','')+' Con được '+score+' sao',r>=.6?'Well done!':'Good try!');sfx(true);show('result');
 }
