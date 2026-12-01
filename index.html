@@ -389,6 +389,8 @@ h2{font-size:24px;margin:0 0 12px;line-height:1.1}
   background:radial-gradient(circle,#fffbd6 0 22%,#eef77e 40%,rgba(238,247,126,.35) 60%,rgba(238,247,126,0) 72%);animation:ffl 1.6s ease-in-out infinite alternate}
 @keyframes ffl{to{transform:translate(8px,-10px) scale(1.15);filter:drop-shadow(0 0 10px #f4ff8a)}}
 .todp{background:light-dark(#fff3f6,#3a2440)}
+.ttsbar{display:grid;gap:6px;background:#fff1c2;color:#2b1d0e;border:3px solid #e5383b;border-radius:18px;padding:12px 14px;margin-bottom:12px;font-size:15px;line-height:1.4}
+.ttsbar .chip{justify-self:start;min-height:40px}
 .res{text-align:center}
 .res .bigstar{font-size:84px;line-height:1;animation:hop 1s 2}
 .res p{font-size:22px;margin:8px 0 18px;font-weight:700}
@@ -439,6 +441,7 @@ h2{font-size:24px;margin:0 0 12px;line-height:1.1}
     <p>Giọng đọc lấy từ chính điện thoại hoặc máy tính của bạn, nên mỗi máy nghe một khác. Chọn giọng hay nhất có trong máy ở đây, hoặc cài thêm giọng theo hướng dẫn bên dưới.</p>
     <label class="vrow">Giọng đang dùng<select id="vsel"></select></label>
     <p class="vi" id="vnote" style="margin:-4px 0 10px"></p>
+    <p class="vi" id="vdiag" style="margin:0 0 10px"></p>
     <label class="vrow">Tốc độ đọc: <span id="vrv"></span><input type="range" id="vrate" min="0.5" max="1.1" step="0.05"></label>
     <label class="vchk"><input type="checkbox" id="vion"> Đọc cả câu hướng dẫn bằng tiếng Việt (cho bé chưa biết chữ)</label>
     <p class="vi" id="vinote" style="margin:4px 0 12px"></p>
@@ -631,16 +634,43 @@ function fillVoices(){
   else{sel.disabled=false;for(const v of vs){const o=document.createElement('option');o.value=v.voiceURI;o.textContent=v.name+' ('+v.lang+')'+(vscore(v)>=8?' ★':'');o.selected=voice&&v.voiceURI===voice.voiceURI;sel.append(o)}}
   $('#vnote').textContent=!vs.length?'Chưa tìm thấy giọng tiếng Anh nào trong máy. Hãy cài theo hướng dẫn bên dưới.':
     voice&&vscore(voice)>=8?'👍 Giọng này nghe khá tự nhiên. Các giọng có ★ là giọng hay.':'Giọng này có thể hơi giống robot. Thử chọn giọng có ★, hoặc cài giọng hay hơn theo hướng dẫn bên dưới.';
+  $('#vdiag').textContent=HAS_TTS?`Kiểm tra: trình duyệt có hỗ trợ giọng đọc ✅ · ${enVoices().length} giọng tiếng Anh · ${viVoice?'có':'chưa có'} giọng tiếng Việt`:'Kiểm tra: trình duyệt này KHÔNG hỗ trợ giọng đọc ❌ — hãy mở bằng Chrome hoặc Safari';
   $('#vion').checked=viOn;
   $('#vinote').textContent=viVoice?'✅ Máy có giọng tiếng Việt: '+viVoice.name:'⚠️ Máy chưa có giọng tiếng Việt, nên các câu hướng dẫn chỉ hiện chữ (từ tiếng Anh vẫn đọc bình thường). Xem cách cài ở dưới.';
   $('#vvol').value=viVol;$('#vvv').textContent=Math.round(viVol*100)+'%';
   $('#vrate').value=rate;$('#vrv').textContent=rate<=.65?'rất chậm':rate<=.85?'chậm (hợp với bé)':rate<=1?'bình thường':'nhanh';
 }
-function speak(list){try{speechSynthesis.cancel();for(const [t,l] of list){
-  if(!t)continue;if(l==='vi'&&(!viOn||!viVoice))continue;
-  const u=new SpeechSynthesisUtterance(t);
-  if(l==='vi'){u.voice=viVoice;u.lang=viVoice.lang;u.rate=Math.min(1,rate+.15);u.volume=viVol}else{u.lang=voice?voice.lang:'en-US';u.rate=rate;u.pitch=1.1;u.volume=1;if(voice)u.voice=voice}
-  speechSynthesis.speak(u)}}catch(e){}}
+const HAS_TTS=('speechSynthesis' in window)&&('SpeechSynthesisUtterance' in window);
+let spkGen=0;window.__utts=[];
+function mkUtt(t,l){const u=new SpeechSynthesisUtterance(t);
+  if(l==='vi'){u.voice=viVoice;u.lang=viVoice.lang;u.rate=Math.min(1,rate+.15);u.volume=viVol}
+  else{u.lang=voice?voice.lang:'en-US';u.rate=rate;u.pitch=1.1;u.volume=1;if(voice)u.voice=voice}
+  return u}
+function speak(list){
+  const items=(list||[]).filter(([t,l])=>t&&!(l==='vi'&&(!viOn||!viVoice)));
+  if(!HAS_TTS){noTTS();if(items.length)ding();return}
+  if(!items.length){try{speechSynthesis.cancel()}catch(e){};ding();return}
+  const ss=speechSynthesis,g=++spkGen,wasBusy=ss.speaking||ss.pending;
+  try{ss.cancel()}catch(e){}
+  const go=()=>{
+    if(g!==spkGen)return;
+    let started=false;
+    try{ss.resume()}catch(e){}
+    window.__utts=items.map(([t,l])=>{const u=mkUtt(t,l);u.onstart=()=>{started=true};return u});
+    try{window.__utts.forEach(u=>ss.speak(u))}catch(e){}
+    // Một số trình duyệt (nhất là Chrome) đôi khi "nuốt" câu đầu: thử phát lại 1 lần
+    setTimeout(()=>{if(g!==spkGen||started||ss.speaking)return;
+      try{ss.cancel();ss.resume();window.__utts=items.map(([t,l])=>{const u=mkUtt(t,l);u.onstart=()=>{started=true};return u});window.__utts.forEach(u=>ss.speak(u))}catch(e){}},900);
+  };
+  wasBusy?setTimeout(go,90):go();
+}
+let ttsWarned=false;
+function noTTS(msg){
+  if(ttsWarned)return;ttsWarned=true;
+  const b=document.createElement('div');b.className='ttsbar';b.setAttribute('role','alert');
+  b.innerHTML=`<b>⚠️ ${msg||'Trình duyệt này không có giọng đọc'}</b><span>Hãy mở trang bằng <b>Chrome</b> (Android, máy tính) hoặc <b>Safari</b> (iPhone, iPad). Nếu đang mở trong Zalo, Facebook, Messenger: bấm nút <b>⋯</b> → <b>Mở bằng trình duyệt</b>. Sau đó vào <b>🔊 Giọng đọc</b> để thử.</span><button class="chip" id="ttsx">Đã hiểu</button>`;
+  document.querySelector('.wrap').prepend(b);b.querySelector('#ttsx').onclick=()=>b.remove();
+}
 const say=t=>speak([[t,'en']]);
 let lastIntro=[];
 const saidVi=new Set();
@@ -656,7 +686,13 @@ function intro(vi,en,once){
   if(first)speak(lastIntro);else if(en)speak([[en,'en']]);else{try{speechSynthesis.cancel()}catch(e){};ding()}
 }
 const retry=(w,msg='Thử lại nhé')=>speak([[msg,'vi'],[w,'en']]);
-document.addEventListener('pointerdown',()=>{try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}},{once:true});
+let unlocked=false;
+document.addEventListener('pointerdown',()=>{
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}
+  if(unlocked||!HAS_TTS)return;unlocked=true;
+  try{const u=new SpeechSynthesisUtterance('.');u.volume=0;u.rate=2;speechSynthesis.speak(u)}catch(e){}
+},true);
+setTimeout(()=>{if(HAS_TTS){let n=0;try{n=speechSynthesis.getVoices().length}catch(e){};if(!n)setTimeout(()=>{let m=0;try{m=speechSynthesis.getVoices().length}catch(e){};if(!m)noTTS('Máy hoặc trình duyệt này chưa có giọng đọc')},2500)}else noTTS()},800);
 let ac=null;
 function sfx(ok){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const notes=ok?[660,880,1100]:[220,180];notes.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=ok?'triangle':'square';o.frequency.value=f;g.gain.setValueAtTime(.0001,ac.currentTime+i*.1);g.gain.exponentialRampToValueAtTime(ok?.25:.08,ac.currentTime+i*.1+.02);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+i*.1+.18);o.connect(g).connect(ac.destination);o.start(ac.currentTime+i*.1);o.stop(ac.currentTime+i*.1+.2)})}catch(e){}}
 function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),900)}
