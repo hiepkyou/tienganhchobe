@@ -426,6 +426,14 @@ h2{font-size:24px;margin:0 0 12px;line-height:1.1}
 @keyframes vtw{50%{transform:scale(1.4);filter:drop-shadow(0 0 12px #fff6a0)}}
 .veaten{transition:transform .8s,opacity .8s;transform:scale(0);opacity:0}
 .vsplash .vin{animation:vspl .9s forwards}@keyframes vspl{from{transform:scale(.3)}60%{transform:scale(1.2) translateY(-30%)}to{opacity:0}}
+.dsc{position:relative;width:min(100%,600px);aspect-ratio:4/3;margin:0 auto;border-radius:24px;overflow:hidden;box-shadow:0 6px 0 var(--edge)}
+.dit{position:absolute;transform:translate(-50%,-50%);line-height:1;background:none;padding:4px;border-radius:50%;transition:transform .2s}
+.dit:active{transform:translate(-50%,-50%) scale(1.2)}
+.dit.got::after{content:'✓';position:absolute;right:-4px;top:-4px;width:18px;height:18px;border-radius:50%;background:var(--ok);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center}
+.dzoom{position:absolute;inset:0;z-index:5;display:grid;place-content:center;justify-items:center;gap:2px;background:rgba(255,255,255,.72);opacity:0;pointer-events:none;transition:opacity .2s}
+.dzoom.show{opacity:1;pointer-events:auto}
+.dze{font-size:clamp(120px,36vw,200px);line-height:1;transform:scale(.3);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}.dzoom.show .dze{transform:scale(1)}
+.dzw{font-size:clamp(32px,9vw,48px);color:#e5383b;line-height:1.1}.dzv{font-size:18px;font-weight:800;color:#2b1d0e}
 .todp{background:light-dark(#fff3f6,#3a2440)}
 .ttsbar{display:grid;gap:6px;background:#fff1c2;color:#2b1d0e;border:3px solid #e5383b;border-radius:18px;padding:12px 14px;margin-bottom:12px;font-size:15px;line-height:1.4}
 .ttsbar .chip{justify-self:start;min-height:40px}
@@ -603,6 +611,7 @@ function sentence(it){
   }
 }
 const GAMES=[
+ {id:'tscene',icon:'🔎',name:'Khám phá khung cảnh',desc:'Chạm vào đồ vật trong tranh để nghe tên',tod:1,a:[3]},
  {id:'tvideo',icon:'🎬',name:'Phim hoạt hình chạm',desc:'Xem phim ngắn, chạm khi thấy bàn tay 👆',tod:1,a:[3]},
  {id:'tmulti',icon:'👆',name:'Chạm đa giác quan',desc:'Chạm vào tranh: nhân vật chuyển động và kêu',tod:1,a:[3]},
  {id:'tdoman',icon:'⚡',name:'Tráo thẻ nhanh',desc:'Thẻ chữ và hình lướt nhanh, bé chỉ cần xem và nghe',tod:1,a:[3]},
@@ -827,7 +836,7 @@ function next(){
   $('#prog').style.width=(qi/q.length*100)+'%';
   if(qi>=q.length)return result();
   tries=0;busy=false;const it=q[qi];
-  ({tvideo,tmulti,tdoman,twipe,thatch,texplore,tanimal:x=>tsound(x,false),tvehicle:x=>tsound(x,true),tcount,tgive,tabc,tshape,tbubble,l2flash:flash,l2point,l2talk:l1talk,l2order,l2sent:sent,l2trace:trace,l2draw,l1flash:flash,l1circle,l1pick,l1talk,l1sent:sent,l1trace:trace,shapes:shapeQ,wsen:()=>wsearch(false),wsvi:()=>wsearch(true),diff,jobs,odd,pat,sadd:x=>story(x,true),ssub:x=>story(x,false),pick,listen,spell,drag,egg,count,sent,flash,missing,phonics,wall,trace,mcount,madd,msub,mcomp,
+  ({tscene,tvideo,tmulti,tdoman,twipe,thatch,texplore,tanimal:x=>tsound(x,false),tvehicle:x=>tsound(x,true),tcount,tgive,tabc,tshape,tbubble,l2flash:flash,l2point,l2talk:l1talk,l2order,l2sent:sent,l2trace:trace,l2draw,l1flash:flash,l1circle,l1pick,l1talk,l1sent:sent,l1trace:trace,shapes:shapeQ,wsen:()=>wsearch(false),wsvi:()=>wsearch(true),diff,jobs,odd,pat,sadd:x=>story(x,true),ssub:x=>story(x,false),pick,listen,spell,drag,egg,count,sent,flash,missing,phonics,wall,trace,mcount,madd,msub,mcomp,
     balloon:x=>floaters(x,false),firefly:x=>floaters(x,true)})[game](it);
 }
 const phrase=(n,x)=>NUM[n]+' '+(n===1?x.en:plural(x.en));
@@ -1457,6 +1466,7 @@ const sayL=x=>speak([[`${x.L}. ${x.L} is for ${x.w}`,'en'],[`Chữ ${x.L}, ${x.v
 const dots=n=>`<span class="dots2">${'●'.repeat(n)}</span>`;
 const shapeBig=(t,c)=>`<svg viewBox="0 0 100 100" class="tshp">${t==='circle'?`<circle cx="50" cy="50" r="40" fill="${c}"/>`:t==='square'?`<rect x="12" y="12" width="76" height="76" rx="6" fill="${c}"/>`:t==='triangle'?`<polygon points="50,8 92,88 8,88" fill="${c}"/>`:t==='star'?`<polygon points="${starp(50,52,44)}" fill="${c}"/>`:`<path d="M50 88 C10 60 4 34 22 20 C36 10 48 20 50 30 C52 20 64 10 78 20 C96 34 90 60 50 88Z" fill="${c}"/>`}</svg>`;
 const TQ={
+  tscene:()=>shuffle(Object.keys(DSCN)).slice(0,3),
   tvideo:()=>shuffle(Object.keys(STORIES)).slice(0,3),
   tmulti:()=>{const a=shuffle(MSUB.filter(m=>TANI.some(x=>x.en===m[0]))).slice(0,3),v=shuffle(MSUB.filter(m=>TVEH.some(x=>x.en===m[0]))).slice(0,3);return shuffle([...a,...v])},
   tdoman:()=>[0],
@@ -1493,6 +1503,38 @@ function thatch({k,x}){
         later(()=>{busy=true;qi++;next()},4200)},180);
     }
   };
+}
+const DSCN={
+  farm:{t:'Nông trại',bg:'linear-gradient(#bfe6ff 0 46%,#a6d96a 46%)',it:[['☀️','sun','mặt trời',86,12,44],['☁️','cloud','đám mây',22,13,50],['🏡','house','ngôi nhà',17,38,70],['🌳','tree','cái cây',44,34,62],['🚜','tractor','máy cày',76,44,58],
+    ['🐮','cow','con bò',24,68,58],['🐷','pig','con lợn',52,74,48],['🐔','chicken','con gà',72,84,40],['🐑','sheep','con cừu',88,66,48],['🦆','duck','con vịt',8,88,40],['🌻','sunflower','hoa hướng dương',60,55,38],['🐶','dog','con chó',38,90,40]]},
+  room:{t:'Phòng ngủ',bg:'linear-gradient(#ffe7c2 0 60%,#d9a066 60%)',it:[['🪟','window','cửa sổ',18,22,58],['⏰','clock','đồng hồ',50,15,40],['🖼️','picture','bức tranh',80,22,50],['💡','light','bóng đèn',62,10,34],
+    ['🛏️','bed','cái giường',28,58,92],['🧸','teddy bear','gấu bông',34,46,40],['🪑','chair','cái ghế',76,58,58],['⚽','ball','quả bóng',55,84,38],['📕','book','quyển sách',70,86,34],['🚗','car','ô tô đồ chơi',88,86,36],['🐱','cat','con mèo',46,72,42],['🩴','slippers','đôi dép',12,88,34]]},
+  kitchen:{t:'Nhà bếp',bg:'linear-gradient(#e8f4ff 0 56%,#c7a27a 56%)',it:[['🍳','pan','cái chảo',18,18,48],['☕','cup','cái cốc',40,16,40],['🥄','spoon','cái thìa',58,16,36],['🫖','teapot','ấm trà',80,18,46],
+    ['🍞','bread','bánh mì',16,48,46],['🥛','milk','sữa',34,46,42],['🍎','apple','quả táo',52,48,40],['🍌','banana','quả chuối',70,48,44],['🥕','carrot','củ cà rốt',88,48,42],['🍰','cake','bánh ngọt',28,80,48],['🥚','egg','quả trứng',52,82,38],['🍉','watermelon','dưa hấu',76,80,50]]},
+  park:{t:'Công viên',bg:'linear-gradient(#9fd8ff 0 50%,#8fd16a 50%)',it:[['☀️','sun','mặt trời',86,12,44],['☁️','cloud','đám mây',20,14,50],['🪁','kite','con diều',52,16,44],['🐦','bird','con chim',70,26,36],['🌳','tree','cái cây',14,44,66],['🦋','butterfly','con bướm',40,40,34],
+    ['🛝','slide','cầu trượt',80,50,60],['🌷','flower','bông hoa',30,64,38],['⚽','ball','quả bóng',52,74,38],['🚲','bicycle','xe đạp',22,84,52],['🐶','dog','con chó',70,84,46],['🍦','ice cream','kem',90,80,36]]},
+  sea:{t:'Bãi biển',bg:'linear-gradient(#bfe9ff 0 34%,#3fa7d6 34% 80%,#f3d9a4 80%)',it:[['☀️','sun','mặt trời',86,10,44],['☁️','cloud','đám mây',22,12,48],['⛵','boat','con thuyền',60,26,54],['🐦','bird','con chim',36,16,34],['🐳','whale','cá voi',22,48,60],
+    ['🐟','fish','con cá',52,50,40],['🐠','fish','con cá',78,58,40],['🐙','octopus','bạch tuộc',40,68,44],['🐢','turtle','con rùa',66,72,44],['🦀','crab','con cua',18,90,40],['🐚','shell','vỏ sò',50,90,34],['⭐','starfish','sao biển',80,90,38]]}
+};
+function tscene(key){
+  const S=DSCN[key],found=new Set();
+  stage.innerHTML=`<p class="hint">${S.t}: chạm vào từng đồ vật nhé! <span class="vi" id="dcnt">0 / ${S.it.length}</span></p>
+  <div class="dsc" id="dsc" style="background:${S.bg}">${S.it.map(([e,w,vi,x,y,z],i)=>`<button class="dit" data-i="${i}" style="left:${x}%;top:${y}%;font-size:${z}px" aria-label="${vi}">${e}</button>`).join('')}
+  <div class="dzoom" id="dz"><span class="dze"></span><b class="dzw"></b><small class="dzv"></small></div></div>
+  <div class="row" style="margin-top:12px"><button class="btn" id="dnx" hidden>Tranh tiếp theo ▶</button></div>`;
+  intro('','Touch and find!','Chạm vào từng đồ vật trong tranh để nghe tên nhé');
+  const dz=$('#dz');let zt=0;
+  stage.querySelectorAll('.dit').forEach(b=>b.onclick=()=>{
+    const [e,w,vi]=S.it[+b.dataset.i],ani=TANI.find(a=>a.en===w);
+    dz.querySelector('.dze').textContent=e;dz.querySelector('.dzw').textContent=w;dz.querySelector('.dzv').textContent=vi;
+    dz.classList.remove('show');void dz.offsetWidth;dz.classList.add('show');clearTimeout(zt);zt=setTimeout(()=>dz.classList.remove('show'),1900);
+    ani?sayAni({...ani,vi}):speak([[w,'en'],[vi,'vi']]);blip();
+    if(!found.has(b.dataset.i)){found.add(b.dataset.i);b.classList.add('got');$('#dcnt').textContent=`${found.size} / ${S.it.length}`;
+      if(found.size===Math.ceil(S.it.length/2))$('#dnx').hidden=false;
+      if(found.size===S.it.length){score++;$('#score').textContent=score;later(()=>{speak([['Giỏi quá! Con tìm hết rồi','vi'],['Great job!','en']]);sfx(true);hop();toast('Tìm hết rồi! 🎉')},2000);later(()=>{qi++;next()},4200)}}
+  });
+  dz.onclick=()=>dz.classList.remove('show');
+  $('#dnx').onclick=()=>{if(found.size<S.it.length){score++;$('#score').textContent=score}sess++;qi++;next()};
 }
 const STORIES={
   apple:{t:'Quả táo',bg:'linear-gradient(#bfe6ff 0 60%,#8fd16a 60%)',run:async A=>{
@@ -2221,7 +2263,7 @@ function result(){
   total+=score;try{localStorage.setItem('bvh_stars',total)}catch(e){}setTotal();
   const r=score/max;
   $('#rtitle').textContent=r>=.99?'Hoàn hảo! 🎉':r>=.6?'Giỏi lắm!':'Cố lên nào!';
-  $('#rtext').textContent=['diff','wsen','wsvi'].includes(game)?`Con tìm được ${score} / ${max} ⭐ (chỗ dùng gợi ý không tính sao)`:game==='jobs'?`Con nối đúng ngay ${score} / ${max} cặp ⭐`:game==='race'?`Con lái đúng ${score} / ${max} câu! Được ${score} ⭐`:game==='tvideo'?`Con đã xem ${max} phim! 🎬 Được ${score} ⭐`:game==='tmulti'?`Con đã chơi cùng ${max} bạn! 👏 Được ${score} ⭐`:game==='tdoman'?`Con đã xem xong ${dmN} thẻ! 👏 Được 1 ⭐`:game==='tbubble'?'Con làm vỡ 12 quả bóng rồi! 🎈 Được 1 ⭐':['tcount','tgive'].includes(game)?`Con đếm giỏi quá! Được ${score} ⭐`:game==='l2draw'?`Bức tranh của con đẹp quá! Được ${score} ⭐`:game==='l2order'?`Con xếp đúng ngay ${score} / ${max} đoạn hội thoại ⭐`:/flash$/.test(game)?`Con đã học ${max} từ! Được ${score} ⭐`:game==='trace'?`Con đã tô ${score} chữ cái! Được ${score} ⭐`:/^l\dtrace$/.test(game)?`Con đã tô ${score} từ! Được ${score} ⭐`:
+  $('#rtext').textContent=['diff','wsen','wsvi'].includes(game)?`Con tìm được ${score} / ${max} ⭐ (chỗ dùng gợi ý không tính sao)`:game==='jobs'?`Con nối đúng ngay ${score} / ${max} cặp ⭐`:game==='race'?`Con lái đúng ${score} / ${max} câu! Được ${score} ⭐`:game==='tscene'?`Con đã khám phá ${max} bức tranh! 🔎 Được ${score} ⭐`:game==='tvideo'?`Con đã xem ${max} phim! 🎬 Được ${score} ⭐`:game==='tmulti'?`Con đã chơi cùng ${max} bạn! 👏 Được ${score} ⭐`:game==='tdoman'?`Con đã xem xong ${dmN} thẻ! 👏 Được 1 ⭐`:game==='tbubble'?'Con làm vỡ 12 quả bóng rồi! 🎈 Được 1 ⭐':['tcount','tgive'].includes(game)?`Con đếm giỏi quá! Được ${score} ⭐`:game==='l2draw'?`Bức tranh của con đẹp quá! Được ${score} ⭐`:game==='l2order'?`Con xếp đúng ngay ${score} / ${max} đoạn hội thoại ⭐`:/flash$/.test(game)?`Con đã học ${max} từ! Được ${score} ⭐`:game==='trace'?`Con đã tô ${score} chữ cái! Được ${score} ⭐`:/^l\dtrace$/.test(game)?`Con đã tô ${score} từ! Được ${score} ⭐`:
     `Con được ${score} / ${max} ⭐`+(game==='memory'?'':` — đúng ngay lần đầu ${score} câu`);
   intro($('#rtitle').textContent.replace('🎉','')+' Con được '+score+' sao',r>=.6?'Well done!':'Good try!');sfx(true);show('result');
 }
