@@ -434,6 +434,23 @@ h2{font-size:24px;margin:0 0 12px;line-height:1.1}
 .dzoom.show{opacity:1;pointer-events:auto}
 .dze{font-size:clamp(120px,36vw,200px);line-height:1;transform:scale(.3);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}.dzoom.show .dze{transform:scale(1)}
 .dzw{font-size:clamp(32px,9vw,48px);color:#e5383b;line-height:1.1}.dzv{font-size:18px;font-weight:800;color:#2b1d0e}
+.bsec{margin:16px 0 8px;font-size:20px}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.bcard{background:#fff;color:#2b1d0e;border-radius:18px;padding:8px 6px;box-shadow:0 5px 0 var(--edge);border:4px solid #7bd389;display:grid;justify-items:center;gap:2px;min-height:118px}
+.bcard.bs{border-color:#4cc9f0}.bcard.bl{border-color:#b388ff}.bcard.bh{border-color:#ff8fab}.bcard.seen{outline:3px solid var(--ok);outline-offset:2px}
+.bcard small{font-weight:800;font-size:13px;line-height:1.15}
+.bvis{display:grid;place-items:center;min-height:72px;width:100%}
+.bdig{font-size:52px;line-height:1;color:#e5383b}.bemo{font-size:13px;line-height:1.15;max-width:90px;word-break:break-all}
+.bsign{font-size:58px;line-height:1;color:#e5383b}
+.bsv{width:68px;height:68px}
+.bzoom{position:fixed;inset:0;z-index:20;background:rgba(43,29,14,.45);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.bzoom.show{opacity:1;pointer-events:auto}
+.bzin{background:#fff;color:#2b1d0e;border-radius:30px;padding:20px 24px;width:min(90vw,440px);display:grid;justify-items:center;gap:6px;transform:scale(.5);transition:transform .35s cubic-bezier(.3,1.6,.5,1);box-shadow:0 12px 0 rgba(0,0,0,.15)}
+.bzoom.show .bzin{transform:scale(1)}
+.bzv{display:grid;justify-items:center;gap:6px}.bzv .bsv{width:min(60vw,240px);height:min(60vw,240px)}
+.bdig.big{font-size:min(40vw,170px)}.bemo.big{font-size:clamp(26px,8vw,40px);max-width:min(80vw,380px);text-align:center;line-height:1.2}
+.bsign.big{font-size:min(44vw,190px)}
+.bzt{font-size:clamp(28px,8vw,40px);color:#e5383b;line-height:1.1;text-align:center}.bze{font-size:18px;font-weight:800}
 .todp{background:light-dark(#fff3f6,#3a2440)}
 .ttsbar{display:grid;gap:6px;background:#fff1c2;color:#2b1d0e;border:3px solid #e5383b;border-radius:18px;padding:12px 14px;margin-bottom:12px;font-size:15px;line-height:1.4}
 .ttsbar .chip{justify-self:start;min-height:40px}
@@ -611,6 +628,7 @@ function sentence(it){
   }
 }
 const GAMES=[
+ {id:'tboard',icon:'🔢',name:'Bảng số và hình dạng',desc:'Chạm để xem to và nghe: số, dấu, nét, hình',tod:1,a:[3]},
  {id:'tscene',icon:'🔎',name:'Khám phá khung cảnh',desc:'Chạm vào đồ vật trong tranh để nghe tên',tod:1,a:[3]},
  {id:'tvideo',icon:'🎬',name:'Phim hoạt hình chạm',desc:'Xem phim ngắn, chạm khi thấy bàn tay 👆',tod:1,a:[3]},
  {id:'tmulti',icon:'👆',name:'Chạm đa giác quan',desc:'Chạm vào tranh: nhân vật chuyển động và kêu',tod:1,a:[3]},
@@ -646,6 +664,7 @@ const GAMES=[
  {id:'sent',icon:'💬',name:'Xếp câu',desc:'Xếp từ thành câu: I see a dog',a:[7]},
  {id:'wall',icon:'🧱',name:'Xây tường',desc:'Xếp câu, bỏ viên gạch thừa',a:[7]},
  {id:'trace',icon:'✍️',name:'Tô chữ cái',desc:'Dùng ngón tay tô theo chữ',a:[7]},
+ {id:'mboard',icon:'🔢',name:'Bảng số và hình dạng',desc:'Số 0–10, dấu + − × ÷ = > <, các nét và 12 hình',m:1,a:[7]},
  {id:'sadd',icon:'🍬',name:'Bài toán cộng',desc:'Mẹ cho thêm kẹo, ô tô chạy đến…',d20:'Bài toán cộng, kết quả 11–19',m:1,a:[7]},
  {id:'ssub',icon:'🚗',name:'Bài toán trừ',desc:'Bé ăn mất kẹo, ô tô chạy đi…',d20:'Bài toán trừ với số 11–19',m:1,a:[7]},
  {id:'shapes',icon:'🔺',name:'Đếm hình',desc:'Có bao nhiêu hình tam giác, ngũ giác…?',m:1,a:[7]},
@@ -811,6 +830,7 @@ function start(g){
   if(g==='jobs'){const per=small()?3:4,p=shuffle(JOBS).slice(0,per*(small()?2:3));q=[];for(let i=0;i<p.length;i+=per)q.push(p.slice(i,i+per));max=p.length;return next()}
   if(g==='odd'){q=Array.from({length:N},genOdd);max=N;return next()}
   if(L1Q[g]||L2Q[g]){q=(L1Q[g]||L2Q[g])();max=q.length;return next()}
+  if(g==='mboard'){q=[0];max=1;return next()}
   if(TQ[g]){q=TQ[g]();max=q.length;return next()}
   if(g==='shapes'){q=Array.from({length:N},genShape);max=N;return next()}
   if(g==='wsen'||g==='wsvi'){q=[0,1];max=q.length*(age===11?6:4);return next()}
@@ -836,7 +856,7 @@ function next(){
   $('#prog').style.width=(qi/q.length*100)+'%';
   if(qi>=q.length)return result();
   tries=0;busy=false;const it=q[qi];
-  ({tscene,tvideo,tmulti,tdoman,twipe,thatch,texplore,tanimal:x=>tsound(x,false),tvehicle:x=>tsound(x,true),tcount,tgive,tabc,tshape,tbubble,l2flash:flash,l2point,l2talk:l1talk,l2order,l2sent:sent,l2trace:trace,l2draw,l1flash:flash,l1circle,l1pick,l1talk,l1sent:sent,l1trace:trace,shapes:shapeQ,wsen:()=>wsearch(false),wsvi:()=>wsearch(true),diff,jobs,odd,pat,sadd:x=>story(x,true),ssub:x=>story(x,false),pick,listen,spell,drag,egg,count,sent,flash,missing,phonics,wall,trace,mcount,madd,msub,mcomp,
+  ({tboard:board,mboard:board,tscene,tvideo,tmulti,tdoman,twipe,thatch,texplore,tanimal:x=>tsound(x,false),tvehicle:x=>tsound(x,true),tcount,tgive,tabc,tshape,tbubble,l2flash:flash,l2point,l2talk:l1talk,l2order,l2sent:sent,l2trace:trace,l2draw,l1flash:flash,l1circle,l1pick,l1talk,l1sent:sent,l1trace:trace,shapes:shapeQ,wsen:()=>wsearch(false),wsvi:()=>wsearch(true),diff,jobs,odd,pat,sadd:x=>story(x,true),ssub:x=>story(x,false),pick,listen,spell,drag,egg,count,sent,flash,missing,phonics,wall,trace,mcount,madd,msub,mcomp,
     balloon:x=>floaters(x,false),firefly:x=>floaters(x,true)})[game](it);
 }
 const phrase=(n,x)=>NUM[n]+' '+(n===1?x.en:plural(x.en));
@@ -1466,6 +1486,7 @@ const sayL=x=>speak([[`${x.L}. ${x.L} is for ${x.w}`,'en'],[`Chữ ${x.L}, ${x.v
 const dots=n=>`<span class="dots2">${'●'.repeat(n)}</span>`;
 const shapeBig=(t,c)=>`<svg viewBox="0 0 100 100" class="tshp">${t==='circle'?`<circle cx="50" cy="50" r="40" fill="${c}"/>`:t==='square'?`<rect x="12" y="12" width="76" height="76" rx="6" fill="${c}"/>`:t==='triangle'?`<polygon points="50,8 92,88 8,88" fill="${c}"/>`:t==='star'?`<polygon points="${starp(50,52,44)}" fill="${c}"/>`:`<path d="M50 88 C10 60 4 34 22 20 C36 10 48 20 50 30 C52 20 64 10 78 20 C96 34 90 60 50 88Z" fill="${c}"/>`}</svg>`;
 const TQ={
+  tboard:()=>[0],mboard:()=>[0],
   tscene:()=>shuffle(Object.keys(DSCN)).slice(0,3),
   tvideo:()=>shuffle(Object.keys(STORIES)).slice(0,3),
   tmulti:()=>{const a=shuffle(MSUB.filter(m=>TANI.some(x=>x.en===m[0]))).slice(0,3),v=shuffle(MSUB.filter(m=>TVEH.some(x=>x.en===m[0]))).slice(0,3);return shuffle([...a,...v])},
@@ -1503,6 +1524,41 @@ function thatch({k,x}){
         later(()=>{busy=true;qi++;next()},4200)},180);
     }
   };
+}
+const BNUM=[['','',''],['🚗','car','cars','chiếc ô tô'],['🧸','teddy bear','teddy bears','con gấu bông'],['🐬','dolphin','dolphins','con cá heo'],['☂️','umbrella','umbrellas','cái ô'],['🌹','rose','roses','bông hồng'],
+  ['🍭','lollipop','lollipops','cái kẹo mút'],['🍓','strawberry','strawberries','quả dâu tây'],['🎈','balloon','balloons','quả bóng bay'],['🍎','apple','apples','quả táo'],['🍊','orange','oranges','quả cam']];
+const BSIGN=[['+','dấu cộng','plus'],['−','dấu trừ','minus'],['×','dấu nhân','times'],['÷','dấu chia','divided by'],['=','dấu bằng','equals'],['>','dấu lớn hơn','greater than'],['<','dấu nhỏ hơn','less than']];
+const BLINE=[['straight','nét thẳng','straight line','M10 50 H90'],['curve','nét cong','curved line','M10 64 Q50 10 90 64'],['wave','nét lượn sóng','wavy line','M8 50 q10 -22 20 0 t20 0 t20 0 t20 0'],['dash','nét đứt','dashed line','M10 50 H90']];
+const BSHAPE=[['circle','hình tròn','circle','#2a9df4'],['square','hình vuông','square','#2b3aa8'],['rect','hình chữ nhật','rectangle','#b0249c'],['triangle','hình tam giác','triangle','#f5d90a'],['oval','hình bầu dục','oval','#1fa45a'],
+  ['star','hình ngôi sao','star','#7b2fbe'],['heart','hình trái tim','heart','#e5383b'],['trap','hình tứ giác','quadrilateral','#f08a1c'],['hex','hình lục giác','hexagon','#3949ab'],['rhombus','hình thoi','rhombus','#e6a0c4'],
+  ['semi','hình bán nguyệt','semicircle','#9ccc3c'],['crescent','hình lưỡi liềm','crescent','#8e44ad']];
+function bshape(t,c){
+  const P={circle:`<circle cx="50" cy="50" r="40"/>`,square:`<rect x="14" y="14" width="72" height="72" rx="3"/>`,rect:`<rect x="8" y="24" width="84" height="52" rx="3"/>`,triangle:`<polygon points="50,10 92,88 8,88"/>`,
+    oval:`<ellipse cx="50" cy="50" rx="44" ry="30"/>`,star:`<polygon points="${starp(50,53,44)}"/>`,heart:`<path d="M50 88 C10 60 4 34 22 20 C36 10 48 20 50 30 C52 20 64 10 78 20 C96 34 90 60 50 88Z"/>`,
+    trap:`<polygon points="24,22 90,22 76,80 10,80"/>`,hex:`<polygon points="${ngon(6,50,50,42,0)}"/>`,rhombus:`<polygon points="50,8 88,50 50,92 12,50"/>`,semi:`<path d="M6 66 A44 44 0 0 1 94 66 Z"/>`,
+    crescent:`<path d="M64 10 A40 40 0 1 0 64 90 A32 32 0 1 1 64 10 Z"/>`};
+  return `<svg viewBox="0 0 100 100" class="bsv" style="fill:${c}">${P[t]}</svg>`;
+}
+const bline=(d,dash)=>`<svg viewBox="0 0 100 100" class="bsv"><path d="${d}" fill="none" stroke="#2b1d0e" stroke-width="5" stroke-linecap="round" ${dash?'stroke-dasharray="9 8"':''}/></svg>`;
+function board(){
+  const cards=[];
+  for(let n=0;n<=10;n++){const [e,s1,pl,vi]=BNUM[n];cards.push({sec:'Số',vis:`<b class="bdig">${n}</b><span class="bemo">${e.repeat(n)}</span>`,big:`<b class="bdig big">${n}</b><span class="bemo big">${e.repeat(n)}</span>`,
+    vi:`số ${VIN[n]}`,say:[[n?`Số ${VIN[n]}. ${VIN[n]} ${vi}`:'Số không','vi'],[n?`${N10[n]}. ${N10[n]} ${n===1?s1:pl}`:'zero','en']],en:N10[n]})}
+  BSIGN.forEach(([g,vi,en])=>cards.push({sec:'Dấu',vis:`<b class="bsign">${g}</b>`,big:`<b class="bsign big">${g}</b>`,vi,en,say:[[vi,'vi'],[en,'en']]}));
+  BLINE.forEach(([k,vi,en,d])=>cards.push({sec:'Nét',vis:bline(d,k==='dash'),big:bline(d,k==='dash'),vi,en,say:[[vi,'vi'],[en,'en']]}));
+  BSHAPE.forEach(([k,vi,en,c])=>cards.push({sec:'Hình',vis:bshape(k,c),big:bshape(k,c),vi,en,say:[[vi,'vi'],[en,'en']]}));
+  const secs=[['Số','🔢 Số đếm'],['Dấu','➕ Các dấu'],['Nét','〰️ Các nét'],['Hình','🔷 Hình dạng']];
+  stage.innerHTML=`<p class="hint">Bé khám phá số và hình dạng — chạm vào ô để xem to và nghe nhé!</p>
+  ${secs.map(([k,t])=>`<h3 class="bsec">${t}</h3><div class="bgrid">${cards.map((c,i)=>c.sec===k?`<button class="bcard b${k==='Số'?'n':k==='Dấu'?'s':k==='Nét'?'l':'h'}" data-i="${i}" aria-label="${c.vi}"><span class="bvis">${c.vis}</span><small>${c.vi}</small></button>`:'').join('')}</div>`).join('')}
+  <div class="bzoom" id="bz"><div class="bzin"><div class="bzv"></div><b class="bzt"></b><small class="bze"></small></div></div>`;
+  intro('','Touch and listen!','Chạm vào từng ô để xem to và nghe đọc nhé');
+  const bz=$('#bz');let zt=0;
+  stage.querySelectorAll('.bcard').forEach(b=>b.onclick=()=>{const c=cards[+b.dataset.i];
+    bz.querySelector('.bzv').innerHTML=c.big;bz.querySelector('.bzt').textContent=c.vi;bz.querySelector('.bze').textContent=c.en;
+    bz.classList.remove('show');void bz.offsetWidth;bz.classList.add('show');clearTimeout(zt);zt=setTimeout(()=>bz.classList.remove('show'),3200);
+    speak(c.say);blip();b.classList.add('seen')});
+  bz.onclick=()=>bz.classList.remove('show');
+  $('#prog').style.width='100%';
 }
 const DSCN={
   farm:{t:'Nông trại',bg:'linear-gradient(#bfe6ff 0 46%,#a6d96a 46%)',it:[['☀️','sun','mặt trời',86,12,44],['☁️','cloud','đám mây',22,13,50],['🏡','house','ngôi nhà',17,38,70],['🌳','tree','cái cây',44,34,62],['🚜','tractor','máy cày',76,44,58],
