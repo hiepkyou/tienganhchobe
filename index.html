@@ -581,6 +581,31 @@ h2{font-size:24px;margin:0 0 12px;line-height:1.1}
 .shtray{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 .shi{width:min(22vw,100px);height:min(22vw,100px);font-size:min(13vw,62px);line-height:1;border-radius:24px;background:var(--soft);box-shadow:0 6px 0 var(--edge)}
 .shi.used{visibility:hidden}.shi.sel{outline:5px solid var(--acc);outline-offset:3px}.shi.no{animation:shake .4s}
+
+.vtab{display:flex;flex-direction:column;gap:5px;max-width:720px;margin:0 auto 10px;overflow-x:auto}
+.vth,.vtr{display:grid;grid-template-columns:34px 30px repeat(6,minmax(0,1fr));gap:4px;align-items:center}
+.vth span{text-align:center;font-weight:900;color:#e5383b;font-size:22px;line-height:1;display:flex;flex-direction:column;align-items:center;cursor:pointer}.vth small{font-size:10px;color:var(--ink);opacity:.6;font-weight:700}
+.vtr{background:var(--soft);border:2px solid light-dark(#b9d7f0,#34507a);border-radius:14px;padding:4px}.vtr.gh{margin-top:8px}
+.vc{font-weight:900;color:#e5383b;text-align:center;font-size:18px}.vv{font-weight:900;font-size:19px;text-align:center;color:var(--blue)}
+.vs{font-family:'Baloo 2',sans-serif;font-size:clamp(17px,4.6vw,24px);font-weight:800;color:light-dark(#1d4e89,#9cc4ff);background:var(--card);border-radius:10px;padding:2px 0;text-align:center;min-height:38px;display:flex;align-items:center;justify-content:center}
+button.vs{box-shadow:0 3px 0 var(--edge)}.vs.st{font-size:22px}.vs.on{outline:3px solid var(--acc)}.vs.flip{animation:hop .5s;background:light-dark(#fff3c4,#4a4020)}.vs.hl{background:#ffd447;font-size:24px}
+.vs i{font-style:normal;opacity:.5}.vtab.one .vtr{font-size:20px}
+.vrule{background:light-dark(#fff3c4,#4a4020);border-radius:14px;padding:8px 12px;max-width:620px;margin:6px auto 12px;cursor:pointer}
+.vopt{font-family:'Baloo 2',sans-serif;font-size:clamp(28px,7vw,38px)!important;font-weight:800}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:360px;margin-inline:auto}
+.gword{font-size:clamp(36px,9vw,54px);font-weight:800;margin:4px 0 10px}.gblank u{text-decoration:none;display:inline-block;min-width:1.3em;border-bottom:4px dashed var(--acc);color:var(--acc)}.gblank u.f{color:var(--ok);border-bottom-color:var(--ok)}
+.vbig{font-size:clamp(64px,17vw,100px);font-weight:800;line-height:1.1;margin:4px 0}.vq{color:var(--acc);font-size:.6em;vertical-align:super;margin-left:2px}
+.tonebtns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:520px;margin:12px auto 0}.tbtn{display:flex;flex-direction:column;align-items:center;line-height:1.1;padding:8px 4px!important}.tbtn b{font-size:40px;color:#e5383b}.tbtn small{font-size:16px}
+.gout{font-size:clamp(60px,16vw,96px);font-weight:800;min-height:1.3em;margin:4px auto 10px;padding:0 24px;display:inline-block;border-radius:22px;background:var(--soft);box-shadow:0 5px 0 var(--edge);min-width:2.2em}
+.gout.ok{background:light-dark(#e6f8ea,#1f3d2a);color:var(--ok)}.gout.no{animation:shake .4s}
+.gpart{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin:6px auto;max-width:640px}.glab{width:100%;font-size:14px;font-weight:800;opacity:.7}
+.gp{min-width:52px;height:52px;padding:0 10px;font-size:26px;font-weight:800;border-radius:14px;background:var(--card);box-shadow:0 4px 0 var(--edge);color:light-dark(#1d4e89,#9cc4ff)}
+.gp.on{background:var(--blue);color:#fff}.gp.gt{display:flex;flex-direction:column;align-items:center;line-height:1;color:#e5383b;padding:4px 8px}.gp.gt small{font-size:11px;color:inherit}.gp.gt.on{color:#fff}
+.wopt{display:flex;align-items:center;justify-content:center;gap:8px;font-size:clamp(24px,6vw,32px)!important}.wopt span{font-size:1.2em}
+.vsent{max-width:680px;margin:0 auto 12px;text-align:left;background:var(--card);border-radius:20px;padding:12px 16px;box-shadow:0 5px 0 var(--edge)}
+.vs1{font-size:clamp(22px,5.6vw,30px);font-weight:800;line-height:1.6;margin:4px 0;color:light-dark(#1d4e89,#9cc4ff)}.vs1::before{content:'- ';color:var(--acc)}
+.vw{cursor:pointer;border-radius:8px;padding:0 2px;transition:background .15s}.vw.on{background:#ffd447;color:#2b1d0e}
+.vfb{font-size:clamp(24px,6vw,32px)}
 </style>
 </head>
 <body>
@@ -965,7 +990,7 @@ function start(g){
   if(g==='race'){max=3;return race()}
   if(g==='jobs'){const per=small()?3:4,p=shuffle(JOBS).slice(0,per*(small()?2:3));q=[];for(let i=0;i<p.length;i+=per)q.push(p.slice(i,i+per));max=p.length;return next()}
   if(g==='odd'){q=Array.from({length:N},genOdd);max=N;return next()}
-  {const LQ=L1Q[g]||L2Q[g]||L4Q[g]||L5Q[g];if(LQ){q=LQ();max=q.length;return next()}}
+  {const LQ=L1Q[g]||L2Q[g]||L4Q[g]||L5Q[g]||L9Q[g];if(LQ){q=LQ();max=q.length;return next()}}
   if(g==='gbfruit'||g==='gbveh'){q=[0];max=1;return next()}
   if(g==='mboard'){q=[0];max=1;return next()}
   if(TQ[g]){q=TQ[g]();max=q.length;return next()}
@@ -1003,7 +1028,7 @@ function next(){
   $('#prog').style.width=(qi/q.length*100)+'%';
   if(qi>=q.length)return result();
   tries=0;busy=false;const it=q[qi];
-  ({shadow,l4flash:flash,l4spot,l4color:colorPic,l4bag:ttrace,l4num,l4match,l4trace:trace,l5flash:flash,l5trace:trace,l5maze,l5draw:ttrace,l5color:colorPic,l5listen,unscr,fillb,rquiz,sseq,wsort,wbuild,sylc,wheel,wmach,ttrace,tvoice,tlisten:x=>tpick(x,'pic'),tlword:x=>tpick(x,'word'),tlook:x=>tpick(x,'look'),tmatch,tboard:()=>board(),mboard:()=>board(),tbfruit:()=>board('fruit'),gbfruit:()=>board('fruit'),tbveh:()=>board('veh'),gbveh:()=>board('veh'),tscene,tvideo,tmulti,tdoman,twipe,thatch,texplore,tanimal:x=>tsound(x,false),tvehicle:x=>tsound(x,true),tcount,tgive,tabc,tshape,tbubble,l2flash:flash,l2point,l2talk:l1talk,l2order,l2sent:sent,l2trace:trace,l2draw,l1flash:flash,l1circle,l1pick,l1talk,l1sent:sent,l1trace:trace,shapes:shapeQ,wsen:()=>wsearch(false),wsvi:()=>wsearch(true),diff,jobs,odd,pat,sadd:x=>story(x,true),ssub:x=>story(x,false),pick,listen,spell,drag,egg,count,sent,flash,missing,phonics,wall,trace,mcount,madd,msub,mcomp,
+  ({l9bang,l9star,l9ggh,l9tone,l9ghep,l9word,l9read,shadow,l4flash:flash,l4spot,l4color:colorPic,l4bag:ttrace,l4num,l4match,l4trace:trace,l5flash:flash,l5trace:trace,l5maze,l5draw:ttrace,l5color:colorPic,l5listen,unscr,fillb,rquiz,sseq,wsort,wbuild,sylc,wheel,wmach,ttrace,tvoice,tlisten:x=>tpick(x,'pic'),tlword:x=>tpick(x,'word'),tlook:x=>tpick(x,'look'),tmatch,tboard:()=>board(),mboard:()=>board(),tbfruit:()=>board('fruit'),gbfruit:()=>board('fruit'),tbveh:()=>board('veh'),gbveh:()=>board('veh'),tscene,tvideo,tmulti,tdoman,twipe,thatch,texplore,tanimal:x=>tsound(x,false),tvehicle:x=>tsound(x,true),tcount,tgive,tabc,tshape,tbubble,l2flash:flash,l2point,l2talk:l1talk,l2order,l2sent:sent,l2trace:trace,l2draw,l1flash:flash,l1circle,l1pick,l1talk,l1sent:sent,l1trace:trace,shapes:shapeQ,wsen:()=>wsearch(false),wsvi:()=>wsearch(true),diff,jobs,odd,pat,sadd:x=>story(x,true),ssub:x=>story(x,false),pick,listen,spell,drag,egg,count,sent,flash,missing,phonics,wall,trace,mcount,madd,msub,mcomp,
     balloon:x=>floaters(x,false),firefly:x=>floaters(x,true)})[game](it);
 }
 const phrase=(n,x)=>NUM[n]+' '+(n===1?x.en:plural(x.en));
@@ -2786,6 +2811,146 @@ Object.assign(LESSONS,{
     steps:()=>[['l5flash','📚','1. Từ mới','teacher, classroom, table, chair, board'],['l5trace','✍️','2. Tô chữ','teacher · classroom'],['l5maze','🧶','3. Chọn đường đúng','Đường A, B hay C tới lớp học?'],
       ['l5draw','📐','4. Vẽ cái bàn','Let’s draw — từng bước 1, 2, 3, 4'],['l5color','🎨','5. Tô màu cái bàn','Bước 5: tô màu nâu'],['l5listen','👂','6. Nghe và chọn hình','Ôn lại từ của bài 4 và bài 5']]}
 });
+/* ---------- TIẾNG VIỆT · BÀI 21: G - g và GH - gh ---------- */
+const TONES=[['ngang','','–'],['huyền','̀','`'],['sắc','́','´'],['hỏi','̉','?'],['ngã','̃','~'],['nặng','̣','.']];
+const VROWS=[['g','u','gu gù gú * * gụ'],['g','ư','gư gừ * * * *'],['g','o','go gò * * gõ *'],['g','ô','gô gồ * gổ gỗ *'],['g','ơ','gơ gờ * gở gỡ *'],['g','a','ga gà gá gả gã gạ'],
+  ['gh','i','ghi ghì * * * *'],['gh','e','ghe * ghé ghẻ * ghẹ'],['gh','ê','ghê ghề ghế * * ghệ']];
+const vsyl=(c,v,t)=>(c+v+TONES[t][1]).normalize('NFC');
+const VCELLS=VROWS.flatMap(([c,v,s],r)=>s.split(' ').map((x,t)=>({c,v,t,r,s:vsyl(c,v,t),star:x==='*'})));
+const spellV=(c,v,t)=>{const a=[['gờ','vi'],[v,'vi'],[vsyl(c,v,0),'vi']];if(t)a.push([TONES[t][0],'vi'],[vsyl(c,v,t),'vi']);return a};
+const W21=[['gà gô','🐦'],['gừ gừ','🐶'],['gà cồ','🐓'],['gò đá','⛰️'],['tủ gỗ','🗄️'],['ghi sổ','📒'],['ghê sợ','😱'],['ghi vở','📓'],['ghế gỗ','🪑'],['ghi nợ','🧾'],['gồ ghề','🪨'],['ghe to','⛵'],['ghe cộ','🛶'],['kê ghế','🙋'],['ghế đá','🪨']];
+const S21=['Mẹ có cá, có ghẹ to, có cả gà gô và gà cồ.','Gà cồ và gà gô đi lò dò.','Bé vẽ ghế gỗ, tủ gỗ, vẽ cả gò đá có tổ tò vò.'];
+const vRight=(b,sayIt,ms)=>{busy=true;b.classList.add('right');stage.querySelectorAll('.opt').forEach(x=>x.disabled=true);if(tries===0){score++;$('#score').textContent=score}
+  sfx(true);hop();toast(PRAISE[Math.random()*PRAISE.length|0]);speak(sayIt);later(()=>{qi++;next()},ms||2200)};
+const vWrong=(b,v)=>{tries++;b.classList.add('wrong');b.disabled=true;sfx(false);toast('Thử lại nhé!');speak([...(v?[[v,'vi']]:[]),['Chưa đúng, con thử lại nhé','vi']])};
+const vtr=(c,v,hl)=>`<div class="vtr"><span class="vc">${c}</span><span class="vv">${v}</span>${VCELLS.filter(x=>x.c===c&&x.v===v).map(x=>x.t===hl?`<span class="vs hl">⭐</span>`:`<span class="vs">${x.star&&x.t!==hl?'<i>⭐</i>':x.s}</span>`).join('')}</div>`;
+
+/* 1. Bảng ghép vần: chạm để đánh vần, lật ngôi sao */
+function l9bang(){
+  stage.innerHTML=`<p class="hint">Chạm vào ô để nghe đánh vần. Chạm ⭐ để lật xem tiếng ẩn!</p>
+  <div class="vtab"><div class="vth"><span></span><span></span>${TONES.map((t,i)=>`<span class="vtn" data-t="${i}">${t[2]==='–'?'—':t[2]}<small>${t[0]}</small></span>`).join('')}</div>
+  ${VROWS.map(([c,v],r)=>`<div class="vtr${r===6?' gh':''}"><span class="vc">${c}</span><span class="vv">${v}</span>${VCELLS.filter(x=>x.r===r).map(x=>`<button class="vs${x.star?' st':''}" data-r="${r}" data-t="${x.t}">${x.star?'⭐':x.s}</button>`).join('')}</div>`).join('')}</div>
+  <p class="vrule">💡 <b>gh</b> (gờ kép) chỉ đi với <b>i, e, ê</b> · <b>g</b> đi với các chữ còn lại</p>
+  <div class="row"><button class="btn" id="vdone">Con đọc xong rồi ✅</button></div>`;
+  intro('Bài hai mươi mốt. Gờ và gờ kép. Con chạm vào từng ô để nghe đánh vần nhé. Chạm ngôi sao để lật xem tiếng ẩn','');
+  const left=new Set(VCELLS.filter(x=>x.star).map(x=>x.r+'_'+x.t));
+  stage.querySelectorAll('.vs').forEach(b=>b.onclick=()=>{const x=VCELLS.find(y=>y.r===+b.dataset.r&&y.t===+b.dataset.t);
+    stage.querySelectorAll('.vs.on').forEach(e=>e.classList.remove('on'));b.classList.add('on');
+    if(b.classList.contains('st')){b.classList.remove('st');b.classList.add('flip');b.textContent=x.s;left.delete(x.r+'_'+x.t);popfx()}else blip();
+    speak(spellV(x.c,x.v,x.t))});
+  stage.querySelectorAll('.vtn').forEach(b=>b.onclick=()=>{blip();speak([['Dấu '+TONES[+b.dataset.t][0],'vi']])});
+  stage.querySelector('.vrule').onclick=()=>speak([['Gờ kép chỉ đi với i, e, ê. Gờ đơn đi với các chữ còn lại','vi']]);
+  $('#vdone').onclick=()=>{if(busy)return;busy=true;score++;$('#score').textContent=score;sfx(true);hop();toast('Giỏi quá!');speak([['Con giỏi quá!','vi']]);later(()=>{qi++;next()},1500)};
+}
+
+/* 2. Điền ngôi sao */
+function l9star(x){
+  const opts=shuffle([x.t,...shuffle([0,1,2,3,4,5].filter(t=>t!==x.t)).slice(0,small()?1:2)]);
+  stage.innerHTML=`<p class="hint">Nghe và chọn tiếng đúng cho ô ⭐</p><div class="vtab one">${vtr(x.c,x.v,x.t)}</div>
+  <button class="say" id="vsay">🔊 Nghe lại</button>
+  <div class="opts">${opts.map(t=>`<button class="opt vopt" data-v="${vsyl(x.c,x.v,t)}">${vsyl(x.c,x.v,t)}</button>`).join('')}</div>`;
+  const play=()=>speak([[x.s,'vi']]);$('#vsay').onclick=play;
+  lastIntro=[['Ô ngôi sao là tiếng nào?','vi'],[x.s,'vi']];speak(lastIntro);
+  stage.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(busy||b.disabled)return;b.dataset.v===x.s?(stage.querySelector('.vs.hl').textContent=x.s,vRight(b,spellV(x.c,x.v,x.t),2800)):vWrong(b,b.dataset.v)});
+}
+
+/* 3. Chọn g hay gh */
+function l9ggh(it){
+  const {w,p,k}=it,ws=w.split(' '),syl=ws[k],gh=syl.startsWith('gh'),rest=syl.slice(gh?2:1);
+  stage.innerHTML=`<p class="hint">Điền <b>g</b> hay <b>gh</b>? <span class="vi">(gh đi với i, e, ê)</span></p>
+  <div class="big" style="font-size:clamp(60px,15vw,90px)">${p}</div>
+  <div class="gword">${ws.map((s,i)=>i===k?`<span class="gblank"><u id="gb">?</u>${rest}</span>`:`<span>${s}</span>`).join(' ')}</div>
+  <button class="say" id="gsay">🔊 Nghe</button>
+  <div class="opts two">${['g','gh'].map(v=>`<button class="opt vopt gopt" data-v="${v}">${v}</button>`).join('')}</div>`;
+  const play=()=>speak([[w,'vi']]);$('#gsay').onclick=play;
+  lastIntro=[['Điền gờ hay gờ kép?','vi'],[w,'vi']];speak(lastIntro);
+  stage.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(busy||b.disabled)return;
+    if((b.dataset.v==='gh')===gh){$('#gb').textContent=b.dataset.v;$('#gb').classList.add('f');
+      vRight(b,[[w,'vi'],...(gh?[['Gờ kép vì sau nó là chữ '+rest[0].normalize('NFD')[0],'vi']]:[])],2600)}
+    else{const v0=rest.normalize('NFD')[0];vWrong(b,'');speak([[gh?`Trước chữ ${v0} phải dùng gờ kép`:`Gờ kép chỉ đi với i, e, ê. Ở đây dùng gờ đơn`,'vi']])}});
+}
+
+/* 4. Nhận biết dấu thanh */
+function l9tone(x){
+  stage.innerHTML=`<p class="hint">Nghe tiếng này có dấu gì?</p>
+  <div class="vbig">${vsyl(x.c,x.v,0)}<span class="vq">?</span></div><button class="say" id="tsay">🔊 Nghe</button>
+  <div class="tonebtns">${TONES.map((t,i)=>`<button class="opt vopt tbtn" data-v="${i}"><b>${t[2]==='–'?'—':t[2]}</b><small>${t[0]}</small></button>`).join('')}</div>`;
+  const play=()=>speak([[x.s,'vi']]);$('#tsay').onclick=play;
+  lastIntro=[['Tiếng này có dấu gì?','vi'],[x.s,'vi']];speak(lastIntro);
+  stage.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(busy||b.disabled)return;
+    if(+b.dataset.v===x.t){stage.querySelector('.vbig').innerHTML=x.s;vRight(b,[[x.t?'Dấu '+TONES[x.t][0]:'Không có dấu, thanh ngang','vi'],...spellV(x.c,x.v,x.t)],3200)}
+    else vWrong(b,'Dấu '+TONES[+b.dataset.v][0])});
+}
+
+/* 5. Ghép tiếng */
+function l9ghep(x){
+  const st={c:null,v:null,t:null},VV=['u','ư','o','ô','ơ','a','i','e','ê'];
+  stage.innerHTML=`<p class="hint">Nghe rồi ghép tiếng: chọn phụ âm, chữ, dấu</p><button class="say" id="hsay">🔊 Nghe</button>
+  <div class="gout" id="gout">?</div>
+  <div class="gpart"><span class="glab">Phụ âm</span>${['g','gh'].map(c=>`<button class="gp" data-k="c" data-v="${c}">${c}</button>`).join('')}</div>
+  <div class="gpart"><span class="glab">Chữ</span>${VV.map(v=>`<button class="gp" data-k="v" data-v="${v}">${v}</button>`).join('')}</div>
+  <div class="gpart"><span class="glab">Dấu</span>${TONES.map((t,i)=>`<button class="gp gt" data-k="t" data-v="${i}" title="${t[0]}">${t[2]==='–'?'—':t[2]}<small>${t[0]}</small></button>`).join('')}</div>`;
+  $('#hsay').onclick=()=>speak([[x.s,'vi']]);
+  lastIntro=[['Con hãy ghép tiếng','vi'],[x.s,'vi']];speak(lastIntro);
+  const show=()=>{$('#gout').textContent=st.c&&st.v?vsyl(st.c,st.v,st.t??0):(st.c||'')+(st.v||'')||'?'};
+  stage.querySelectorAll('.gp').forEach(b=>b.onclick=()=>{if(busy)return;const k=b.dataset.k;st[k]=k==='t'?+b.dataset.v:b.dataset.v;
+    stage.querySelectorAll(`.gp[data-k="${k}"]`).forEach(e=>e.classList.toggle('on',e===b));show();
+    if(k==='c')speak([[b.dataset.v==='g'?'gờ':'gờ kép','vi']]);else if(k==='v')speak([[b.dataset.v,'vi']]);else speak([['Dấu '+TONES[st.t][0],'vi']]);
+    if(st.c&&st.v&&st.t!==null){
+      const isGH=['i','e','ê'].includes(st.v);
+      if((st.c==='gh')!==isGH){tries++;sfx(false);$('#gout').classList.remove('no');void $('#gout').offsetWidth;$('#gout').classList.add('no');
+        later(()=>speak([[isGH?`Trước chữ ${st.v} phải dùng gờ kép`:`Gờ kép chỉ đi với i, e, ê`,'vi']]),500);return}
+      const s=vsyl(st.c,st.v,st.t);
+      if(s===x.s){busy=true;$('#gout').classList.add('ok');if(tries<=1){score++;$('#score').textContent=score}sfx(true);hop();toast(PRAISE[Math.random()*PRAISE.length|0]);later(()=>speak(spellV(x.c,x.v,x.t)),400);later(()=>{qi++;next()},3600)}
+      else{tries++;sfx(false);later(()=>speak([['Con ghép được tiếng','vi'],[s,'vi'],['Nghe lại nhé','vi'],[x.s,'vi']]),400)}
+    }});
+}
+
+/* 6. Nghe chọn từ */
+function l9word([w,p]){
+  const opts=shuffle([[w,p],...shuffle(W21.filter(x=>x[0]!==w)).slice(0,small()?1:3)]);
+  stage.innerHTML=`<p class="hint">Nghe và chọn từ đúng</p><button class="say" id="wsay">🔊 Nghe</button>
+  <div class="opts">${opts.map(([v,e])=>`<button class="opt vopt wopt" data-v="${v}"><span>${e}</span>${v}</button>`).join('')}</div>`;
+  $('#wsay').onclick=()=>speak([[w,'vi']]);lastIntro=[['Con chọn từ','vi'],[w,'vi']];speak(lastIntro);
+  stage.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(busy||b.disabled)return;b.dataset.v===w?vRight(b,[[w,'vi']],1800):vWrong(b,b.dataset.v)});
+}
+
+/* 7. Đọc câu + điền từ */
+const CL21=[['Mẹ có cá, có ___ to.','ghẹ',['ghế','gà']],['Mẹ có cả gà gô và ___.','gà cồ',['ghế gỗ','gò đá']],['Gà cồ và gà gô đi ___.','lò dò',['gồ ghề','ghi vở']],['Bé vẽ ___ gỗ.','ghế',['ghe','gà']],['Bé vẽ cả ___ có tổ tò vò.','gò đá',['ghế đá','tủ gỗ']]];
+function l9read(it){
+  if(it.rd!==undefined){
+    stage.innerHTML=`<p class="hint">Đọc câu nhé! Chạm vào từng tiếng để nghe</p>
+    <div class="vsent">${S21.map((s,i)=>`<p class="vs1" data-i="${i}">${s.split(' ').map(w=>`<span class="vw">${w}</span>`).join(' ')}</p>`).join('')}</div>
+    <div class="rqbtn"><button class="say" id="vall">▶ Đọc cả bài</button><button class="say go" id="vgo">Trả lời câu hỏi ➜</button></div>`;
+    stage.querySelectorAll('.vw').forEach(e=>e.onclick=()=>{stage.querySelectorAll('.vw.on').forEach(x=>x.classList.remove('on'));e.classList.add('on');speak([[e.textContent.replace(/[.,]/g,''),'vi']])});
+    const all=()=>{const ps=[...stage.querySelectorAll('.vs1')];speak(S21.map(s=>[s,'vi']));let t=600;
+      ps.forEach(p=>[...p.querySelectorAll('.vw')].forEach(w=>{later(()=>{stage.querySelectorAll('.vw.on').forEach(x=>x.classList.remove('on'));w.classList.add('on')},t);t+=w.textContent.length>3?520:440}))};
+    $('#vall').onclick=all;$('#vgo').onclick=()=>{if(busy)return;busy=true;score++;$('#score').textContent=score;blip();qi++;next()};
+    lastIntro=[['Con cùng đọc bài nhé','vi'],...S21.map(s=>[s,'vi'])];all();return;
+  }
+  const [s,a,d]=it,[b0,c0]=s.split('___');
+  stage.innerHTML=`<p class="hint">Chọn từ đúng điền vào chỗ trống</p><div class="fbs vfb">${b0}<span class="fbk" id="fbk">?</span>${c0}</div>
+  <button class="say" id="csay">🔊 Nghe câu</button>
+  <div class="opts">${shuffle([a,...d]).map(v=>`<button class="opt vopt" data-v="${v}">${v}</button>`).join('')}</div>`;
+  const full=b0+a+c0;$('#csay').onclick=()=>speak([[b0.trim(),'vi'],[c0.trim()||'','vi']]);
+  lastIntro=[['Chọn từ đúng điền vào chỗ trống','vi'],[b0.trim(),'vi'],[c0.trim(),'vi']];speak(lastIntro);
+  stage.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(busy||b.disabled)return;
+    if(b.dataset.v===a){$('#fbk').textContent=a;$('#fbk').classList.add('f');vRight(b,[[full,'vi']],2800)}else vWrong(b,b.dataset.v)});
+}
+
+const L9Q={
+  l9bang:()=>[1],
+  l9star:()=>shuffle(VCELLS.filter(x=>x.star)).slice(0,small()?5:8),
+  l9ggh:()=>shuffle(W21).slice(0,small()?6:10).map(([w,p])=>{const ix=w.split(' ').map((s,i)=>/^g/.test(s)?i:-1).filter(i=>i>=0);return {w,p,k:ix[Math.random()*ix.length|0]}}),
+  l9tone:()=>{const a=shuffle(VCELLS);return [0,1,2,3,4,5].flatMap(t=>a.filter(x=>x.t===t).slice(0,small()?1:2)).sort(()=>Math.random()-.5)},
+  l9ghep:()=>shuffle(VCELLS.filter(x=>!x.star||x.c==='gh')).slice(0,small()?4:6),
+  l9word:()=>shuffle(W21).slice(0,small()?6:10),
+  l9read:()=>[{rd:0},...CL21]
+};
+Object.assign(LESSONS,{9:{title:'Tiếng Việt · Bài 21: G-g và Gh-gh',icon:'🇻🇳',short:'Đánh vần: gà, gò, ghế, ghẹ…',desc:'<b>Bảng ghép vần</b> g + u, ư, o, ô, ơ, a · gh + i, e, ê với 6 dấu thanh · <b>Đọc từ</b>: gà gô, ghế gỗ, gồ ghề… · <b>Đọc câu</b>: Mẹ có cá, có ghẹ to…',
+  say:[['Tiếng Việt. Bài hai mươi mốt. Gờ và gờ kép.','vi']],
+  steps:()=>[['l9bang','🔤','1. Bảng ghép vần','Chạm để nghe đánh vần, lật ⭐'],['l9star','⭐','2. Điền ô ngôi sao','Nghe và chọn tiếng đúng'],['l9tone','🎵','3. Dấu thanh','Huyền, sắc, hỏi, ngã, nặng'],
+    ['l9ggh','🧐','4. g hay gh?','gh đi với i, e, ê'],['l9ghep','🧩','5. Ghép tiếng','Phụ âm + chữ + dấu'],['l9word','👂','6. Nghe chọn từ','gà gô, ghế gỗ, gồ ghề…'],['l9read','📖','7. Đọc câu','Mẹ có cá, có ghẹ to…']]}});
 const PHR={ask:'How are you?',fine:'I’m fine, thank you.',hello:'Hello!',bye:'Goodbye!'};
 function l2point(gp){
   const kids=shuffle([['ask',{shirt:'#4cc9f0'}],['fine',{girl:1,shirt:'#ff8fab'}],['hello',{shirt:'#ffb627'}],['bye',{girl:1,shirt:'#7bd389'}]]).slice(0,small()?2:4);
