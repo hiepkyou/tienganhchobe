@@ -629,6 +629,23 @@ button.vs{box-shadow:0 3px 0 var(--edge)}.vs.st{font-size:22px}.vs.on{outline:3p
 .cfi{font-size:clamp(48px,12vw,66px);aspect-ratio:1;border-radius:20px;background:var(--card);box-shadow:0 5px 0 var(--edge);outline:5px solid transparent;outline-offset:-5px}.cfi.ok{animation:hop .5s}.cfi.no{animation:shake .4s}
 .mtgt.m6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:480px;margin-inline:auto}.mtgt.m6 .mtz{min-width:0;min-height:112px;padding:4px}.mtgt.m6 .mtp{font-size:clamp(42px,11vw,60px)}.mtgt.m6 .mtw{min-height:26px;font-size:19px}
 .mtgt.m6+.swcs{gap:8px}.mtgt.m6+.swcs .swt{min-height:50px;font-size:19px}
+
+.osvg{width:1em;height:1em;display:inline-block;vertical-align:middle;overflow:visible}
+.l7obj{font-size:clamp(130px,34vw,190px);line-height:1;margin:2px 0}.l7obj.big{font-size:clamp(170px,46vw,240px)}.paint .of{cursor:pointer}
+.l7duo{display:flex;align-items:center;gap:8px;justify-content:flex-start;max-width:520px;margin:0 auto}.l7duo.r{justify-content:flex-end}.l7k{font-size:46px}
+.bub{position:relative;display:inline-block;background:var(--card);border:3px solid #2b1d0e;border-radius:26px;padding:8px 16px;font-size:clamp(19px,4.8vw,24px);font-weight:800;box-shadow:0 4px 0 var(--edge);margin:4px auto 8px}
+.l7pal{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:8px}.l7p{font-size:54px;line-height:1;padding:4px;border-radius:50%;background:none}.l7p.on{outline:5px solid var(--acc);outline-offset:1px;transform:scale(1.1)}
+.l7ch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;max-width:520px;margin:6px auto;background:var(--soft);border-radius:22px;padding:8px}
+.l7c{position:relative;font-size:clamp(54px,15vw,80px);line-height:1;background:none;padding:6px;transform:rotate(var(--a)) scale(var(--s))}.l7c.no{animation:shake .4s}
+.l7c .pen{position:absolute;inset:-2px;width:calc(100% + 4px);height:calc(100% + 4px);pointer-events:none;overflow:visible}.l7c .pen ellipse{fill:none;stroke:#e5383b;stroke-width:4;stroke-dasharray:6 5;opacity:0}.l7c.drawn .pen ellipse{opacity:1}
+.poparena{position:relative;height:min(58vh,480px);max-width:560px;margin:4px auto;border-radius:24px;overflow:hidden;background:linear-gradient(#bfe6ff,#eaf7ff);touch-action:none}
+.bl{position:absolute;left:0;top:0;width:76px;height:122px;background:none;padding:0;will-change:transform}.blsvg{width:100%;height:100%}
+.bl.pop{animation:popb .26s forwards}.bl.no{filter:grayscale(.6)}@keyframes popb{to{opacity:0;scale:1.7}}
+.popbar{display:flex;justify-content:center;gap:8px;margin-top:6px}.popbar i{width:20px;height:20px;border-radius:50%;background:var(--edge)}.popbar i.on{background:var(--ok)}
+.l8E{font-size:clamp(70px,18vw,100px);font-weight:900;color:#ff8a1f;line-height:1}.l8E small{font-size:.6em;margin-left:6px;color:#2f8fe8}
+.l8cv{width:min(100%,560px);aspect-ratio:4/3;margin:0 auto;border-radius:20px;overflow:hidden;box-shadow:0 6px 0 var(--edge);background:#fff}.l8cv canvas{width:100%;height:100%;display:block;touch-action:none}
+.l8st{display:flex;justify-content:center;gap:6px;margin-top:8px;flex-wrap:wrap}.l8s{font-size:30px;width:52px;height:52px;border-radius:14px;background:var(--card);box-shadow:0 4px 0 var(--edge)}.l8s.on{outline:4px solid var(--acc)}
+.l5op .l4p{font-size:clamp(56px,15vw,80px)}
 </style>
 </head>
 <body>
@@ -830,6 +847,7 @@ const GAMES=[
  {id:'listen',icon:'🎧',name:'Nghe và chọn',desc:'Nghe từ, chạm vào hình',a:[3,7]},
  {id:'memory',icon:'🃏',name:'Lật thẻ',desc:'Tìm cặp hình và chữ',d3:'Tìm 2 hình giống nhau',a:[3,7]},
  {id:'drag',icon:'✋',name:'Kéo thả',desc:'Kéo hình vào đúng chữ',d3:'Kéo hình vào đúng cái bóng',a:[3,7]},
+ {id:'cpop',icon:'🎈',name:'Bắn bóng màu',desc:'Chạm vỡ bóng đúng màu: Pop the blue balloons!',a:[3,7]},
  {id:'cmemo',icon:'🧠',name:'Lật thẻ nhớ màu',desc:'Lật thẻ tìm cặp: màu ↔ chữ (red, blue…)',d3:'Lật thẻ tìm 2 thẻ cùng màu',a:[3,7]},
  {id:'csimon',icon:'🚦',name:'Nhớ thứ tự màu',desc:'Xem màu sáng lên rồi chạm lại đúng thứ tự',a:[3,7]},
  {id:'shadow',icon:'🌑',name:'Ghép hình với bóng',desc:'10 khung cảnh: nông trại, biển, bầu trời… có hình đánh lừa',d3:'Kéo hình vào cái bóng: nông trại, biển, bầu trời, đồ chơi…',a:[3,7]},
@@ -1015,7 +1033,7 @@ function start(g){
   if(g==='race'){max=3;return race()}
   if(g==='jobs'){const per=small()?3:4,p=shuffle(JOBS).slice(0,per*(small()?2:3));q=[];for(let i=0;i<p.length;i+=per)q.push(p.slice(i,i+per));max=p.length;return next()}
   if(g==='odd'){q=Array.from({length:N},genOdd);max=N;return next()}
-  {const LQ=L1Q[g]||L2Q[g]||L4Q[g]||L5Q[g]||L9Q[g]||L6Q[g];if(LQ){q=LQ();max=q.length;return next()}}
+  {const LQ=L1Q[g]||L2Q[g]||L4Q[g]||L5Q[g]||L9Q[g]||L6Q[g]||L7Q[g]||L8Q[g];if(LQ){q=LQ();max=g==='l8diff'?q.length*diffN():q.length;return next()}}
   if(g==='gbfruit'||g==='gbveh'){q=[0];max=1;return next()}
   if(g==='mboard'){q=[0];max=1;return next()}
   if(TQ[g]){q=TQ[g]();max=q.length;return next()}
@@ -1024,6 +1042,7 @@ function start(g){
   if(g==='diff'){q=shuffle(Object.keys(SCENES)).slice(0,3);max=q.length*diffN();return next()}
   if(MGEN[g]){q=Array.from({length:N},MGEN[g]);max=N;return next()}
   if(g==='memory')return memory();
+  if(g==='cpop'){q=shuffle(BOOK6.map(x=>x[0])).slice(0,small()?3:5);max=q.length;return next()}
   if(g==='cmemo'){q=small()?[{pairs:3},{pairs:4},{pairs:4}]:[{pairs:4},{pairs:6,word:1},{pairs:6,word:1}];max=q.reduce((t,x)=>t+x.pairs,0);return next()}
   if(g==='csimon'){q=small()?[1,2,2,3,3]:[2,3,4,5,6];max=q.length;return next()}
   if(g==='shadow'){q=shuffle(SHS).slice(0,small()?6:8);max=q.reduce((t,_)=>t+(small()?3:5),0);return next()}
@@ -1055,7 +1074,7 @@ function next(){
   $('#prog').style.width=(qi/q.length*100)+'%';
   if(qi>=q.length)return result();
   tries=0;busy=false;const it=q[qi];
-  ({l6flash:flash,l6bee,l6listen,l6match,l6mem,l6simon,l6find,l6trace:trace,cmemo:l6mem,csimon:l6simon,l9bang,l9star,l9ggh,l9tone,l9ghep,l9word,l9read,shadow,l4flash:flash,l4spot,l4color:colorPic,l4bag:ttrace,l4num,l4match,l4trace:trace,l5flash:flash,l5trace:trace,l5maze,l5draw:ttrace,l5color:colorPic,l5listen,unscr,fillb,rquiz,sseq,wsort,wbuild,sylc,wheel,wmach,ttrace,tvoice,tlisten:x=>tpick(x,'pic'),tlword:x=>tpick(x,'word'),tlook:x=>tpick(x,'look'),tmatch,tboard:()=>board(),mboard:()=>board(),tbfruit:()=>board('fruit'),gbfruit:()=>board('fruit'),tbveh:()=>board('veh'),gbveh:()=>board('veh'),tscene,tvideo,tmulti,tdoman,twipe,thatch,texplore,tanimal:x=>tsound(x,false),tvehicle:x=>tsound(x,true),tcount,tgive,tabc,tshape,tbubble,l2flash:flash,l2point,l2talk:l1talk,l2order,l2sent:sent,l2trace:trace,l2draw,l1flash:flash,l1circle,l1pick,l1talk,l1sent:sent,l1trace:trace,shapes:shapeQ,wsen:()=>wsearch(false),wsvi:()=>wsearch(true),diff,jobs,odd,pat,sadd:x=>story(x,true),ssub:x=>story(x,false),pick,listen,spell,drag,egg,count,sent,flash,missing,phonics,wall,trace,mcount,madd,msub,mcomp,
+  ({l7ask,l7color,l7chairs,l7plane,l7quiz,l7pop,cpop:l7pop,l8flash:flash,l8trace:trace,l8pick,l8color:colorPic,l8diff:diff,l8draw,l6flash:flash,l6bee,l6listen,l6match,l6mem,l6simon,l6find,l6trace:trace,cmemo:l6mem,csimon:l6simon,l9bang,l9star,l9ggh,l9tone,l9ghep,l9word,l9read,shadow,l4flash:flash,l4spot,l4color:colorPic,l4bag:ttrace,l4num,l4match,l4trace:trace,l5flash:flash,l5trace:trace,l5maze,l5draw:ttrace,l5color:colorPic,l5listen,unscr,fillb,rquiz,sseq,wsort,wbuild,sylc,wheel,wmach,ttrace,tvoice,tlisten:x=>tpick(x,'pic'),tlword:x=>tpick(x,'word'),tlook:x=>tpick(x,'look'),tmatch,tboard:()=>board(),mboard:()=>board(),tbfruit:()=>board('fruit'),gbfruit:()=>board('fruit'),tbveh:()=>board('veh'),gbveh:()=>board('veh'),tscene,tvideo,tmulti,tdoman,twipe,thatch,texplore,tanimal:x=>tsound(x,false),tvehicle:x=>tsound(x,true),tcount,tgive,tabc,tshape,tbubble,l2flash:flash,l2point,l2talk:l1talk,l2order,l2sent:sent,l2trace:trace,l2draw,l1flash:flash,l1circle,l1pick,l1talk,l1sent:sent,l1trace:trace,shapes:shapeQ,wsen:()=>wsearch(false),wsvi:()=>wsearch(true),diff,jobs,odd,pat,sadd:x=>story(x,true),ssub:x=>story(x,false),pick,listen,spell,drag,egg,count,sent,flash,missing,phonics,wall,trace,mcount,madd,msub,mcomp,
     balloon:x=>floaters(x,false),firefly:x=>floaters(x,true)})[game](it);
 }
 const phrase=(n,x)=>NUM[n]+' '+(n===1?x.en:plural(x.en));
@@ -3365,6 +3384,182 @@ const SCENES={
     bot:[['🛏️','bed'],['🧸','teddy bear'],['⚽','ball'],['📕','book'],['🪑','chair'],['🎒','bag'],['🐱','cat'],['🚗','car'],['🎈','balloon']]}
 };
 const diffN=()=>small()?2:age===11?5:4;
+/* ---------- UNIT 3 · LESSON 2: What color is it? · LESSON 3: Letter E ---------- */
+const OB7={
+ bag:c=>`<rect class="of" x="18" y="30" width="64" height="58" rx="14" fill="${c}"/><path d="M36 30 Q36 12 50 12 Q64 12 64 30" fill="none" stroke-width="6"/><rect class="of" x="30" y="56" width="40" height="22" rx="6" fill="${c}"/><rect x="30" y="56" width="40" height="22" rx="6" fill="rgba(0,0,0,.1)" pointer-events="none"/>`,
+ apron:c=>`<path d="M38 8 Q50 24 62 8" fill="none" stroke-width="4"/><path d="M22 46 L6 56 M78 46 L94 56" stroke-width="4"/><path class="of" d="M34 22 H66 L70 40 L80 44 L76 92 H24 L20 44 L30 40 Z" fill="${c}"/><rect x="38" y="58" width="24" height="18" rx="4" fill="rgba(0,0,0,.12)" pointer-events="none"/>`,
+ crayon:c=>`<g transform="rotate(-35 50 50)"><rect class="of" x="16" y="40" width="60" height="20" rx="3" fill="${c}"/><path class="of" d="M76 41 L94 50 L76 59 Z" fill="${c}"/><rect x="32" y="40" width="26" height="20" fill="rgba(255,255,255,.5)" pointer-events="none"/></g>`,
+ chair:c=>`<rect class="of" x="28" y="8" width="44" height="42" rx="5" fill="${c}"/><rect class="of" x="26" y="62" width="8" height="32" fill="${c}"/><rect class="of" x="66" y="62" width="8" height="32" fill="${c}"/><rect class="of" x="20" y="50" width="60" height="12" rx="3" fill="${c}"/>`,
+ pencil:c=>`<g transform="rotate(-35 50 50)"><rect class="of" x="22" y="42" width="54" height="16" fill="${c}"/><path d="M76 42 L92 50 L76 58 Z" fill="#f3d2a2"/><path d="M87 47.5 L92 50 L87 52.5Z" fill="#333"/><rect x="11" y="42" width="11" height="16" rx="3" fill="#ff8fab"/></g>`,
+ table:c=>`<rect class="of" x="46" y="44" width="8" height="40" fill="${c}"/><ellipse class="of" cx="50" cy="88" rx="20" ry="6" fill="${c}"/><ellipse class="of" cx="50" cy="36" rx="42" ry="13" fill="${c}"/>`};
+const OVI={bag:'cái cặp',apron:'cái tạp dề',crayon:'bút sáp',chair:'cái ghế',pencil:'bút chì',table:'cái bàn'};
+const OSVG=(o,c,cls='')=>`<svg class="osvg ${cls}" viewBox="0 0 100 100"><g stroke="#2b1d0e" stroke-width="3" stroke-linejoin="round">${OB7[o](c)}</g></svg>`;
+const BUB=(t,cls='')=>`<div class="bub ${cls}">${t}</div>`;
+const cvi=en=>COL.find(x=>x[0]===en)[1];
+
+/* 1. What color is the bag? */
+function l7ask({o,c}){
+  const opts=shuffle([c,...shuffle(BOOK6.map(x=>x[0]).filter(x=>x!==c)).slice(0,small()?1:2)]);
+  stage.innerHTML=`<div class="l7duo"><span class="l7k">👧</span>${BUB(`What color is the ${o}?`)}</div>
+  <div class="l7obj">${OSVG(o,chex(c))}</div><div class="l7duo r">${BUB('It’s … ?','ans')}<span class="l7k">🧒</span></div>
+  <div class="cblobs">${opts.map(x=>`<button class="opt cbo" data-en="${x}" aria-label="${cvi(x)}">${BLOB(chex(x))}</button>`).join('')}</div>`;
+  intro('',`What color is the ${o}?`,'Con chọn màu đúng nhé');
+  bindOpts({en:c},true,`It's ${c}.`);
+  stage.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{if(b.classList.contains('right'))stage.querySelector('.bub.ans').innerHTML=`It’s <b style="color:${chex(c)}">${c}</b>.`}));
+}
+/* 2. Listen and color */
+function l7color({o,c}){
+  let cur=null;
+  stage.innerHTML=`<p class="hint">🎧 Nghe rồi tô màu <span class="vi">(Listen and color)</span></p>${BUB(`What color is the ${o}? <b>It’s ${c}.</b>`)}
+  <div class="l7obj big">${OSVG(o,'#fff','paint')}</div>
+  <div class="l7pal">${BOOK6.map(x=>`<button class="l7p" data-c="${x[0]}" style="--c:${x[2]}" aria-label="${x[0]}">${BLOB(x[2])}</button>`).join('')}</div>`;
+  const ask=[[`What color is the ${o}?`,'en'],[`It's ${c}.`,'en']];
+  lastIntro=[['Nghe rồi tô màu nhé','vi'],...ask];speak(lastIntro);
+  stage.querySelectorAll('.l7p').forEach(b=>b.onclick=()=>{cur=b.dataset.c;stage.querySelectorAll('.l7p').forEach(x=>x.classList.toggle('on',x===b));say(cur)});
+  stage.querySelectorAll('.paint .of').forEach(e=>e.addEventListener('click',()=>{if(busy)return;
+    if(!cur){toast('Chọn màu trước nhé!');speak([['Con chọn màu ở dưới trước nhé','vi']]);return}
+    if(cur!==c){tries++;sfx(false);speak([[`It's ${c}! Not ${cur}.`,'en'],[`Tô ${cvi(c)} nhé`,'vi']]);return}
+    busy=true;stage.querySelectorAll('.paint .of').forEach(x=>x.setAttribute('fill',chex(c)));popfx();
+    if(tries===0){score++;$('#score').textContent=score}later(()=>{cheer();speak([[`The ${o} is ${c}.`,'en']])},300);later(()=>{qi++;next()},2400)}));
+}
+/* 3. Circle the red chairs */
+function l7chairs(k){
+  const n=small()?3:4,tot=small()?8:12,others=BOOK6.map(x=>x[0]).filter(x=>x!==k);
+  const list=shuffle([...Array(n).fill(k),...Array.from({length:tot-n},()=>others[Math.random()*others.length|0])]);
+  const cols=small()?4:4,rows=Math.ceil(tot/cols);let f=0;
+  stage.innerHTML=`<p class="hint">Khoanh tròn tất cả ghế màu <b style="color:${chex(k)}">${k.toUpperCase()}</b> <span class="vi">(Circle the ${k} chairs)</span></p>
+  <div class="l7ch" style="--r:${rows}">${list.map((c,i)=>`<button class="l7c" data-c="${c}" style="--s:${(.72+Math.random()*.38).toFixed(2)};--a:${(Math.random()*50-25).toFixed(0)}deg">${OSVG('chair',chex(c))}${PEN}</button>`).join('')}</div>
+  <p class="vi">Còn <b id="l7n">${n}</b> cái ghế</p>`;
+  intro(`Khoanh tròn tất cả ghế màu ${cvi(k).replace('màu ','')} nhé`,`Circle the ${k} chairs.`);
+  stage.querySelectorAll('.l7c').forEach(b=>b.onclick=()=>{if(busy||b.classList.contains('drawn'))return;
+    if(b.dataset.c===k){b.classList.add('drawn');say(`${k} chair`);blip();$('#l7n').textContent=n-(++f);
+      if(f===n){busy=true;if(tries<=1){score++;$('#score').textContent=score}later(cheer,400);later(()=>{qi++;next()},1900)}}
+    else{tries++;shake(b);sfx(false);speak([[`This chair is ${b.dataset.c}.`,'en']])}});
+}
+/* 4. Color by numbers (máy bay) */
+function cbn({title,svg,N,vi,en,done}){
+  let cur=null,left=0;
+  stage.innerHTML=`<p class="hint">${title} <span class="vi">(Color by numbers)</span></p><div class="cpic">${svg}</div>
+  <div class="b6pal">${Object.keys(N).map(n=>`<button class="b6p" data-n="${n}"><span style="background:${N[n][1]}">${n}</span><b>${N[n][0][0].toUpperCase()+N[n][0].slice(1)}</b></button>`).join('')}</div>`;
+  intro(vi,en);
+  const regs=[...stage.querySelectorAll('.b6')];left=regs.length;
+  stage.querySelectorAll('.b6p').forEach(b=>b.onclick=()=>{cur=b.dataset.n;stage.querySelectorAll('.b6p').forEach(x=>x.classList.toggle('on',x===b));blip();say(N[cur][0])});
+  regs.forEach(e=>e.addEventListener('click',()=>{if(busy||e.dataset.done)return;const n=e.dataset.n;
+    if(!cur){toast('Chọn màu trước nhé!');speak([['Con chọn màu ở dưới trước nhé','vi']]);return}
+    if(cur!==n){tries++;sfx(false);speak([[`Number ${n}. ${N[n][0]}!`,'en']]);return}
+    e.setAttribute('fill',N[n][1]);e.dataset.done=1;popfx();say(N[n][0]);
+    const t=stage.querySelector(`.b6n[data-for="${e.dataset.id}"]`);if(t)t.style.fill=['#222','#5b3fa8','#2f8fe8','#e5383b'].includes(N[n][1])?'#fff':'#2b1d0e';
+    if(--left===0){busy=true;if(tries<=2){score++;$('#score').textContent=score}later(()=>{cheer();speak([[done,'en']])},500);later(()=>{qi++;next()},3000)}}));
+}
+function l7plane(){
+  let id=0;const P=(tag,attrs,n,tx,ty)=>{id++;return `<${tag} class="b6" data-n="${n}" data-id="${id}" ${attrs} fill="#fff"/>`+(tx?`<text x="${tx}" y="${ty}" class="b6n" data-for="${id}">${n}</text>`:'')};
+  const svg=`<svg viewBox="0 0 320 210" class="cpsvg"><defs><clipPath id="pb"><ellipse cx="160" cy="112" rx="126" ry="44"/></clipPath></defs><g stroke="#2b1d0e" stroke-width="3" stroke-linejoin="round">
+   ${P('polygon','points="176,74 206,34 226,34 214,76"',2,206,52)}
+   ${P('polygon','points="262,96 292,36 312,36 300,112"',2,294,62)}
+   ${P('rect','x="80" y="60" width="210" height="52" clip-path="url(#pb)"',4,252,92)}
+   ${P('rect','x="80" y="112" width="210" height="50" clip-path="url(#pb)"',1,232,140)}
+   ${P('rect','x="30" y="60" width="50" height="110" clip-path="url(#pb)"',3,60,118)}
+   <ellipse cx="160" cy="112" rx="126" ry="44" fill="none"/><line x1="80" y1="70" x2="80" y2="154"/>
+   ${[0,1,2,3].map(i=>P('rect',`x="${102+i*30}" y="82" width="20" height="18" rx="4"`,3,112+i*30,96)).join('')}
+   ${P('polygon','points="150,124 204,178 228,178 210,124"',2,206,166)}</g></svg>`;
+  cbn({title:'✈️ Tô màu máy bay theo số!',svg,N:{1:['yellow','#ffd23f'],2:['red','#e5383b'],3:['blue','#2f8fe8'],4:['purple','#5b3fa8']},
+    vi:'Tô màu máy bay theo số nhé. Một màu vàng, hai màu đỏ, ba màu xanh dương, bốn màu tím',en:'One, yellow. Two, red. Three, blue. Four, purple.',done:'What a colorful plane!'});
+}
+/* 5. It's ... (chọn câu trả lời) */
+function l7quiz({o,c}){
+  const opts=shuffle([c,...shuffle(BOOK6.map(x=>x[0]).filter(x=>x!==c)).slice(0,small()?1:2)]);
+  stage.innerHTML=`${BUB(`What color is the ${o}?`)}<div class="l7obj">${OSVG(o,chex(c))}</div>
+  <div class="opts one">${opts.map(x=>`<div class="optw"><button class="opt" data-en="It's ${x}.">It’s ${x}.</button><button class="spk" data-say="It's ${x}." aria-label="Nghe">🔊</button></div>`).join('')}</div>`;
+  intro('Chọn câu trả lời đúng',`What color is the ${o}?`);
+  bindOpts({en:`It's ${c}.`},true);
+}
+/* 6. Bắn bóng màu */
+const BLOON=c=>`<svg viewBox="0 0 60 96" class="blsvg"><path d="M30 70 q-6 9 2 15 q8 6 -2 11" stroke="#777" stroke-width="2" fill="none"/><path d="M26 66 h8 l-4 7z" fill="${c}"/><ellipse cx="30" cy="35" rx="25" ry="31" fill="${c}"/><ellipse cx="20" cy="22" rx="5" ry="9" fill="#fff" opacity=".5"/></svg>`;
+function l7pop(k){
+  const need=small()?4:6,pool=small()?BOOK6.slice(0,4):BOOK6;let got=0,live=[],my=sess,last=0,spawned=0;
+  stage.innerHTML=`<p class="hint">🎈 Chạm vỡ bóng màu <b style="color:${chex(k)}">${k.toUpperCase()}</b>! <span class="vi">(Pop the ${k} balloons)</span></p>
+  <div class="poparena" id="pa"></div><div class="popbar">${Array.from({length:need},()=>'<i></i>').join('')}</div>`;
+  intro(`Chạm vỡ bóng bay ${cvi(k)} nhé`,`Pop the ${k} balloons!`);
+  const A=$('#pa'),W=()=>A.clientWidth,H=()=>A.clientHeight,bars=[...stage.querySelectorAll('.popbar i')];
+  const spawn=()=>{const c=(Math.random()<.42||spawned%3===2)?k:pool.filter(x=>x[0]!==k)[Math.random()*(pool.length-1)|0][0];spawned++;
+    const b=document.createElement('button');b.className='bl';b.innerHTML=BLOON(chex(c));b.dataset.c=c;const x=Math.random()*(W()-80);
+    const o={b,x,y:H()+10,v:(small()?0.55:0.8)+Math.random()*.5,w:Math.random()*6};b.style.left=x+'px';A.append(b);live.push(o);
+    b.onpointerdown=e=>{e.preventDefault();if(busy||b.classList.contains('pop'))return;
+      if(c===k){b.classList.add('pop');popfx();say(k);bars[got].className='on';if(++got===need){busy=true;if(tries<=2){score++;$('#score').textContent=score}later(cheer,300);later(()=>{qi++;next()},1800)}}
+      else{tries++;sfx(false);b.classList.add('no');say(`That's ${c}!`);later(()=>b.classList.remove('no'),400)}}};
+  const loop=t=>{if(my!==sess||!A.isConnected)return;if(t-last>(small()?1100:850)){last=t;if(!busy)spawn()}
+    live=live.filter(o=>{o.y-=o.v*2.2;o.b.style.transform=`translate(${Math.sin((o.y+o.w*40)/40)*8}px,${o.y}px)`;if(o.y<-110||o.b.classList.contains('gone')){o.b.remove();return false}
+      if(o.b.classList.contains('pop')&&!o.t){o.t=1;setTimeout(()=>o.b.classList.add('gone'),260)}return true});requestAnimationFrame(loop)};
+  later(()=>requestAnimationFrame(loop),900);
+}
+
+/* LESSON 3 · Letter E */
+const EW=[['elephant','con voi','🐘'],['egg','quả trứng','🥚'],['envelope','phong bì','✉️'],['elf','chú yêu tinh','🧝'],['elbow','khuỷu tay','💪']];
+const NOTE=[['apple','🍎'],['ball','⚽'],['cat','🐱'],['dog','🐶'],['fish','🐟'],['hat','🎩'],['sun','☀️'],['banana','🍌'],['car','🚗']];
+function l8pick(w){
+  const opts=shuffle([{en:w[0],p:w[2]},...shuffle(NOTE).slice(0,small()?1:2).map(([en,p])=>({en,p}))]);
+  stage.innerHTML=`<div class="l8E">E<small>e</small></div><p class="hint">Từ nào bắt đầu bằng chữ <b>E</b>? <span class="vi">(/e/ như elephant)</span></p>
+  <div class="opts l5o">${opts.map(o=>`<button class="opt l5op" data-en="${o.en}" aria-label="${o.en}"><span class="l4p">${o.p}</span></button>`).join('')}</div>`;
+  intro('Từ nào bắt đầu bằng chữ E?','E, e, elephant. Which one starts with E?');
+  bindOpts({en:w[0]},true,`${w[0]}. E, ${w[0]}!`);
+  stage.querySelectorAll('.opt').forEach(o=>o.addEventListener('click',()=>{if(o.classList.contains('right'))o.insertAdjacentHTML('beforeend',`<b class="l5w">${w[0]}</b>`)}));
+}
+function l8draw(){
+  const COLS=['#e5383b','#ff8a1f','#ffd23f','#2fa84f','#2f8fe8','#8e44ad','#8a5a2b','#2b1d0e'],ST=['🐘','⭐','❤️','🌸','☀️','🌈'];let col=COLS[4],mode='pen',stp='🐘',n=0;
+  stage.innerHTML=`<p class="hint">🎨 Be creative! Con vẽ gì cũng được</p><div class="l8cv"><canvas id="l8c"></canvas></div>
+  <div class="pal">${COLS.map(c=>`<button class="pc2${c===col?' on':''}" data-c="${c}" style="background:${c}"></button>`).join('')}</div>
+  <div class="l8st">${ST.map(s=>`<button class="l8s" data-s="${s}">${s}</button>`).join('')}<button class="l8s" id="l8clr">🧽</button></div>
+  <div class="row" style="margin-top:10px"><button class="btn" id="l8ok">Xong rồi! 🖼️</button></div>`;
+  intro('Be creative! Con vẽ tự do nhé. Chọn màu để vẽ, hoặc chọn hình để đóng dấu','Be creative!');
+  const cv=$('#l8c'),x=cv.getContext('2d'),dpr=devicePixelRatio||1;cv.width=cv.clientWidth*dpr;cv.height=cv.clientHeight*dpr;x.scale(dpr,dpr);x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.lineCap=x.lineJoin='round';x.lineWidth=9;
+  const P=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};let dn=false,lp=null;
+  cv.onpointerdown=e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);const [a,b]=P(e);n++;
+    if(mode==='stamp'){x.font='44px serif';x.textAlign='center';x.textBaseline='middle';x.fillText(stp,a,b);popfx();return}dn=true;lp=[a,b];x.strokeStyle=col;x.beginPath();x.arc(a,b,4.5,0,7);x.fillStyle=col;x.fill()};
+  cv.onpointermove=e=>{if(!dn)return;const [a,b]=P(e);x.beginPath();x.moveTo(...lp);x.lineTo(a,b);x.stroke();lp=[a,b]};
+  cv.onpointerup=cv.onpointercancel=()=>dn=false;
+  stage.querySelectorAll('.pc2').forEach(b=>b.onclick=()=>{col=b.dataset.c;mode='pen';stage.querySelectorAll('.pc2,.l8s').forEach(z=>z.classList.toggle('on',z===b));blip()});
+  stage.querySelectorAll('.l8s[data-s]').forEach(b=>b.onclick=()=>{stp=b.dataset.s;mode='stamp';stage.querySelectorAll('.pc2,.l8s').forEach(z=>z.classList.toggle('on',z===b));blip()});
+  $('#l8clr').onclick=()=>{x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);blip()};
+  $('#l8ok').onclick=()=>{if(busy)return;if(!n){toast('Con vẽ một chút đã nhé!');return}busy=true;score++;$('#score').textContent=score;cheer();speak([['Wow! Be creative!','en'],['Tranh của con đẹp quá!','vi']]);later(()=>{qi++;next()},2200)};
+}
+PICS.eleph={t:'Chú voi · E – Elephant',en:'E, elephant',vi:'Tô màu chú voi nhé',svg:`<svg viewBox="0 0 300 260" class="cpsvg"><g stroke="#2b1d0e" stroke-width="3" stroke-linejoin="round">
+ <path class="cr" data-w="elephant" d="M150 150 Q100 150 96 200 L96 238 Q96 248 108 248 H130 Q140 248 140 238 V222 H162 V238 Q162 248 174 248 H194 Q206 248 206 238 V200 Q202 150 150 150Z" fill="#fff"/>
+ <path class="cr" data-w="ear" d="M98 64 Q36 30 26 96 Q22 150 80 150 Q104 140 106 110Z" fill="#fff"/><path class="cr" data-w="ear" d="M202 64 Q264 30 274 96 Q278 150 220 150 Q196 140 194 110Z" fill="#fff"/>
+ <circle class="cr" data-w="elephant" cx="150" cy="100" r="58" fill="#fff"/>
+ <path class="cr" data-w="trunk" d="M136 128 Q132 178 150 206 Q160 218 172 208 Q160 190 164 128Z" fill="#fff"/>
+ <circle cx="126" cy="96" r="9" fill="#2b1d0e"/><circle cx="174" cy="96" r="9" fill="#2b1d0e"/><circle cx="129" cy="93" r="3" fill="#fff" stroke="none"/><circle cx="177" cy="93" r="3" fill="#fff" stroke="none"/>
+ <ellipse class="cr" data-w="cheek" cx="114" cy="122" rx="10" ry="7" fill="#fff"/><ellipse class="cr" data-w="cheek" cx="186" cy="122" rx="10" ry="7" fill="#fff"/>
+ <text class="cr" data-w="E" x="20" y="250" font-size="74" font-weight="900" font-family="Baloo 2,sans-serif" fill="#fff" stroke-width="3">E</text>
+ <text class="cr" data-w="e" x="238" y="250" font-size="66" font-weight="900" font-family="Baloo 2,sans-serif" fill="#fff" stroke-width="3">e</text></g></svg>`};
+SCENES.eleph={n:'Đàn voi',bg:'linear-gradient(#cfeeff 0 44%,#e9d9a0 44%)',top:[['☀️','sun'],['☁️','cloud'],['🐦','bird'],['🦋','butterfly']],
+  bot:[['🐘','elephant'],['🐘','elephant'],['🐘','elephant'],['🐘','elephant'],['🦛','hippo'],['🌴','palm tree'],['🌳','tree'],['🦒','giraffe'],['🦓','zebra'],['🌼','flower'],['💧','water']]};
+
+const OB4=['bag','apron','crayon','chair','pencil','table'];
+const L7Q={
+  l7ask:()=>shuffle(OB4).slice(0,small()?4:6).map(o=>({o,c:shuffle(BOOK6)[0][0]})),
+  l7color:()=>[{o:'apron',c:'red'},{o:'crayon',c:'green'},{o:'bag',c:'blue'},{o:'table',c:'yellow'}].slice(0,small()?3:4),
+  l7chairs:()=>['red',...shuffle(['yellow','green','blue','purple','orange']).slice(0,small()?1:2)],
+  l7plane:()=>[1],
+  l7quiz:()=>[{o:'pencil',c:'orange'},{o:'crayon',c:'green'},{o:'chair',c:'purple'},{o:'bag',c:'red'},{o:'apron',c:'orange'},{o:'table',c:'yellow'}].slice(0,small()?4:6),
+  l7pop:()=>shuffle(BOOK6.map(x=>x[0])).slice(0,small()?2:3)
+};
+const L8Q={
+  l8flash:()=>EW.map(([en,vi,p])=>({en,vi:vi[0].toUpperCase()+vi.slice(1),p})),
+  l8trace:()=>['E','e','E','e'].slice(0,small()?2:4).map(w=>({word:w,en:w==='E'?'Big E':'Small e',vi:w==='E'?'Chữ E hoa':'Chữ e thường'})),
+  l8pick:()=>shuffle([...EW,...EW]).slice(0,small()?4:6),
+  l8color:()=>['eleph'],
+  l8diff:()=>['eleph','eleph'].slice(0,small()?1:2),
+  l8draw:()=>[1]
+};
+Object.assign(LESSONS,{
+ 7:{title:'Unit 3 · Lesson 2: What color is it?',icon:'🖍️',short:'What color is the chair? It’s red.',desc:'<b>Structure</b>: What color is the chair? – It’s red. · <b>Listen and color</b> · <b>Circle the correct color</b> · <b>Circle the red chairs</b> · <b>Color by numbers</b> (máy bay)',
+   say:[['Lesson two. What color is it?','en']],
+   steps:()=>[['l7ask','🗣️','1. What color is it?','Hỏi – đáp màu sắc'],['l7color','🎧','2. Nghe và tô màu','Listen and color'],['l7chairs','🪑','3. Khoanh ghế màu đỏ','Circle the red chairs'],
+     ['l7plane','✈️','4. Tô màu theo số','1 yellow · 2 red · 3 blue · 4 purple'],['l7quiz','💬','5. It’s red!','Chọn câu trả lời đúng'],['l7pop','🎈','6. Bắn bóng màu','Pop the blue balloons!']]},
+ 8:{title:'Unit 3 · Lesson 3: Letter E',icon:'🐘',short:'E – elephant, egg · Be creative',desc:'<b>Letter and sound</b>: E – elephant · <b>Color</b> chú voi · <b>Trace the letters</b> E e · <b>Find the differences</b> · <b>Value</b>: Be creative',
+   say:[['Lesson three. Letter E. E, e, elephant.','en']],
+   steps:()=>[['l8flash','🔤','1. Chữ E','elephant, egg, envelope…'],['l8pick','👂','2. Âm E','Từ nào bắt đầu bằng E?'],['l8trace','✍️','3. Tô chữ E e','Trace the letters'],
+     ['l8color','🐘','4. Tô màu chú voi','Color the elephant'],['l8diff','🔍','5. Tìm điểm khác nhau','Đàn voi'],['l8draw','🎨','6. Be creative','Vẽ tự do, đóng dấu hình']]}});
 function diff(key){
   const S=SCENES[key],D=diffN(),sm=small(),big11=age===11;
   const XS=[12,31,50,69,88];
