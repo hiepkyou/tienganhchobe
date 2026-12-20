@@ -646,6 +646,28 @@ button.vs{box-shadow:0 3px 0 var(--edge)}.vs.st{font-size:22px}.vs.on{outline:3p
 .l8cv{width:min(100%,560px);aspect-ratio:4/3;margin:0 auto;border-radius:20px;overflow:hidden;box-shadow:0 6px 0 var(--edge);background:#fff}.l8cv canvas{width:100%;height:100%;display:block;touch-action:none}
 .l8st{display:flex;justify-content:center;gap:6px;margin-top:8px;flex-wrap:wrap}.l8s{font-size:30px;width:52px;height:52px;border-radius:14px;background:var(--card);box-shadow:0 4px 0 var(--edge)}.l8s.on{outline:4px solid var(--acc)}
 .l5op .l4p{font-size:clamp(56px,15vw,80px)}
+
+.ccol{display:flex;flex-direction:column;align-items:center;gap:4px;margin:4px auto}
+.ccl{display:flex;align-items:center;gap:8px;background:none;padding:2px 10px;border-radius:20px;font-size:20px;font-weight:800}.ccl b{min-width:70px;text-align:left}
+.cldsvg{width:min(30vw,130px);height:auto}.ccl.now{outline:4px dashed var(--acc);outline-offset:2px;animation:wig 1.4s infinite}.ccl.done{animation:hop .5s}.carr{font-size:34px;line-height:1;color:#888}
+.carsx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:520px;margin:6px auto 12px}
+.carz{background:var(--soft);border-radius:18px;padding:6px;border:3px dashed transparent;cursor:pointer}.carz.hover{border-color:var(--blue)}.carsvg{width:100%;height:auto;display:block}.carz.vroom{animation:vrm .8s}
+@keyframes vrm{30%{transform:translateX(10px)}60%{transform:translateX(-6px)}}
+.tires{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.tire{width:64px;height:64px;padding:2px;border-radius:50%;background:var(--card);box-shadow:0 4px 0 var(--edge)}.tiresvg{width:100%;height:100%}
+.tire.used,.bf.used{visibility:hidden}.tire.sel,.bf.sel{outline:5px solid var(--acc)}.tire.no,.bf.no{animation:shake .4s}
+.flws{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:440px;margin:6px auto 12px}
+.flz{position:relative;background:var(--soft);border-radius:20px;padding:6px;border:3px dashed transparent;cursor:pointer}.flz.hover{border-color:var(--blue)}.flsvg{width:100%;height:auto;display:block}
+.flb{position:absolute;right:2px;top:-6px;width:46%}.flb svg{width:100%;height:auto;animation:wig 1.2s infinite}
+.bfs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.bf{width:84px;height:70px;padding:4px;border-radius:16px;background:var(--card);box-shadow:0 4px 0 var(--edge)}.bfsvg{width:100%;height:100%}
+.sqp{position:relative;width:min(100%,560px);aspect-ratio:3/2;margin:0 auto;border-radius:18px;overflow:hidden;box-shadow:0 6px 0 var(--edge);background:#fff;perspective:900px}
+.sqp canvas{width:100%;height:100%;display:block;touch-action:none}.sqp::after{content:'';position:absolute;left:50%;top:0;bottom:0;border-left:3px dashed #bbb;pointer-events:none}
+.sqfold{position:absolute;right:0;top:0;width:50%;height:100%;background:linear-gradient(90deg,#eee,#fff);transform-origin:left center;transform:rotateY(0deg);opacity:0;pointer-events:none}
+.sqfold.go{opacity:1;animation:fold 1s ease-in-out}@keyframes fold{0%{transform:rotateY(0)}50%{transform:rotateY(-180deg);box-shadow:0 0 30px rgba(0,0,0,.3)}100%{transform:rotateY(0)}}
+.kidsvg{width:min(32vw,150px);height:auto}.l11o{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px!important}.l11o b{font-size:22px}
+.gsil{font-size:clamp(110px,28vw,160px);line-height:1;filter:brightness(0);transition:filter .5s;margin:4px 0}.gsil .esvg{width:1.2em;height:1em}.gsil.show{filter:none}
+.gw{font-size:32px;font-weight:800;margin-bottom:4px}.gyes{font-size:56px!important;color:#1fa45a}.gno{font-size:56px!important;color:#e5383b}
+.mword{font-size:clamp(38px,10vw,56px);font-weight:800;letter-spacing:2px}.mword u{text-decoration:none;color:var(--acc);border-bottom:4px dashed var(--acc);padding:0 6px}.mword u.f{color:var(--ok);border-color:var(--ok)}
+.lbub{display:flex;justify-content:center;gap:14px;margin-top:12px}.lb{width:84px;height:84px;border-radius:50%!important;font-size:40px!important;font-weight:900}.lb:not(.right):not(.wrong){background:#7bd389}
 </style>
 </head>
 <body>
@@ -1033,7 +1055,7 @@ function start(g){
   if(g==='race'){max=3;return race()}
   if(g==='jobs'){const per=small()?3:4,p=shuffle(JOBS).slice(0,per*(small()?2:3));q=[];for(let i=0;i<p.length;i+=per)q.push(p.slice(i,i+per));max=p.length;return next()}
   if(g==='odd'){q=Array.from({length:N},genOdd);max=N;return next()}
-  {const LQ=L1Q[g]||L2Q[g]||L4Q[g]||L5Q[g]||L9Q[g]||L6Q[g]||L7Q[g]||L8Q[g];if(LQ){q=LQ();max=g==='l8diff'?q.length*diffN():q.length;return next()}}
+  {const LQ=L1Q[g]||L2Q[g]||L4Q[g]||L5Q[g]||L9Q[g]||L6Q[g]||L7Q[g]||L8Q[g]||L10Q[g]||L11Q[g];if(LQ){q=LQ();max=g==='l8diff'?q.length*diffN():q.length;return next()}}
   if(g==='gbfruit'||g==='gbveh'){q=[0];max=1;return next()}
   if(g==='mboard'){q=[0];max=1;return next()}
   if(TQ[g]){q=TQ[g]();max=q.length;return next()}
@@ -1074,7 +1096,7 @@ function next(){
   $('#prog').style.width=(qi/q.length*100)+'%';
   if(qi>=q.length)return result();
   tries=0;busy=false;const it=q[qi];
-  ({l7ask,l7color,l7chairs,l7plane,l7quiz,l7pop,cpop:l7pop,l8flash:flash,l8trace:trace,l8pick,l8color:colorPic,l8diff:diff,l8draw,l6flash:flash,l6bee,l6listen,l6match,l6mem,l6simon,l6find,l6trace:trace,cmemo:l6mem,csimon:l6simon,l9bang,l9star,l9ggh,l9tone,l9ghep,l9word,l9read,shadow,l4flash:flash,l4spot,l4color:colorPic,l4bag:ttrace,l4num,l4match,l4trace:trace,l5flash:flash,l5trace:trace,l5maze,l5draw:ttrace,l5color:colorPic,l5listen,unscr,fillb,rquiz,sseq,wsort,wbuild,sylc,wheel,wmach,ttrace,tvoice,tlisten:x=>tpick(x,'pic'),tlword:x=>tpick(x,'word'),tlook:x=>tpick(x,'look'),tmatch,tboard:()=>board(),mboard:()=>board(),tbfruit:()=>board('fruit'),gbfruit:()=>board('fruit'),tbveh:()=>board('veh'),gbveh:()=>board('veh'),tscene,tvideo,tmulti,tdoman,twipe,thatch,texplore,tanimal:x=>tsound(x,false),tvehicle:x=>tsound(x,true),tcount,tgive,tabc,tshape,tbubble,l2flash:flash,l2point,l2talk:l1talk,l2order,l2sent:sent,l2trace:trace,l2draw,l1flash:flash,l1circle,l1pick,l1talk,l1sent:sent,l1trace:trace,shapes:shapeQ,wsen:()=>wsearch(false),wsvi:()=>wsearch(true),diff,jobs,odd,pat,sadd:x=>story(x,true),ssub:x=>story(x,false),pick,listen,spell,drag,egg,count,sent,flash,missing,phonics,wall,trace,mcount,madd,msub,mcomp,
+  ({l10cloud,l10tire,l10fly,l10fish,l10need,l10squish,l11act,l11guess,l11match,l11miss,l11pop:l7pop,l7ask,l7color,l7chairs,l7plane,l7quiz,l7pop,cpop:l7pop,l8flash:flash,l8trace:trace,l8pick,l8color:colorPic,l8diff:diff,l8draw,l6flash:flash,l6bee,l6listen,l6match,l6mem,l6simon,l6find,l6trace:trace,cmemo:l6mem,csimon:l6simon,l9bang,l9star,l9ggh,l9tone,l9ghep,l9word,l9read,shadow,l4flash:flash,l4spot,l4color:colorPic,l4bag:ttrace,l4num,l4match,l4trace:trace,l5flash:flash,l5trace:trace,l5maze,l5draw:ttrace,l5color:colorPic,l5listen,unscr,fillb,rquiz,sseq,wsort,wbuild,sylc,wheel,wmach,ttrace,tvoice,tlisten:x=>tpick(x,'pic'),tlword:x=>tpick(x,'word'),tlook:x=>tpick(x,'look'),tmatch,tboard:()=>board(),mboard:()=>board(),tbfruit:()=>board('fruit'),gbfruit:()=>board('fruit'),tbveh:()=>board('veh'),gbveh:()=>board('veh'),tscene,tvideo,tmulti,tdoman,twipe,thatch,texplore,tanimal:x=>tsound(x,false),tvehicle:x=>tsound(x,true),tcount,tgive,tabc,tshape,tbubble,l2flash:flash,l2point,l2talk:l1talk,l2order,l2sent:sent,l2trace:trace,l2draw,l1flash:flash,l1circle,l1pick,l1talk,l1sent:sent,l1trace:trace,shapes:shapeQ,wsen:()=>wsearch(false),wsvi:()=>wsearch(true),diff,jobs,odd,pat,sadd:x=>story(x,true),ssub:x=>story(x,false),pick,listen,spell,drag,egg,count,sent,flash,missing,phonics,wall,trace,mcount,madd,msub,mcomp,
     balloon:x=>floaters(x,false),firefly:x=>floaters(x,true)})[game](it);
 }
 const phrase=(n,x)=>NUM[n]+' '+(n===1?x.en:plural(x.en));
@@ -1945,7 +1967,7 @@ function mcomp({x,y,more,o}){
 let kname='';try{kname=localStorage.getItem('bvh_name')||''}catch(e){}
 const isL1=()=>/^l\d/.test(game||'');
 let curL=1;
-const lnum=()=>+((game||'').match(/^l(\d)/)||[0,curL])[1];
+const lnum=()=>+((game||'').match(/^l(\d+)/)||[0,curL])[1];
 const ldone=n=>{try{return JSON.parse(localStorage.getItem('bvh_l'+n)||'[]')}catch(e){return []}};
 const l1done=()=>ldone(1);
 const l1steps=()=>[['l1flash','📚','1. Từ mới','Hello, Goodbye và 6 câu lệnh'],['l1circle','⭕','2. Nghe và khoanh tròn','Nghe rồi khoanh hình đúng'],['l1pick','🖼️','3. Nhìn hình chọn câu','Bạn nhỏ đang làm gì?'],['l1talk','💬','4. Hội thoại','What’s your name? How are you?'],
@@ -3043,8 +3065,8 @@ function l6listen(it){
 }
 
 /* Nối màu với hình */
-function l6match(keys){
-  const items=CPIC.filter(x=>keys.includes(x.id));let n=0,miss=0,sel=null;
+function l6match(keys,SET=CPIC){
+  const items=SET.filter(x=>keys.includes(x.id));let n=0,miss=0,sel=null;
   stage.innerHTML=`<p class="hint">Kéo tên màu vào đúng hình <span class="vi">(Look and match)</span></p>
   <div class="mtgt${items.length>4?' m6':''}">${shuffle(items.slice()).map(c=>`<div class="mtz" data-id="${c.id}"><span class="mtp">${c.p}</span><span class="mtw"></span></div>`).join('')}</div>
   <div class="swcs">${shuffle(items.slice()).map(c=>`<div class="swc"><button class="swt dk ctag" data-id="${c.id}" style="background:${chex(c.en)};box-shadow:0 5px 0 rgba(0,0,0,.25)">${c.en.toUpperCase()}</button><button class="spk2" data-say="${c.en}" aria-label="Nghe">🔊</button></div>`).join('')}</div>`;
@@ -3560,6 +3582,168 @@ Object.assign(LESSONS,{
    say:[['Lesson three. Letter E. E, e, elephant.','en']],
    steps:()=>[['l8flash','🔤','1. Chữ E','elephant, egg, envelope…'],['l8pick','👂','2. Âm E','Từ nào bắt đầu bằng E?'],['l8trace','✍️','3. Tô chữ E e','Trace the letters'],
      ['l8color','🐘','4. Tô màu chú voi','Color the elephant'],['l8diff','🔍','5. Tìm điểm khác nhau','Đàn voi'],['l8draw','🎨','6. Be creative','Vẽ tự do, đóng dấu hình']]}});
+/* ---------- UNIT 3 · LESSON 4–5 (Project) · REVIEW UNIT 1–3 ---------- */
+const CLOUDP='M24 66 C8 66 4 50 14 42 C10 26 28 18 38 26 C42 10 66 8 72 24 C88 20 98 36 90 48 C100 58 92 70 80 66 Z';
+const CARS=c=>`<svg viewBox="0 0 130 86" class="carsvg"><g stroke="#2b1d0e" stroke-width="3" stroke-linejoin="round"><path d="M8 58 V40 Q8 30 18 30 H40 L52 10 H96 Q104 10 106 18 L112 30 Q122 32 122 44 V58 Z" fill="${c}"/>
+ <path d="M58 16 H92 L98 30 H52 Z" fill="#7fd3ff"/><line x1="76" y1="16" x2="76" y2="30"/></g>
+ <g class="whl" data-i="0" transform="translate(34 62)"><circle r="16" fill="#fff" stroke="#999" stroke-width="3" stroke-dasharray="5 4"/></g><g class="whl" data-i="1" transform="translate(96 62)"><circle r="16" fill="#fff" stroke="#999" stroke-width="3" stroke-dasharray="5 4"/></g></svg>`;
+const TIREG=c=>`<circle r="17" fill="#222"/><circle r="9" fill="${c}" stroke="#2b1d0e" stroke-width="2"/><circle r="2.5" fill="#2b1d0e"/>`;
+const TIRE=c=>`<svg viewBox="-20 -20 40 40" class="tiresvg"><g>${TIREG(c)}</g></svg>`;
+const BFLY=c=>`<svg viewBox="0 0 100 80" class="bfsvg"><g stroke="#2b1d0e" stroke-width="2.5"><ellipse cx="30" cy="26" rx="24" ry="20" fill="${c}"/><ellipse cx="70" cy="26" rx="24" ry="20" fill="${c}"/><ellipse cx="32" cy="56" rx="17" ry="15" fill="${c}"/><ellipse cx="68" cy="56" rx="17" ry="15" fill="${c}"/>
+ <rect x="44" y="14" width="12" height="56" rx="6" fill="#ffe3a3"/><path d="M47 14 Q40 2 34 4 M53 14 Q60 2 66 4" fill="none"/></g><circle cx="47" cy="22" r="1.8" fill="#2b1d0e"/><circle cx="53" cy="22" r="1.8" fill="#2b1d0e"/></svg>`;
+const FLWR=c=>`<svg viewBox="0 0 100 100" class="flsvg"><g stroke="#2b1d0e" stroke-width="2">${[0,45,90,135,180,225,270,315].map(a=>`<ellipse cx="50" cy="22" rx="11" ry="22" fill="${c}" transform="rotate(${a} 50 50)"/>`).join('')}<circle cx="50" cy="50" r="15" fill="#f3c98b"/></g><circle cx="45" cy="47" r="2" fill="#2b1d0e"/><circle cx="55" cy="47" r="2" fill="#2b1d0e"/><path d="M46 54 Q50 58 54 54" stroke="#2b1d0e" stroke-width="2" fill="none"/></svg>`;
+const CLD=(c,cls='')=>`<svg viewBox="0 0 100 80" class="cldsvg ${cls}"><path d="${CLOUDP}" fill="${c}" stroke="#2b1d0e" stroke-width="3"/></svg>`;
+
+/* 1. Nghe và tô mây */
+function l10cloud({top,next:nx}){
+  let cur=null,k=0;
+  stage.innerHTML=`<p class="hint">☁️ Nghe và tô màu đám mây <span class="vi">(Listen and color)</span></p>
+  <div class="ccol"><div class="ccl top">${CLD(chex(top))}<b>${top}</b></div><div class="carr">⬆</div>${nx.map((c,i)=>`<button class="ccl" data-i="${i}">${CLD('#fff')}<b></b></button>`).join('')}</div>
+  <div class="l7pal">${BOOK6.map(x=>`<button class="l7p" data-c="${x[0]}" aria-label="${x[0]}">${BLOB(x[2])}</button>`).join('')}</div>`;
+  const cls=[...stage.querySelectorAll('.ccl[data-i]')];
+  const ask=()=>{cls.forEach((b,i)=>b.classList.toggle('now',i===k));speak([[`Color this cloud ${nx[k]}.`,'en']])};
+  lastIntro=[['Nghe và tô màu đám mây nhé','vi'],[`This cloud is ${top}.`,'en'],[`Color this cloud ${nx[0]}.`,'en']];speak(lastIntro);cls[0].classList.add('now');
+  stage.querySelectorAll('.l7p').forEach(b=>b.onclick=()=>{cur=b.dataset.c;stage.querySelectorAll('.l7p').forEach(x=>x.classList.toggle('on',x===b));say(cur)});
+  cls.forEach((b,i)=>b.onclick=()=>{if(busy)return;if(i!==k){ask();return}
+    if(!cur){toast('Chọn màu trước nhé!');return}
+    if(cur!==nx[k]){tries++;sfx(false);speak([[`Not ${cur}. Color it ${nx[k]}!`,'en']]);return}
+    b.querySelector('path').setAttribute('fill',chex(cur));b.querySelector('b').textContent=cur;b.classList.remove('now');b.classList.add('done');popfx();say(cur);
+    if(++k<nx.length)later(ask,900);else{busy=true;if(tries<=1){score++;$('#score').textContent=score}later(cheer,500);later(()=>{qi++;next()},2000)}});
+}
+/* 2. Gắn bánh xe */
+function l10tire(cols){
+  const tires=shuffle(cols.flatMap(c=>[c,c]));let n=0,sel=null;
+  stage.innerHTML=`<p class="hint">🚗 Kéo bánh xe vào xe cùng màu <span class="vi">(Match)</span></p>
+  <div class="carsx">${cols.map(c=>`<div class="carz" data-c="${c}">${CARS(chex(c))}</div>`).join('')}</div>
+  <div class="tires">${tires.map((c,i)=>`<button class="tire dk" data-c="${c}" aria-label="${c}">${TIRE(chex(c))}</button>`).join('')}</div>`;
+  intro('Kéo bánh xe vào xe cùng màu nhé','Match the wheels!');
+  const place=(t,z)=>{const c=t.dataset.c;if(z.dataset.c!==c){tries++;shake(t);sfx(false);speak([[`This wheel is ${c}.`,'en']]);return}
+    const g=[...z.querySelectorAll('.whl')].find(x=>!x.dataset.f);if(!g)return;g.dataset.f=1;g.innerHTML=TIREG(chex(c));t.classList.add('used');t.classList.remove('sel');sel=null;popfx();say(`${c} wheel`);
+    if(z.querySelectorAll('.whl[data-f]').length===2){z.classList.add('vroom');later(()=>{try{vroom()}catch(e){}},200)}
+    if(++n===tires.length){busy=true;if(tries<=1){score++;$('#score').textContent=score}later(cheer,500);later(()=>{qi++;next()},2300)}};
+  dragKit(stage.querySelectorAll('.tire'),'.carz',(t,z)=>{if(busy||t.classList.contains('used'))return;if(z)return place(t,z);stage.querySelectorAll('.tire.sel').forEach(x=>x.classList.remove('sel'));sel=t;t.classList.add('sel');say(t.dataset.c)});
+  stage.querySelectorAll('.carz').forEach(z=>z.onclick=()=>{if(sel&&!busy)place(sel,z)});
+}
+/* 3. Bướm tìm hoa */
+function l10fly(cols){
+  let n=0,sel=null;
+  stage.innerHTML=`<p class="hint">🦋 Đưa bướm về bông hoa cùng màu <span class="vi">(Match)</span></p>
+  <div class="flws">${shuffle(cols.slice()).map(c=>`<div class="flz" data-c="${c}">${FLWR(chex(c))}<span class="flb"></span></div>`).join('')}</div>
+  <div class="bfs">${shuffle(cols.slice()).map(c=>`<button class="bf dk" data-c="${c}" aria-label="${c}">${BFLY(chex(c))}</button>`).join('')}</div>`;
+  intro('Đưa bướm về bông hoa cùng màu nhé','Match the butterflies and the flowers.');
+  const place=(t,z)=>{const c=t.dataset.c;if(z.dataset.c!==c){tries++;shake(t);sfx(false);speak([[`This butterfly is ${c}.`,'en']]);return}
+    z.querySelector('.flb').innerHTML=BFLY(chex(c));z.classList.add('f');t.classList.add('used');t.classList.remove('sel');sel=null;popfx();say(`${c} butterfly, ${c} flower`);
+    if(++n===cols.length){busy=true;if(tries<=1){score++;$('#score').textContent=score}later(cheer,500);later(()=>{qi++;next()},2300)}};
+  dragKit(stage.querySelectorAll('.bf'),'.flz',(t,z)=>{if(busy||t.classList.contains('used'))return;if(z)return place(t,z);stage.querySelectorAll('.bf.sel').forEach(x=>x.classList.remove('sel'));sel=t;t.classList.add('sel');say(t.dataset.c)});
+  stage.querySelectorAll('.flz').forEach(z=>z.onclick=()=>{if(sel&&!busy)place(sel,z)});
+}
+/* 4. Tô cá theo số */
+function l10fish(){
+  let id=0;const P=(tag,attrs,n,tx,ty)=>{id++;return `<${tag} class="b6" data-n="${n}" data-id="${id}" ${attrs} fill="#fff"/>`+(tx?`<text x="${tx}" y="${ty}" class="b6n" data-for="${id}">${n}</text>`:'')};
+  const cols=[[100,150],[150,200],[200,252]],rows=[[40,100],[100,160]];
+  const svg=`<svg viewBox="0 0 320 200" class="cpsvg"><defs><clipPath id="fb"><ellipse cx="150" cy="100" rx="104" ry="60"/></clipPath></defs><g stroke="#2b1d0e" stroke-width="3" stroke-linejoin="round">
+   ${P('path','d="M238 100 L304 40 Q284 100 304 160 Z"',2,278,104)}${P('path','d="M112 50 Q150 4 214 46 Z"',2,160,38)}${P('path','d="M150 152 Q168 196 204 150 Z"',2,174,170)}
+   ${P('rect','x="40" y="36" width="60" height="130" clip-path="url(#fb)"',2,78,122)}
+   ${cols.flatMap(([a,b])=>rows.map(([c,d])=>P('rect',`x="${a}" y="${c}" width="${b-a}" height="${d-c}" clip-path="url(#fb)"`,3,(a+b)/2,(c+d)/2+12))).join('')}
+   <g fill="none" stroke-width="2" pointer-events="none" clip-path="url(#fb)">${cols.flatMap(([a,b])=>rows.map(([c,d])=>`<path d="M${a} ${d} Q${(a+b)/2} ${c+8} ${b} ${d}"/>`)).join('')}</g>
+   <ellipse cx="150" cy="100" rx="104" ry="60" fill="none"/>
+   ${P('ellipse','cx="44" cy="92" rx="11" ry="6"',1)}${P('ellipse','cx="44" cy="108" rx="11" ry="6"',1)}
+   <circle cx="78" cy="82" r="10" fill="#fff"/><circle cx="80" cy="83" r="5" fill="#222"/></g></svg>`;
+  cbn({title:'🐟 Tô màu chú cá theo số!',svg,N:{1:['red','#e5383b'],2:['yellow','#ffd23f'],3:['orange','#ff8a1f']},vi:'Tô màu chú cá theo số nhé. Một màu đỏ, hai màu vàng, ba màu cam',en:'One, red. Two, yellow. Three, orange.',done:'A beautiful orange fish!'});
+}
+/* 5. Cần gì để làm tranh in gấp đôi? */
+function l10need(){
+  const IT=[['paper','giấy','📄',1],['paint','màu vẽ','🎨',1],['brush','cọ vẽ','🖌️',1],['scissors','cái kéo','✂️',0],['ball','quả bóng','⚽',0],['teddy bear','gấu bông','🧸',0]];
+  const L=shuffle(IT);let f=0;
+  stage.innerHTML=`<p class="hint">🖼️ Làm tranh in gấp đôi cần những gì? Khoanh tròn! <span class="vi">(What do you need to make a squish painting?)</span></p>
+  <div class="lcards l4c">${L.map(x=>`<button class="lcard" data-ok="${x[3]}" data-en="${x[0]}">${PEN}<span class="l4p">${x[2]}</span><b>${x[0]}</b></button>`).join('')}</div>`;
+  intro('Làm tranh in gấp đôi cần những gì? Con khoanh tròn nhé','What do you need to make a squish painting?');
+  stage.querySelectorAll('.lcard').forEach(b=>b.onclick=()=>{if(busy||b.classList.contains('drawn'))return;
+    if(b.dataset.ok==='1'){b.classList.add('drawn','okc');say(b.dataset.en);blip();if(++f===3){busy=true;if(tries<=1){score++;$('#score').textContent=score}later(()=>{cheer();speak([['Paper, paint and a brush!','en']])},400);later(()=>{qi++;next()},2600)}}
+    else{tries++;shake(b);sfx(false);speak([[b.dataset.en,'en'],['Không cần cái này đâu','vi']])}});
+}
+/* 6. Tranh in gấp đôi (Squish painting) */
+function l10squish(){
+  const COLS=BOOK6;let col=COLS[0],used=new Set(),folded=false;
+  stage.innerHTML=`<p class="hint">🎨 Chấm màu vào nửa bên trái, rồi gấp giấy lại!</p>
+  <div class="sqp"><canvas id="sqc"></canvas><div class="sqfold" id="sqf"></div></div>
+  <div class="l7pal">${COLS.map(x=>`<button class="l7p${x===col?' on':''}" data-c="${x[0]}">${BLOB(x[2])}</button>`).join('')}</div>
+  <div class="row" style="margin-top:10px;gap:10px"><button class="btn" id="sqgo">📄 Gấp giấy lại!</button><button class="btn alt" id="sqnew" hidden>🔁 Vẽ lại</button><button class="btn" id="sqok" hidden>Xong rồi! 🖼️</button></div>`;
+  intro('Chấm màu vào nửa bên trái tờ giấy, rồi bấm gấp giấy lại nhé','Let\'s make a squish painting!');
+  const cv=$('#sqc'),x=cv.getContext('2d'),dpr=devicePixelRatio||1;
+  const reset=()=>{cv.width=cv.clientWidth*dpr;cv.height=cv.clientHeight*dpr;x.setTransform(dpr,0,0,dpr,0,0);x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);used.clear();folded=false;$('#sqf').className='sqfold'};reset();
+  const W=()=>cv.clientWidth,H=()=>cv.clientHeight;
+  const blob=(a,b,c)=>{x.fillStyle=c;x.beginPath();const r=14+Math.random()*16;for(let i=0;i<=14;i++){const t=i/14*Math.PI*2,rr=r*(.75+Math.random()*.45);x.lineTo(a+Math.cos(t)*rr,b+Math.sin(t)*rr)}x.fill()};
+  let dn=false;const P=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+  cv.onpointerdown=e=>{if(folded||busy)return;e.preventDefault();cv.setPointerCapture(e.pointerId);const [a,b]=P(e);if(a>W()/2-4){toast('Chấm ở nửa bên trái nhé! 👈');return}dn=true;blob(a,b,col[2]);used.add(col[0]);popfx()};
+  cv.onpointermove=e=>{if(!dn)return;const [a,b]=P(e);if(a<W()/2-4&&Math.random()<.5)blob(a,b,col[2])};cv.onpointerup=cv.onpointercancel=()=>dn=false;
+  stage.querySelectorAll('.l7p').forEach(b=>b.onclick=()=>{col=COLS.find(z=>z[0]===b.dataset.c);stage.querySelectorAll('.l7p').forEach(z=>z.classList.toggle('on',z===b));say(col[0])});
+  $('#sqgo').onclick=()=>{if(folded)return;if(!used.size){toast('Chấm màu trước nhé!');speak([['Con chấm màu vào nửa bên trái trước nhé','vi']]);return}
+    folded=true;$('#sqf').className='sqfold go';blip();
+    later(()=>{x.save();x.setTransform(1,0,0,1,0,0);x.translate(cv.width,0);x.scale(-1,1);x.globalAlpha=.92;x.drawImage(cv,0,0,cv.width/2,cv.height,0,0,cv.width/2,cv.height);x.restore();
+      $('#sqf').className='sqfold';popfx();const u=[...used];speak([['Wow!','en'],[(u.length>1?u.slice(0,-1).join(', ')+' and '+u[u.length-1]:u[0])+'! A beautiful squish painting!','en']]);hop();
+      $('#sqgo').hidden=true;$('#sqnew').hidden=false;$('#sqok').hidden=false},1000)};
+  $('#sqnew').onclick=()=>{reset();$('#sqgo').hidden=false;$('#sqnew').hidden=true;$('#sqok').hidden=true;blip()};
+  $('#sqok').onclick=()=>{if(busy)return;busy=true;score++;$('#score').textContent=score;cheer();later(()=>{qi++;next()},1500)};
+}
+
+/* REVIEW: Sit down / Stand up */
+const KIDSIT=`<svg viewBox="0 0 100 110" class="kidsvg"><g stroke="#2b1d0e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M28 20 V66" stroke-width="5" stroke="#8a5a2b"/><rect x="26" y="62" width="48" height="8" rx="2" fill="#c98b52"/><line x1="32" y1="70" x2="32" y2="104" stroke-width="5" stroke="#8a5a2b"/><line x1="68" y1="70" x2="68" y2="104" stroke-width="5" stroke="#8a5a2b"/>
+ <circle cx="44" cy="22" r="12" fill="#f5c9a0"/><path d="M44 34 V60 H74 V98 H82" stroke-width="5"/><path d="M44 42 L60 50 L70 46" stroke-width="4"/></g></svg>`;
+const KIDSTAND=`<svg viewBox="0 0 100 110" class="kidsvg"><g stroke="#2b1d0e" stroke-width="3" fill="none" stroke-linecap="round"><rect x="58" y="62" width="34" height="7" fill="#c98b52"/><line x1="62" y1="69" x2="62" y2="104"/><line x1="88" y1="69" x2="88" y2="104"/><line x1="88" y1="62" x2="88" y2="30"/>
+ <circle cx="34" cy="14" r="12" fill="#f5c9a0"/><path d="M34 26 V66 M34 66 L26 104 M34 66 L42 104" stroke-width="5"/><path d="M34 36 L18 22 M34 36 L50 22" stroke-width="4"/></g></svg>`;
+function l11act(cmd){
+  const opts=shuffle([['Stand up',KIDSTAND],['Sit down',KIDSIT]]);
+  stage.innerHTML=`<p class="hint">Nghe và chọn hình đúng <span class="vi">(Stand up / Sit down)</span></p><button class="say" data-say="${cmd}!">🔊 Nghe</button>
+  <div class="opts two">${opts.map(([en,s])=>`<button class="opt l11o" data-en="${en}">${s}<b>${en}</b></button>`).join('')}</div>`;
+  intro('',cmd+'!','Nghe và chọn hình đúng nhé');bindOpts({en:cmd},true,cmd+'!');
+}
+/* REVIEW: Look and guess ✓/✗ */
+const GSET=[['pencil','✏️'],['bag','🎒'],['chair','🪑'],['crayon','🖍️'],['apple','🍎'],['elephant','🐘'],['book','📕'],['scissors','✂️'],['table',TBL]];
+function l11guess({k,w}){
+  const it=GSET.find(x=>x[0]===k),yes=k===w;
+  stage.innerHTML=`<p class="hint">🕵️ Nhìn bóng và đoán: đúng ✓ hay sai ✗? <span class="vi">(Look and guess)</span></p>
+  <div class="gsil" id="gsil">${it[1]}</div><div class="gw">${w}</div><button class="say" data-say="Is it a ${w}?">🔊 Nghe</button>
+  <div class="opts two"><button class="opt gyes" data-en="yes">✓</button><button class="opt gno" data-en="no">✗</button></div>`;
+  intro('',`Is it a ${w}?`,'Nhìn bóng, nếu đúng chạm dấu tích, nếu sai chạm dấu x');
+  bindOpts({en:yes?'yes':'no'},false,yes?`Yes! It's a ${k}.`:`No! It's a ${k}.`);
+  stage.querySelectorAll('.opt').forEach(o=>o.addEventListener('click',()=>{if(o.classList.contains('right'))$('#gsil').classList.add('show')}));
+}
+/* REVIEW: nối màu */
+const CPIC2=[{id:'orange',en:'orange',w:'carrot',p:'🥕'},{id:'purple',en:'purple',w:'grapes',p:'🍇'},{id:'green',en:'green',w:'apple',p:'🍏'},{id:'blue',en:'blue',w:'cloud',p:CLOUD},{id:'yellow',en:'yellow',w:'sun',p:'☀️'},{id:'red',en:'red',w:'strawberry',p:'🍓'}];
+const l11match=keys=>l6match(keys,CPIC2);
+/* REVIEW: chữ còn thiếu */
+const MISS=[['A','lligator','alligator','🐊',['Q','A','J']],['E','lephant','elephant','🐘',['V','E','T']],['A','pple','apple','🍎',['O','A','U']],['E','gg','egg','🥚',['I','E','B']],['A','nt','ant','🐜',['A','N','M']],['E','nvelope','envelope','✉️',['E','F','H']]];
+function l11miss([L,rest,w,p,op]){
+  stage.innerHTML=`<p class="hint">🔤 Điền chữ còn thiếu <span class="vi">(Write the missing letters)</span></p><div class="big" style="font-size:clamp(80px,20vw,120px)">${p}</div>
+  <div class="mword"><u id="ml">_</u>${rest}</div><button class="say" data-say="${w}">🔊 Nghe</button>
+  <div class="lbub">${shuffle(op.slice()).map(x=>`<button class="opt lb" data-en="${x}">${x}</button>`).join('')}</div>`;
+  intro('Chữ nào còn thiếu?',w);bindOpts({en:L},true,`${L}. ${w}!`);
+  stage.querySelectorAll('.opt').forEach(o=>o.addEventListener('click',()=>{if(o.classList.contains('right')){$('#ml').textContent=L;$('#ml').classList.add('f')}}));
+}
+
+const L10Q={
+  l10cloud:()=>[{top:'yellow',next:['red','orange']},{top:'blue',next:['purple','green']},{top:'green',next:['yellow','blue']}].map(x=>({top:x.top,next:small()?x.next.slice(0,1):x.next})),
+  l10tire:()=>small()?[['red','green'],['orange','yellow']]:[['red','orange','green','yellow']],
+  l10fly:()=>small()?[['red','blue'],['orange','green']]:[['red','orange','blue','green'],shuffle(BOOK6.map(x=>x[0])).slice(0,4)],
+  l10fish:()=>[1],l10need:()=>[1],l10squish:()=>[1]
+};
+const L11Q={
+  l11act:()=>shuffle(['Stand up','Sit down','Stand up','Sit down','Stand up','Sit down']).slice(0,small()?4:6),
+  l11guess:()=>shuffle(GSET).slice(0,small()?4:6).map((x,i)=>({k:x[0],w:i%2?shuffle(GSET.filter(y=>y[0]!==x[0]))[0][0]:x[0]})),
+  l11match:()=>small()?[['orange','purple','green'],['blue','yellow','red']]:[['orange','purple','green','blue','yellow','red']],
+  l11miss:()=>small()?MISS.slice(0,2).concat(shuffle(MISS.slice(2)).slice(0,2)):[MISS[0],MISS[1],...shuffle(MISS.slice(2))],
+  l11pop:()=>shuffle(BOOK6.map(x=>x[0])).slice(0,2)
+};
+Object.assign(LESSONS,{
+ 10:{title:'Unit 3 · Lesson 4–5: Colors & Project',icon:'🦋',short:'Listen and color · Match · Squish painting',desc:'<b>Listen and color</b> (đám mây) · <b>Match</b>: bánh xe – ô tô, bướm – hoa · <b>Color by numbers</b> (chú cá) · <b>Project</b>: Squish painting – What do you need?',
+   say:[['Lesson four and five. Colors and project.','en']],
+   steps:()=>[['l10cloud','☁️','1. Nghe và tô mây','Listen and color'],['l10tire','🚗','2. Gắn bánh xe','Bánh xe cùng màu với ô tô'],['l10fly','🦋','3. Bướm tìm hoa','Butterfly → flower cùng màu'],
+     ['l10fish','🐟','4. Tô cá theo số','1 red · 2 yellow · 3 orange'],['l10need','✂️','5. Cần gì để vẽ?','What do you need?'],['l10squish','🖼️','6. Tranh in gấp đôi','Squish painting']]},
+ 11:{title:'Review Unit 1, 2 & 3',icon:'⭐',short:'Stand up, Sit down · Look and guess · Colors · A, E',desc:'<b>Match</b>: Sit down / Stand up · <b>Look and guess</b> ✓ ✗ · <b>Match</b> màu với hình · <b>Write the missing letters</b>: _lligator, _lephant',
+   say:[['Review. Unit one, two and three.','en']],
+   steps:()=>[['l11act','🧍','1. Stand up / Sit down','Nghe lệnh, chọn hình'],['l11guess','🕵️','2. Nhìn bóng đoán đồ vật','Look and guess ✓ ✗'],['l11match','🍓','3. Nối màu với hình','carrot, grapes, apple…'],
+     ['l11miss','🔤','4. Điền chữ còn thiếu','_lligator · _lephant'],['l11pop','🎈','5. Bắn bóng màu','Ôn màu thật nhanh']]}});
 function diff(key){
   const S=SCENES[key],D=diffN(),sm=small(),big11=age===11;
   const XS=[12,31,50,69,88];
