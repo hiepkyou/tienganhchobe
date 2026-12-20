@@ -668,6 +668,16 @@ button.vs{box-shadow:0 3px 0 var(--edge)}.vs.st{font-size:22px}.vs.on{outline:3p
 .gw{font-size:32px;font-weight:800;margin-bottom:4px}.gyes{font-size:56px!important;color:#1fa45a}.gno{font-size:56px!important;color:#e5383b}
 .mword{font-size:clamp(38px,10vw,56px);font-weight:800;letter-spacing:2px}.mword u{text-decoration:none;color:var(--acc);border-bottom:4px dashed var(--acc);padding:0 6px}.mword u.f{color:var(--ok);border-color:var(--ok)}
 .lbub{display:flex;justify-content:center;gap:14px;margin-top:12px}.lb{width:84px;height:84px;border-radius:50%!important;font-size:40px!important;font-weight:900}.lb:not(.right):not(.wrong){background:#7bd389}
+
+.memp{background:linear-gradient(135deg,light-dark(#fff6d8,#3a3320),light-dark(#e9f4ff,#1f2c44))}.memst{font-size:17px;margin:-4px 0 10px}.memtip{margin:10px 0 0;font-size:13px}
+.gcard.memgo{background:linear-gradient(135deg,#ffb347,#ff7a59);color:#fff}.gcard.memgo small{color:#fff;opacity:.95}
+.newtag{display:inline-block;background:#ff7a59;color:#fff;font-weight:900;border-radius:20px;padding:4px 16px;margin-bottom:6px;animation:hop .8s}
+.mbig{font-size:clamp(100px,26vw,150px)!important}.mopt .l4p .esvg,.mbig .esvg{width:1.05em;height:1em}
+.mbsum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:520px;margin:0 auto 8px}.mbsum div{background:var(--soft);border-radius:16px;padding:8px 4px;display:flex;flex-direction:column}.mbsum b{font-size:28px}.mbsum small{font-size:12px;opacity:.8}
+.mbbar{display:flex;height:14px;border-radius:10px;overflow:hidden;background:var(--edge);max-width:520px;margin:0 auto 10px}.mbbar i{background:var(--ok)}.mbbar i.l{background:#ffd23f}
+.mbcats{justify-content:center;margin-bottom:8px}.mbg{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;max-width:640px;margin:0 auto}
+.mbc{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:16px;background:var(--card);box-shadow:0 4px 0 var(--edge)}.mbp{font-size:44px;line-height:1.1}.mbp .esvg{width:1em;height:1em}.mbc b{font-size:16px}.mbc small{font-size:12px}
+.mbc.new{opacity:.45;filter:grayscale(.8)}.mbc.ok{background:light-dark(#e6f8ea,#1f3d2a)}
 </style>
 </head>
 <body>
@@ -757,6 +767,9 @@ button.vs{box-shadow:0 3px 0 var(--edge)}.vs.st{font-size:22px}.vs.on{outline:3p
   <div class="panel todp" id="todp" hidden><h2>🧸 Góc bé dưới 3 tuổi</h2>
     <p class="vi" style="margin:-4px 0 12px">Chỉ cần chạm, không cần biết chữ, không có câu sai bị phạt. Bố mẹ nên ngồi chơi và nói chuyện cùng bé, mỗi lần 10–15 phút.</p>
     <div class="games" id="todd"></div></div>
+  <div class="panel memp" id="memp"><h2>🧠 Ôn từ mỗi ngày</h2><p class="memst" id="memst"></p>
+    <div class="games"><button class="gcard memgo" data-g="memrev"><span class="gi">🧠</span><b>Ôn từ hôm nay</b><small>5 phút · máy tự nhắc từ con hay quên</small></button><button class="gcard" data-g="membook"><span class="gi">📒</span><b>Sổ từ của bé</b><small>Xem con đã nhớ những từ nào</small></button></div>
+    <p class="vi memtip">💡 Mỗi ngày ôn 1 lần. Từ con trả lời đúng sẽ ôn thưa dần (1 → 2 → 4 → 7 → 15 ngày), từ sai sẽ được hỏi lại sớm. Mọi trò chơi đều tự ghi nhớ.</p></div>
   <div class="panel"><h2>📘 Bài học theo sách</h2><div class="games" id="lessons"></div></div>
   <div class="panel agebar"><b id="agelab"></b><div class="chips"><button class="chip" id="vbtn">🔊 Giọng đọc</button><button class="chip" id="agechg">Đổi tuổi</button></div></div>
   <div class="panel">
@@ -1006,10 +1019,10 @@ function home(){
   $('#maths').innerHTML=GAMES.filter(g=>g.m&&okAge(g)).map(card).join('');
   $('#games').innerHTML=GAMES.filter(g=>!g.m&&!g.tod&&okAge(g)).map(g=>`<button class="gcard" data-g="${g.id}"><span class="gi">${g.icon}</span><b>${g.name}</b><small>${small()&&g.d3?g.d3:g.desc}</small></button>`).join('');
   $('#lessons').innerHTML=Object.entries(LESSONS).map(([n,L])=>{const st=L.steps(),d=ldone(n).filter(g=>st.some(x=>x[0]===g));return `<button class="gcard${d.length===st.length?' donec':''}" data-l="${n}"><span class="gi">${L.icon}</span><b>${L.title}</b><small>${L.short} · Đã học ${d.length}/${st.length}</small></button>`}).join('');
-  setTotal();show('home');
+  try{memPanel()}catch(e){}setTotal();show('home');
 }
 $('#topics').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;topic=b.dataset.t;home();say(topic==='all'?'Everything':T[topic].items[0].en)});
-for(const id of ['#games','#maths','#todd'])$(id).addEventListener('click',e=>{const b=e.target.closest('.gcard');if(b)start(b.dataset.g)});
+for(const id of ['#games','#maths','#todd','#memp'])$(id).addEventListener('click',e=>{const b=e.target.closest('.gcard');if(b)start(b.dataset.g)});
 stage.addEventListener('click',e=>{
   if(busy)return;
   const hand=e.target.closest('#hands svg'),f=e.target.closest('.fg');
@@ -1064,6 +1077,8 @@ function start(g){
   if(g==='diff'){q=shuffle(Object.keys(SCENES)).slice(0,3);max=q.length*diffN();return next()}
   if(MGEN[g]){q=Array.from({length:N},MGEN[g]);max=N;return next()}
   if(g==='memory')return memory();
+  if(g==='memrev'){q=memQ();max=q.filter(x=>x.m==='quiz').length;return next()}
+  if(g==='membook'){q=[1];max=1;return next()}
   if(g==='cpop'){q=shuffle(BOOK6.map(x=>x[0])).slice(0,small()?3:5);max=q.length;return next()}
   if(g==='cmemo'){q=small()?[{pairs:3},{pairs:4},{pairs:4}]:[{pairs:4},{pairs:6,word:1},{pairs:6,word:1}];max=q.reduce((t,x)=>t+x.pairs,0);return next()}
   if(g==='csimon'){q=small()?[1,2,2,3,3]:[2,3,4,5,6];max=q.length;return next()}
@@ -1096,7 +1111,7 @@ function next(){
   $('#prog').style.width=(qi/q.length*100)+'%';
   if(qi>=q.length)return result();
   tries=0;busy=false;const it=q[qi];
-  ({l10cloud,l10tire,l10fly,l10fish,l10need,l10squish,l11act,l11guess,l11match,l11miss,l11pop:l7pop,l7ask,l7color,l7chairs,l7plane,l7quiz,l7pop,cpop:l7pop,l8flash:flash,l8trace:trace,l8pick,l8color:colorPic,l8diff:diff,l8draw,l6flash:flash,l6bee,l6listen,l6match,l6mem,l6simon,l6find,l6trace:trace,cmemo:l6mem,csimon:l6simon,l9bang,l9star,l9ggh,l9tone,l9ghep,l9word,l9read,shadow,l4flash:flash,l4spot,l4color:colorPic,l4bag:ttrace,l4num,l4match,l4trace:trace,l5flash:flash,l5trace:trace,l5maze,l5draw:ttrace,l5color:colorPic,l5listen,unscr,fillb,rquiz,sseq,wsort,wbuild,sylc,wheel,wmach,ttrace,tvoice,tlisten:x=>tpick(x,'pic'),tlword:x=>tpick(x,'word'),tlook:x=>tpick(x,'look'),tmatch,tboard:()=>board(),mboard:()=>board(),tbfruit:()=>board('fruit'),gbfruit:()=>board('fruit'),tbveh:()=>board('veh'),gbveh:()=>board('veh'),tscene,tvideo,tmulti,tdoman,twipe,thatch,texplore,tanimal:x=>tsound(x,false),tvehicle:x=>tsound(x,true),tcount,tgive,tabc,tshape,tbubble,l2flash:flash,l2point,l2talk:l1talk,l2order,l2sent:sent,l2trace:trace,l2draw,l1flash:flash,l1circle,l1pick,l1talk,l1sent:sent,l1trace:trace,shapes:shapeQ,wsen:()=>wsearch(false),wsvi:()=>wsearch(true),diff,jobs,odd,pat,sadd:x=>story(x,true),ssub:x=>story(x,false),pick,listen,spell,drag,egg,count,sent,flash,missing,phonics,wall,trace,mcount,madd,msub,mcomp,
+  ({memrev,membook,l10cloud,l10tire,l10fly,l10fish,l10need,l10squish,l11act,l11guess,l11match,l11miss,l11pop:l7pop,l7ask,l7color,l7chairs,l7plane,l7quiz,l7pop,cpop:l7pop,l8flash:flash,l8trace:trace,l8pick,l8color:colorPic,l8diff:diff,l8draw,l6flash:flash,l6bee,l6listen,l6match,l6mem,l6simon,l6find,l6trace:trace,cmemo:l6mem,csimon:l6simon,l9bang,l9star,l9ggh,l9tone,l9ghep,l9word,l9read,shadow,l4flash:flash,l4spot,l4color:colorPic,l4bag:ttrace,l4num,l4match,l4trace:trace,l5flash:flash,l5trace:trace,l5maze,l5draw:ttrace,l5color:colorPic,l5listen,unscr,fillb,rquiz,sseq,wsort,wbuild,sylc,wheel,wmach,ttrace,tvoice,tlisten:x=>tpick(x,'pic'),tlword:x=>tpick(x,'word'),tlook:x=>tpick(x,'look'),tmatch,tboard:()=>board(),mboard:()=>board(),tbfruit:()=>board('fruit'),gbfruit:()=>board('fruit'),tbveh:()=>board('veh'),gbveh:()=>board('veh'),tscene,tvideo,tmulti,tdoman,twipe,thatch,texplore,tanimal:x=>tsound(x,false),tvehicle:x=>tsound(x,true),tcount,tgive,tabc,tshape,tbubble,l2flash:flash,l2point,l2talk:l1talk,l2order,l2sent:sent,l2trace:trace,l2draw,l1flash:flash,l1circle,l1pick,l1talk,l1sent:sent,l1trace:trace,shapes:shapeQ,wsen:()=>wsearch(false),wsvi:()=>wsearch(true),diff,jobs,odd,pat,sadd:x=>story(x,true),ssub:x=>story(x,false),pick,listen,spell,drag,egg,count,sent,flash,missing,phonics,wall,trace,mcount,madd,msub,mcomp,
     balloon:x=>floaters(x,false),firefly:x=>floaters(x,true)})[game](it);
 }
 const phrase=(n,x)=>NUM[n]+' '+(n===1?x.en:plural(x.en));
@@ -1222,10 +1237,10 @@ function bindOpts(it,speakWrong,sayText){
     if(busy||b.disabled)return;
     if(b.dataset.en===it.en){
       busy=true;b.classList.add('right');stage.querySelectorAll('.opt').forEach(x=>x.disabled=true);
-      if(tries===0){score++;$('#score').textContent=score}
+      if(tries===0){score++;$('#score').textContent=score}try{if(tries===0)memMark(it.en,true)}catch(e){}
       say(sayText||it.en);sfx(true);hop();toast(PRAISE[Math.random()*PRAISE.length|0]);
       later(()=>{qi++;next()},sayText?2200:1500);
-    }else{tries++;b.classList.add('wrong');b.disabled=true;sfx(false);toast('Thử lại nhé!');retry(speakWrong?b.dataset.en:'')}
+    }else{tries++;try{if(tries===1)memMark(it.en,false)}catch(e){}b.classList.add('wrong');b.disabled=true;sfx(false);toast('Thử lại nhé!');retry(speakWrong?b.dataset.en:'')}
   });
 }
 function spell(it){
@@ -1270,6 +1285,7 @@ function memory(){
   });
 }
 function flash(it){
+  try{memSeen(it.en)}catch(e){}
   stage.innerHTML=`<button class="fcard" data-say="${it.en}" aria-label="Nghe lại ${it.en}">
     <div class="big">${it.p}</div><div class="fw">${it.en}</div><div class="vi">${it.vi}</div></button>
   <p class="vi">Chạm vào thẻ để nghe lại · Thẻ ${qi+1} / ${q.length}</p>
@@ -3744,6 +3760,83 @@ Object.assign(LESSONS,{
    say:[['Review. Unit one, two and three.','en']],
    steps:()=>[['l11act','🧍','1. Stand up / Sit down','Nghe lệnh, chọn hình'],['l11guess','🕵️','2. Nhìn bóng đoán đồ vật','Look and guess ✓ ✗'],['l11match','🍓','3. Nối màu với hình','carrot, grapes, apple…'],
      ['l11miss','🔤','4. Điền chữ còn thiếu','_lligator · _lephant'],['l11pop','🎈','5. Bắn bóng màu','Ôn màu thật nhanh']]}});
+/* ---------- ÔN TỪ MỖI NGÀY (lặp lại ngắt quãng) + SỔ TỪ CỦA BÉ ---------- */
+const MEMINT=[0,1,2,4,7,15].map(d=>d*864e5);
+let _memw=null;
+function MEMW(){if(_memw)return _memw;const m=new Map(),add=(en,vi,p,cat)=>{const k=en.toLowerCase();vi=vi||'';if(!m.has(k))m.set(k,{k,en,vi:vi?vi[0].toUpperCase()+vi.slice(1):'',p,cat})};
+  COL.forEach(([en,vi,c])=>add(en,vi,BLOB(c),'🎨 Màu sắc'));
+  Object.values(SCH).forEach(([en,vi,p])=>add(en,vi,p,'🎒 Trường lớp'));
+  EW.forEach(([en,vi,p])=>add(en,vi,p,'🔤 Chữ E'));
+  [...CPIC,...CPIC2].forEach(x=>add(x.w,'',x.p,'🌈 Đồ vật theo màu'));
+  Object.values(T).forEach(t=>t.items.forEach(x=>add(x.en,x.vi||'',x.p,t.icon+' '+t.name)));
+  [...m.values()].forEach(w=>{if(!w.vi){const o=Object.values(T).flatMap(t=>t.items).find(x=>x.en.toLowerCase()===w.k);w.vi=o?o.vi:({crab:'Con cua',cloud:'Đám mây',moon:'Mặt trăng',frog:'Con ếch',grapes:'Chùm nho',squirrel:'Con sóc',carrot:'Cà rốt',sun:'Mặt trời',strawberry:'Quả dâu tây',apple:'Quả táo'})[w.k]||w.en}});
+  return _memw=[...m.values()]}
+const memDB=()=>{try{return JSON.parse(localStorage.getItem('bvh_mem')||'{}')}catch(e){return {}}};
+const memSave=d=>{try{localStorage.setItem('bvh_mem',JSON.stringify(d))}catch(e){}};
+function memMark(en,ok){if(!en)return;const k=String(en).toLowerCase().replace(/[.!?]/g,'').trim();if(!MEMW().some(w=>w.k===k))return;
+  const d=memDB(),e=d[k]||{b:0,s:0,o:0,due:0},now=Date.now();e.s++;
+  if(ok){e.o++;e.b=Math.min(5,e.b+1);e.due=now+MEMINT[e.b]}else{e.b=Math.min(e.b,1)?1:0;e.due=now+6e5}d[k]=e;memSave(d)}
+function memSeen(en){const k=String(en||'').toLowerCase();if(!MEMW().some(w=>w.k===k))return;const d=memDB();if(!d[k]){d[k]={b:0,s:0,o:0,due:Date.now()};memSave(d)}}
+function memStats(){const d=memDB(),now=Date.now(),W=MEMW();let due=0,m=0,l=0;W.forEach(w=>{const e=d[w.k];if(!e)return;if(e.b>=4)m++;else l++;if(e.due<=now)due++});
+  let st={n:0,last:''};try{st=JSON.parse(localStorage.getItem('bvh_streak')||'{"n":0,"last":""}')}catch(e){}
+  const today=new Date().toDateString(),yest=new Date(Date.now()-864e5).toDateString();const streak=st.last===today||st.last===yest?st.n:0;
+  return {due,m,l,tot:W.length,streak,doneToday:st.last===today}}
+function memStreak(){let st={n:0,last:''};try{st=JSON.parse(localStorage.getItem('bvh_streak')||'{"n":0,"last":""}')}catch(e){}
+  const today=new Date().toDateString(),yest=new Date(Date.now()-864e5).toDateString();if(st.last===today)return st.n;st.n=st.last===yest?st.n+1:1;st.last=today;try{localStorage.setItem('bvh_streak',JSON.stringify(st))}catch(e){}return st.n}
+function memQ(){
+  const d=memDB(),now=Date.now(),W=MEMW(),N=small()?6:10;
+  const due=W.filter(w=>d[w.k]&&d[w.k].due<=now).sort((a,b)=>d[a.k].b-d[b.k].b||d[a.k].due-d[b.k].due);
+  const nLearn=W.filter(w=>d[w.k]&&d[w.k].b<4).length,NEW=nLearn<N?(small()?3:5):(small()?2:3);
+  const pri=w=>w.cat.startsWith('🎨')?0:w.cat.startsWith('🎒')||w.cat.startsWith('🔤')||w.cat.startsWith('🌈')?1:2;
+  const fresh=shuffle(W.filter(w=>!d[w.k])).sort((a,b)=>pri(a)-pri(b)).slice(0,NEW);
+  let pick=due.slice(0,N-Math.min(fresh.length,Math.max(1,N-due.length)));
+  const learning=W.filter(w=>d[w.k]&&!pick.includes(w)&&d[w.k].b<4).sort((a,b)=>d[a.k].due-d[b.k].due);
+  const nf=Math.min(fresh.length,N-pick.length);const fr=fresh.slice(0,nf);
+  pick=[...pick,...learning.slice(0,Math.max(0,N-pick.length-nf))];
+  if(pick.length+fr.length<N)pick=[...pick,...shuffle(W.filter(w=>d[w.k]&&!pick.includes(w))).slice(0,N-pick.length-fr.length)];
+  const q=shuffle(pick).map(w=>({w,m:'quiz'}));
+  fr.forEach((w,i)=>{const at=Math.min(q.length,i*3);q.splice(at,0,{w,m:'learn'});q.splice(Math.min(q.length,at+3),0,{w,m:'quiz'})});
+  return q;
+}
+function memrev({w,m}){
+  if(m==='learn'){memSeen(w.en);
+    stage.innerHTML=`<div class="newtag">✨ Từ mới!</div><button class="fcard" data-say="${w.en}"><div class="big">${w.p}</div><div class="fw">${w.en}</div><div class="vi">${w.vi}</div></button>
+    <p class="vi">${w.cat}</p><div class="row"><button class="btn" id="mlok">Con nhớ rồi ➜</button></div>`;
+    lastIntro=[['Từ mới','vi'],[w.en,'en'],[w.vi,'vi'],[w.en,'en']];speak(lastIntro);
+    $('#mlok').onclick=()=>{if(busy)return;busy=true;blip();qi++;next()};return}
+  const d=memDB(),box=d[w.k]?d[w.k].b:0,isCol=w.cat.startsWith('🎨'),hard=!small()&&box>=2&&Math.random()<.6;
+  const pool=MEMW().filter(x=>x.k!==w.k&&!/^\d/.test(x.p)),same=shuffle(pool.filter(x=>x.cat===w.cat)),oth=shuffle(pool.filter(x=>x.cat!==w.cat));
+  const opts=shuffle([w,...[...same,...oth].slice(0,small()?2:3)]);
+  const stars='⭐'.repeat(Math.min(3,Math.ceil(box/2)))||'🌱';
+  if(hard){
+    stage.innerHTML=`<p class="hint">${isCol?'Đây là màu gì?':'Đây là gì?'} <span class="vi">(${stars})</span></p><div class="big mbig">${w.p}</div>
+    <div class="opts one">${opts.map(o=>`<div class="optw"><button class="opt" data-en="${o.en}">${o.en}</button><button class="spk" data-say="${o.en}" aria-label="Nghe">🔊</button></div>`).join('')}</div>`;
+    intro(isCol?'Đây là màu gì?':'Đây là cái gì?',isCol?'What color is it?':'What is it?');
+  }else{
+    stage.innerHTML=`<p class="hint">Nghe và chọn hình đúng <span class="vi">(${stars})</span></p><button class="say" data-say="${w.en}">🔊 Nghe</button>
+    <div class="opts l5o mopt">${opts.map(o=>`<button class="opt l5op" data-en="${o.en}" aria-label="${o.vi}"><span class="l4p">${o.p}</span></button>`).join('')}</div>`;
+    intro('',w.en,'Nghe và chọn hình đúng nhé');
+  }
+  bindOpts(w,true,`${w.en}. ${w.en}!`);
+  stage.querySelectorAll('.opt').forEach(o=>o.addEventListener('click',()=>{if(o.classList.contains('right')){if(!hard)o.insertAdjacentHTML('beforeend',`<b class="l5w">${w.en}</b>`);later(()=>speak([[w.vi,'vi']]),900)}}));
+}
+function membook(){
+  const d=memDB(),W=MEMW(),cats=[...new Set(W.map(w=>w.cat))],S=memStats();let cat=cats[0];
+  const st=w=>{const e=d[w.k];return !e?'new':e.b>=4?'ok':e.b>=2?'mid':'low'};
+  const draw=()=>{$('#mbg').innerHTML=W.filter(w=>w.cat===cat).map(w=>{const s=st(w);return `<button class="mbc ${s}" data-say="${w.en}"><span class="mbp">${w.p}</span><b>${w.en}</b><small>${s==='ok'?'⭐⭐⭐':s==='mid'?'⭐⭐':s==='low'?'⭐':'🔒'}</small></button>`}).join('');
+    stage.querySelectorAll('.mbk').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cat))};
+  stage.innerHTML=`<p class="hint">📒 Sổ từ của bé</p>
+  <div class="mbsum"><div><b>${S.m}</b><small>từ đã nhớ ⭐⭐⭐</small></div><div><b>${S.l}</b><small>từ đang học</small></div><div><b>${S.tot-S.m-S.l}</b><small>từ chưa học 🔒</small></div></div>
+  <div class="mbbar"><i style="width:${(S.m/S.tot*100).toFixed(1)}%"></i><i class="l" style="width:${(S.l/S.tot*100).toFixed(1)}%"></i></div>
+  <div class="chips mbcats">${cats.map(c=>`<button class="chip mbk" data-c="${c}">${c}</button>`).join('')}</div><div class="mbg" id="mbg"></div>
+  <div class="row" style="margin-top:12px;gap:10px"><button class="btn" id="mbgo">🧠 Ôn ngay</button><button class="btn alt" id="mbok">Xong</button></div>`;
+  draw();intro('Đây là sổ từ của con. Chạm vào từ để nghe nhé','');
+  stage.querySelectorAll('.mbk').forEach(b=>b.onclick=()=>{cat=b.dataset.c;blip();draw()});
+  $('#mbg').addEventListener('click',e=>{const b=e.target.closest('.mbc');if(b)later(()=>{const w=W.find(x=>x.en===b.dataset.say);if(w)speak([[w.en,'en'],[w.vi,'vi']])},50)});
+  $('#mbgo').onclick=()=>start('memrev');$('#mbok').onclick=()=>{score=1;max=1;qi=q.length;next()};
+}
+function memPanel(){const S=memStats();
+  $('#memst').innerHTML=`${S.due?`🔔 Hôm nay có <b>${S.due}</b> từ cần ôn`:S.doneToday?'✅ Hôm nay con đã ôn rồi, giỏi quá!':'🌱 Ôn thêm vài từ mới nhé'} · Đã nhớ <b>${S.m}</b>/${S.tot} từ${S.streak?` · 🔥 ${S.streak} ngày liền`:''}`;}
 function diff(key){
   const S=SCENES[key],D=diffN(),sm=small(),big11=age===11;
   const XS=[12,31,50,69,88];
@@ -3892,9 +3985,11 @@ function result(){
   if(isL1()){const n=lnum(),d=ldone(n);if(!d.includes(game)){d.push(game);try{localStorage.setItem('bvh_l'+n,JSON.stringify(d))}catch(e){}}}
   $('#home2').textContent=isL1()?'Về bài học':'Trò khác';
   total+=score;try{localStorage.setItem('bvh_stars',total)}catch(e){}setTotal();
+  const strk=game==='memrev'?memStreak():0;
   const r=score/max;
   $('#rtitle').textContent=r>=.99?'Hoàn hảo! 🎉':r>=.6?'Giỏi lắm!':'Cố lên nào!';
-  $('#rtext').textContent=['diff','wsen','wsvi'].includes(game)?`Con tìm được ${score} / ${max} ⭐ (chỗ dùng gợi ý không tính sao)`:game==='jobs'?`Con nối đúng ngay ${score} / ${max} cặp ⭐`:game==='race'?`Con lái đúng ${score} / ${max} câu! Được ${score} ⭐`:game==='tscene'?`Con đã khám phá ${max} bức tranh! 🔎 Được ${score} ⭐`:game==='ttrace'?`Con tô giỏi quá! Được ${score} ⭐`:game==='tvoice'?`Con đã nói ${score} từ! 🎤 Được ${score} ⭐`:game==='tvideo'?`Con đã xem ${max} phim! 🎬 Được ${score} ⭐`:game==='tmulti'?`Con đã chơi cùng ${max} bạn! 👏 Được ${score} ⭐`:game==='tdoman'?`Con đã xem xong ${dmN} thẻ! 👏 Được 1 ⭐`:game==='tbubble'?'Con làm vỡ 12 quả bóng rồi! 🎈 Được 1 ⭐':['tcount','tgive'].includes(game)?`Con đếm giỏi quá! Được ${score} ⭐`:game==='l2draw'?`Bức tranh của con đẹp quá! Được ${score} ⭐`:game==='l2order'?`Con xếp đúng ngay ${score} / ${max} đoạn hội thoại ⭐`:/flash$/.test(game)?`Con đã học ${max} từ! Được ${score} ⭐`:game==='trace'?`Con đã tô ${score} chữ cái! Được ${score} ⭐`:/^l\dtrace$/.test(game)?`Con đã tô ${score} từ! Được ${score} ⭐`:
+  if(game==='membook'){return home()}
+  $('#rtext').textContent=game==='memrev'?`Con nhớ đúng ngay ${score} / ${max} từ ⭐ · 🔥 ${strk} ngày ôn liền · Đã nhớ ${memStats().m}/${memStats().tot} từ`:['diff','wsen','wsvi'].includes(game)?`Con tìm được ${score} / ${max} ⭐ (chỗ dùng gợi ý không tính sao)`:game==='jobs'?`Con nối đúng ngay ${score} / ${max} cặp ⭐`:game==='race'?`Con lái đúng ${score} / ${max} câu! Được ${score} ⭐`:game==='tscene'?`Con đã khám phá ${max} bức tranh! 🔎 Được ${score} ⭐`:game==='ttrace'?`Con tô giỏi quá! Được ${score} ⭐`:game==='tvoice'?`Con đã nói ${score} từ! 🎤 Được ${score} ⭐`:game==='tvideo'?`Con đã xem ${max} phim! 🎬 Được ${score} ⭐`:game==='tmulti'?`Con đã chơi cùng ${max} bạn! 👏 Được ${score} ⭐`:game==='tdoman'?`Con đã xem xong ${dmN} thẻ! 👏 Được 1 ⭐`:game==='tbubble'?'Con làm vỡ 12 quả bóng rồi! 🎈 Được 1 ⭐':['tcount','tgive'].includes(game)?`Con đếm giỏi quá! Được ${score} ⭐`:game==='l2draw'?`Bức tranh của con đẹp quá! Được ${score} ⭐`:game==='l2order'?`Con xếp đúng ngay ${score} / ${max} đoạn hội thoại ⭐`:/flash$/.test(game)?`Con đã học ${max} từ! Được ${score} ⭐`:game==='trace'?`Con đã tô ${score} chữ cái! Được ${score} ⭐`:/^l\dtrace$/.test(game)?`Con đã tô ${score} từ! Được ${score} ⭐`:
     `Con được ${score} / ${max} ⭐`+(game==='memory'?'':` — đúng ngay lần đầu ${score} câu`);
   intro($('#rtitle').textContent.replace('🎉','')+' Con được '+score+' sao',r>=.6?'Well done!':'Good try!');sfx(true);show('result');
 }
